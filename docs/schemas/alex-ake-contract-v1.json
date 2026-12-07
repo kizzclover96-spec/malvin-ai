@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "runtimeVersion": "1.0.0",
+  "namespace": "universal_offline_knowledge",
+  "domains": [
+    "dictionary",
+    "vocabulary",
+    "mathematics",
+    "physics",
+    "chemistry",
+    "biology",
+    "geography",
+    "history",
+    "technology",
+    "programming",
+    "business",
+    "economics",
+    "daily",
+    "practical",
+    "education",
+    "fitness",
+    "wellness"
+  ],
+  "roles": [
+    "personal-companion",
+    "academic-assistant",
+    "business-assistant",
+    "daily-life-assistant",
+    "body-coach"
+  ],
+  "format": "plain-utf8-json-no-archives",
+  "maximumPackBytes": 262144,
+  "maximumRecordsPerPack": 512,
+  "maximumInstalledPacks": 16,
+  "maximumIndexBytes": 1048576,
+  "maximumQueryCharacters": 500,
+  "maximumCandidates": 512,
+  "maximumHits": 5,
+  "requestDeadlineMs": 6000,
+  "modelDeadlineMs": 4500,
+  "trust": "independently-reviewed-catalog-pins-required",
+  "personalMemoryAllowed": false,
+  "antpIncludesResourceBodies": false,
+  "requiredHostFeatures": [
+    "explicit-install-approval",
+    "authenticated-owner-mode-context",
+    "private-staging",
+    "atomic-durable-commit",
+    "rollback-recovery",
+    "storage-reservation",
+    "no-executable-content",
+    "independent-license-review"
+  ],
+  "referenceLifecycle": "bounded-in-memory-not-android-storage",
+  "referenceModelOutput": {
+    "ids": [
+      "K1"
+    ]
+  }
+}

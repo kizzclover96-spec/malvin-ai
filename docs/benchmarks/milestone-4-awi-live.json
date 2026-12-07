@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual public provider requests and optional desktop local model; synthetic session/approval, not native or production authentication",
+  "at": "2026-12-06T19:15:26.633Z",
+  "cases": [
+    {
+      "name": "reference",
+      "query": "search for photosynthesis",
+      "wallMs": 4846,
+      "status": "answered",
+      "code": "AWI_EVIDENCE_READY",
+      "web": {
+        "schemaVersion": 1,
+        "status": "answered",
+        "code": "AWI_EVIDENCE_READY",
+        "reply": "The sources report:\nPhotosynthesis — reference excerpt: Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel th. [S1]\n[S1] Photosynthesis — https://en.wikipedia.org/?curid=24544 — Wikipedia contributors; https://creativecommons.org/licenses/by-sa/4.0/; shortened plain-text excerpt\n[S2] Artificial photosynthesis — https://en.wikipedia.org/?curid=1430539 — Wikipedia contributors; https://creativecommons.org/licenses/by-sa/4.0/; shortened plain-text excerpt",
+        "sources": [
+          {
+            "id": "wikipedia-24544",
+            "provider": "wikipedia",
+            "url": "https://en.wikipedia.org/?curid=24544",
+            "title": "Photosynthesis",
+            "publishedAt": "2026-12-02T01:08:02Z",
+            "retrievedAt": 1796584526639,
+            "expiresAt": 1796606126639,
+            "license": "CC BY-SA 4.0 (text; source history required)",
+            "attribution": "Wikipedia contributors; https://creativecommons.org/licenses/by-sa/4.0/; shortened plain-text excerpt",
+            "credibility": {
+              "basis": "Community-edited reference; not primary verification",
+              "score": 0.6
+            }
+          },
+          {
+            "id": "wikipedia-1430539",
+            "provider": "wikipedia",
+            "url": "https://en.wikipedia.org/?curid=1430539",
+            "title": "Artificial photosynthesis",
+            "publishedAt": "2026-10-12T03:18:06Z",
+            "retrievedAt": 1796584526639,
+            "expiresAt": 1796606126639,
+            "license": "CC BY-SA 4.0 (text; source history required)",
+            "attribution": "Wikipedia contributors; https://creativecommons.org/licenses/by-sa/4.0/; shortened plain-text excerpt",
+            "credibility": {
+              "basis": "Community-edited reference; not primary verification",
+              "score": 0.6
+            }
+          }
+        ],
+        "facts": [
+          {
+            "id": "wikipedia-24544-F1",
+            "sourceId": "wikipedia-24544",
+            "subject": "Photosynthesis",
+            "predicate": "reference excerpt",
+            "value": "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel th",
+            "kind": "statement",
+            "unit": null,
+            "asOf": null,
+            "text": "Photosynthesis — reference excerpt: Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel th."
+          },
+          {
+            "id": "wikipedia-1430539-F1",
+            "sourceId": "wikipedia-1430539",
+            "subject": "Artificial photosynthesis",
+            "predicate": "reference excerpt",
+            "value": "Artificial photosynthesis is a chemical process that biomimics the natural process of photosynthesis. The term artificial photosynthesis is used loosely, referring to any scheme for capturing and then storing energy from sunlight by produci",
+            "kind": "statement",
+            "unit": null,
+            "asOf": null,
+            "text": "Artificial photosynthesis — reference excerpt: Artificial photosynthesis is a chemical process that biomimics the natural process of photosynthesis. The term artificial photosynthesis is used loosely, referring to any scheme for capturing and then storing energy from sunlight by produci."
+          }
+        ],
+        "citations": [
+          {
+            "label": "S1",
+            "sourceId": "wikipedia-24544"
+          },
+          {
+            "label": "S2",
+            "sourceId": "wikipedia-1430539"
+          }
+        ],
+        "comparison": {
+          "conflicts": [],
+          "agreements": []
+        },
+        "freshness": "fresh",
+        "limitations": [],
+        "generated": true,
+        "cache": "miss",
+        "answerFactIds": [
+          "wikipedia-24544-F1"
+        ]
+      }
+    },
+    {
+      "name": "academic",
+      "query": "find research papers on solar energy",
+      "wallMs": 4279,
+      "status": "answered",
+      "code": "AWI_EVIDENCE_READY",
+      "web": {
+        "schemaVersion": 1,
+        "status": "answered",
+        "code": "AWI_EVIDENCE_READY",
+        "reply": "The sources report:\nSolar energy — published work: Solar energy (as of 1959-01-01). [S1]\n[S1] Solar energy — https://doi.org/10.1016%2F0038-092x(59)90069-6 — Crossref and depositing publishers; bibliographic metadata only\n[S2] Treatise on solar energy—Vol. 1: Fundamentals of solar energy — https://doi.org/10.1016%2F0038-092x(84)90225-1 — Crossref and depositing publishers; bibliographic metadata only\n[S3] Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS — https://doi.org/10.1016%2Fj.solmat.2005.04.002 — Crossref and depositing publishers; bibliographic metadata only",
+        "sources": [
+          {
+            "id": "crossref-10.1016%2F0038-092x(59)90069-6",
+            "provider": "crossref",
+            "url": "https://doi.org/10.1016%2F0038-092x(59)90069-6",
+            "title": "Solar energy",
+            "publishedAt": "1959-01-01",
+            "retrievedAt": 1796584531485,
+            "expiresAt": 1796606131485,
+            "license": "Bibliographic metadata; abstracts/full text excluded",
+            "attribution": "Crossref and depositing publishers; bibliographic metadata only",
+            "credibility": {
+              "basis": "Publisher-deposited metadata; not proof of peer review",
+              "score": 0.7
+            }
+          },
+          {
+            "id": "crossref-10.1016%2F0038-092x(84)90225-1",
+            "provider": "crossref",
+            "url": "https://doi.org/10.1016%2F0038-092x(84)90225-1",
+            "title": "Treatise on solar energy—Vol. 1: Fundamentals of solar energy",
+            "publishedAt": "1984-01-01",
+            "retrievedAt": 1796584531485,
+            "expiresAt": 1796606131485,
+            "license": "Bibliographic metadata; abstracts/full text excluded",
+            "attribution": "Crossref and depositing publishers; bibliographic metadata only",
+            "credibility": {
+              "basis": "Publisher-deposited metadata; not proof of peer review",
+              "score": 0.7
+            }
+          },
+          {
+            "id": "crossref-10.1016%2Fj.solmat.2005.04.002",
+            "provider": "crossref",
+            "url": "https://doi.org/10.1016%2Fj.solmat.2005.04.002",
+            "title": "Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS",
+            "publishedAt": "2005-05-10",
+            "retrievedAt": 1796584531485,
+            "expiresAt": 1796606131485,
+            "license": "Bibliographic metadata; abstracts/full text excluded",
+            "attribution": "Crossref and depositing publishers; bibliographic metadata only",
+            "credibility": {
+              "basis": "Publisher-deposited metadata; not proof of peer review",
+              "score": 0.7
+            }
+          }
+        ],
+        "facts": [
+          {
+            "id": "crossref-10.1016%2F0038-092x(59)90069-6-F1",
+            "sourceId": "crossref-10.1016%2F0038-092x(59)90069-6",
+            "subject": "Solar energy",
+            "predicate": "published work",
+            "value": "Solar energy",
+            "kind": "metadata",
+            "unit": null,
+            "asOf": "1959-01-01",
+            "text": "Solar energy — published work: Solar energy (as of 1959-01-01)."
+          },
+          {
+            "id": "crossref-10.1016%2F0038-092x(59)90069-6-F2",
+            "sourceId": "crossref-10.1016%2F0038-092x(59)90069-6",
+            "subject": "Solar energy",
+            "predicate": "Crossref citation count",
+            "value": "1",
+            "kind": "quantity",
+            "unit": "citations",
+            "asOf": "2026-12-06T19:15:31.485Z",
+            "text": "Solar energy — Crossref citation count: 1 citations (as of 2026-12-06T19:15:31.485Z)."
+          },
+          {
+            "id": "crossref-10.1016%2F0038-092x(84)90225-1-F1",
+            "sourceId": "crossref-10.1016%2F0038-092x(84)90225-1",
+            "subject": "Treatise on solar energy—Vol. 1: Fundamentals of solar energy",
+            "predicate": "published work",
+            "value": "Treatise on solar energy—Vol. 1: Fundamentals of solar energy",
+            "kind": "metadata",
+            "unit": null,
+            "asOf": "1984-01-01",
+            "text": "Treatise on solar energy—Vol. 1: Fundamentals of solar energy — published work: Treatise on solar energy—Vol. 1: Fundamentals of solar energy (as of 1984-01-01)."
+          },
+          {
+            "id": "crossref-10.1016%2F0038-092x(84)90225-1-F2",
+            "sourceId": "crossref-10.1016%2F0038-092x(84)90225-1",
+            "subject": "Treatise on solar energy—Vol. 1: Fundamentals of solar energy",
+            "predicate": "Crossref citation count",
+            "value": "0",
+            "kind": "quantity",
+            "unit": "citations",
+            "asOf": "2026-12-06T19:15:31.485Z",
+            "text": "Treatise on solar energy—Vol. 1: Fundamentals of solar energy — Crossref citation count: 0 citations (as of 2026-12-06T19:15:31.485Z)."
+          },
+          {
+            "id": "crossref-10.1016%2Fj.solmat.2005.04.002-F1",
+            "sourceId": "crossref-10.1016%2Fj.solmat.2005.04.002",
+            "subject": "Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS",
+            "predicate": "published work",
+            "value": "Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS",
+            "kind": "metadata",
+            "unit": null,
+            "asOf": "2005-05-10",
+            "text": "Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS — published work: Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS (as of 2005-05-10)."
+          },
+          {
+            "id": "crossref-10.1016%2Fj.solmat.2005.04.002-F2",
+            "sourceId": "crossref-10.1016%2Fj.solmat.2005.04.002",
+            "subject": "Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS",
+            "predicate": "Crossref citation count",
+            "value": "0",
+            "kind": "quantity",
+            "unit": "citations",
+            "asOf": "2026-12-06T19:15:31.485Z",
+            "text": "Symposium: SOLAR CELLS & SOLAR ENERGY MATERIALS — Crossref citation count: 0 citations (as of 2026-12-06T19:15:31.485Z)."
+          }
+        ],
+        "citations": [
+          {
+            "label": "S1",
+            "sourceId": "crossref-10.1016%2F0038-092x(59)90069-6"
+          },
+          {
+            "label": "S2",
+            "sourceId": "crossref-10.1016%2F0038-092x(84)90225-1"
+          },
+          {
+            "label": "S3",
+            "sourceId": "crossref-10.1016%2Fj.solmat.2005.04.002"
+          }
+        ],
+        "comparison": {
+          "conflicts": [],
+          "agreements": []
+        },
+        "freshness": "fresh",
+        "limitations": [],
+        "generated": true,
+        "cache": "miss",
+        "answerFactIds": [
+          "crossref-10.1016%2F0038-092x(59)90069-6-F1"
+        ]
+      }
+    },
+    {
+      "name": "numerical",
+      "query": "search population of Berlin",
+      "wallMs": 1992,
+      "status": "answered",
+      "code": "AWI_EVIDENCE_READY",
+      "web": {
+        "schemaVersion": 1,
+        "status": "partial",
+        "code": "AWI_EVIDENCE_READY",
+        "reply": "Berlin — population: 3685265 people (as of 2024-12-31T00:00:00Z). [S1]\nConflicting same-date quantities were not resolved automatically.\n[S1] Berlin — https://www.wikidata.org/wiki/Q64 — Wikidata contributors; https://creativecommons.org/publicdomain/zero/1.0/",
+        "sources": [
+          {
+            "id": "wikidata-Q64",
+            "provider": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q64",
+            "title": "Berlin",
+            "publishedAt": null,
+            "retrievedAt": 1796584535764,
+            "expiresAt": 1796606135764,
+            "license": "CC0 (structured data)",
+            "attribution": "Wikidata contributors; https://creativecommons.org/publicdomain/zero/1.0/",
+            "credibility": {
+              "basis": "Community-maintained structured assertions; qualifiers matter",
+              "score": 0.6
+            }
+          }
+        ],
+        "facts": [
+          {
+            "id": "wikidata-Q64-F1",
+            "sourceId": "wikidata-Q64",
+            "subject": "Berlin",
+            "predicate": "population",
+            "value": "3913644",
+            "kind": "quantity",
+            "unit": "people",
+            "asOf": "2025-12-31T00:00:00Z",
+            "text": "Berlin — population: 3913644 people (as of 2025-12-31T00:00:00Z)."
+          },
+          {
+            "id": "wikidata-Q64-F2",
+            "sourceId": "wikidata-Q64",
+            "subject": "Berlin",
+            "predicate": "population",
+            "value": "3700577",
+            "kind": "quantity",
+            "unit": "people",
+            "asOf": "2025-12-31T00:00:00Z",
+            "text": "Berlin — population: 3700577 people (as of 2025-12-31T00:00:00Z)."
+          },
+          {
+            "id": "wikidata-Q64-F3",
+            "sourceId": "wikidata-Q64",
+            "subject": "Berlin",
+            "predicate": "population",
+            "value": "3685265",
+            "kind": "quantity",
+            "unit": "people",
+            "asOf": "2024-12-31T00:00:00Z",
+            "text": "Berlin — population: 3685265 people (as of 2024-12-31T00:00:00Z)."
+          }
+        ],
+        "citations": [
+          {
+            "label": "S1",
+            "sourceId": "wikidata-Q64"
+          }
+        ],
+        "comparison": {
+          "conflicts": [
+            {
+              "key": "[\"berlin\",\"population\",\"people\",\"2025-12-31T00:00:00Z\"]",
+              "factIds": [
+                "wikidata-Q64-F1",
+                "wikidata-Q64-F2"
+              ]
+            }
+          ],
+          "agreements": []
+        },
+        "freshness": "fresh",
+        "limitations": [
+          "Conflicting same-date quantities were not resolved automatically."
+        ],
+        "generated": false,
+        "cache": "miss",
+        "answerFactIds": [
+          "wikidata-Q64-F3"
+        ]
+      }
+    },
+    {
+      "name": "comparison",
+      "query": "compare sources on photosynthesis",
+      "wallMs": 3556,
+      "status": "answered",
+      "code": "AWI_EVIDENCE_READY",
+      "web": {
+        "schemaVersion": 1,
+        "status": "answered",
+        "code": "AWI_EVIDENCE_READY",
+        "reply": "The sources report:\nphotosynthesis — description: biological process to convert light into chemical energy. [S1]\n[S1] photosynthesis — https://www.wikidata.org/wiki/Q11982 — Wikidata contributors; https://creativecommons.org/publicdomain/zero/1.0/\n[S2] Photosynthesis — https://en.wikipedia.org/?curid=24544 — Wikipedia contributors; https://creativecommons.org/licenses/by-sa/4.0/; shortened plain-text excerpt\n[S3] Photosynthesis Research — https://www.wikidata.org/wiki/Q15756144 — Wikidata contributors; https://creativecommons.org/publicdomain/zero/1.0/",
+        "sources": [
+          {
+            "id": "wikidata-Q11982",
+            "provider": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q11982",
+            "title": "photosynthesis",
+            "publishedAt": null,
+            "retrievedAt": 1796584538225,
+            "expiresAt": 1796606138225,
+            "license": "CC0 (structured data)",
+            "attribution": "Wikidata contributors; https://creativecommons.org/publicdomain/zero/1.0/",
+            "credibility": {
+              "basis": "Community-maintained structured assertions; qualifiers matter",
+              "score": 0.6
+            }
+          },
+          {
+            "id": "wikipedia-24544",
+            "provider": "wikipedia",
+            "url": "https://en.wikipedia.org/?curid=24544",
+            "title": "Photosynthesis",
+            "publishedAt": "2026-12-02T01:08:02Z",
+            "retrievedAt": 1796584537755,
+            "expiresAt": 1796606137755,
+            "license": "CC BY-SA 4.0 (text; source history required)",
+            "attribution": "Wikipedia contributors; https://creativecommons.org/licenses/by-sa/4.0/; shortened plain-text excerpt",
+            "credibility": {
+              "basis": "Community-edited reference; not primary verification",
+              "score": 0.6
+            }
+          },
+          {
+            "id": "wikidata-Q15756144",
+            "provider": "wikidata",
+            "url": "https://www.wikidata.org/wiki/Q15756144",
+            "title": "Photosynthesis Research",
+            "publishedAt": null,
+            "retrievedAt": 1796584538225,
+            "expiresAt": 1796606138225,
+            "license": "CC0 (structured data)",
+            "attribution": "Wikidata contributors; https://creativecommons.org/publicdomain/zero/1.0/",
+            "credibility": {
+              "basis": "Community-maintained structured assertions; qualifiers matter",
+              "score": 0.6
+            }
+          }
+        ],
+        "facts": [
+          {
+            "id": "wikidata-Q11982-F1",
+            "sourceId": "wikidata-Q11982",
+            "subject": "photosynthesis",
+            "predicate": "description",
+            "value": "biological process to convert light into chemical energy",
+            "kind": "statement",
+            "unit": null,
+            "asOf": null,
+            "text": "photosynthesis — description: biological process to convert light into chemical energy."
+          },
+          {
+            "id": "wikipedia-24544-F1",
+            "sourceId": "wikipedia-24544",
+            "subject": "Photosynthesis",
+            "predicate": "reference excerpt",
+            "value": "Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel th",
+            "kind": "statement",
+            "unit": null,
+            "asOf": null,
+            "text": "Photosynthesis — reference excerpt: Photosynthesis is a system of biological processes by which photopigment-bearing autotrophic organisms, such as most plants, algae and cyanobacteria, convert light energy—typically from sunlight—into the chemical energy necessary to fuel th."
+          },
+          {
+            "id": "wikidata-Q15756144-F1",
+            "sourceId": "wikidata-Q15756144",
+            "subject": "Photosynthesis Research",
+            "predicate": "description",
+            "value": "journal",
+            "kind": "statement",
+            "unit": null,
+            "asOf": null,
+            "text": "Photosynthesis Research — description: journal."
+          }
+        ],
+        "citations": [
+          {
+            "label": "S1",
+            "sourceId": "wikidata-Q11982"
+          },
+          {
+            "label": "S2",
+            "sourceId": "wikipedia-24544"
+          },
+          {
+            "label": "S3",
+            "sourceId": "wikidata-Q15756144"
+          }
+        ],
+        "comparison": {
+          "conflicts": [],
+          "agreements": []
+        },
+        "freshness": "fresh",
+        "limitations": [],
+        "generated": true,
+        "cache": "miss",
+        "answerFactIds": [
+          "wikidata-Q11982-F1"
+        ]
+      }
+    },
+    {
+      "name": "current_academic",
+      "query": "find latest research papers on solar energy",
+      "wallMs": 527,
+      "status": "answered",
+      "code": "AWI_INSUFFICIENT_EVIDENCE",
+      "web": {
+        "schemaVersion": 1,
+        "status": "partial",
+        "code": "AWI_INSUFFICIENT_EVIDENCE",
+        "reply": "Information is insufficient or conflicting; no unsupported answer was generated.\nNo verified measurement/publication within 30 days; retrieval time is not fact freshness.\n[S1] Spatial Variation of Seismic Energy Release of Himachal Pradesh — https://doi.org/10.25303%2F193da15023 — Crossref and depositing publishers; bibliographic metadata only\n[S2] Space is the Same thing as Energy-The Underlying Structure of the Observed Universe — https://doi.org/10.33140%2Fatcp.02.02.1 — Crossref and depositing publishers; bibliographic metadata only\n[S3] Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve — https://doi.org/10.3384%2Fecp1392a41 — Crossref and depositing publishers; bibliographic metadata only",
+        "sources": [
+          {
+            "id": "crossref-10.25303%2F193da15023",
+            "provider": "crossref",
+            "url": "https://doi.org/10.25303%2F193da15023",
+            "title": "Spatial Variation of Seismic Energy Release of Himachal Pradesh",
+            "publishedAt": "2102-01-31",
+            "retrievedAt": 1796584541310,
+            "expiresAt": 1796606141310,
+            "license": "Bibliographic metadata; abstracts/full text excluded",
+            "attribution": "Crossref and depositing publishers; bibliographic metadata only",
+            "credibility": {
+              "basis": "Publisher-deposited metadata; not proof of peer review",
+              "score": 0.7
+            }
+          },
+          {
+            "id": "crossref-10.33140%2Fatcp.02.02.1",
+            "provider": "crossref",
+            "url": "https://doi.org/10.33140%2Fatcp.02.02.1",
+            "title": "Space is the Same thing as Energy-The Underlying Structure of the Observed Universe",
+            "publishedAt": "2029-05-15",
+            "retrievedAt": 1796584541310,
+            "expiresAt": 1796606141310,
+            "license": "Bibliographic metadata; abstracts/full text excluded",
+            "attribution": "Crossref and depositing publishers; bibliographic metadata only",
+            "credibility": {
+              "basis": "Publisher-deposited metadata; not proof of peer review",
+              "score": 0.7
+            }
+          },
+          {
+            "id": "crossref-10.3384%2Fecp1392a41",
+            "provider": "crossref",
+            "url": "https://doi.org/10.3384%2Fecp1392a41",
+            "title": "Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve",
+            "publishedAt": "2103-09-09",
+            "retrievedAt": 1796584541310,
+            "expiresAt": 1796606141310,
+            "license": "Bibliographic metadata; abstracts/full text excluded",
+            "attribution": "Crossref and depositing publishers; bibliographic metadata only",
+            "credibility": {
+              "basis": "Publisher-deposited metadata; not proof of peer review",
+              "score": 0.7
+            }
+          }
+        ],
+        "facts": [
+          {
+            "id": "crossref-10.25303%2F193da15023-F1",
+            "sourceId": "crossref-10.25303%2F193da15023",
+            "subject": "Spatial Variation of Seismic Energy Release of Himachal Pradesh",
+            "predicate": "published work",
+            "value": "Spatial Variation of Seismic Energy Release of Himachal Pradesh",
+            "kind": "metadata",
+            "unit": null,
+            "asOf": "2102-01-31",
+            "text": "Spatial Variation of Seismic Energy Release of Himachal Pradesh — published work: Spatial Variation of Seismic Energy Release of Himachal Pradesh (as of 2102-01-31)."
+          },
+          {
+            "id": "crossref-10.25303%2F193da15023-F2",
+            "sourceId": "crossref-10.25303%2F193da15023",
+            "subject": "Spatial Variation of Seismic Energy Release of Himachal Pradesh",
+            "predicate": "Crossref citation count",
+            "value": "0",
+            "kind": "quantity",
+            "unit": "citations",
+            "asOf": "2026-12-06T19:15:41.310Z",
+            "text": "Spatial Variation of Seismic Energy Release of Himachal Pradesh — Crossref citation count: 0 citations (as of 2026-12-06T19:15:41.310Z)."
+          },
+          {
+            "id": "crossref-10.33140%2Fatcp.02.02.1-F1",
+            "sourceId": "crossref-10.33140%2Fatcp.02.02.1",
+            "subject": "Space is the Same thing as Energy-The Underlying Structure of the Observed Universe",
+            "predicate": "published work",
+            "value": "Space is the Same thing as Energy-The Underlying Structure of the Observed Universe",
+            "kind": "metadata",
+            "unit": null,
+            "asOf": "2029-05-15",
+            "text": "Space is the Same thing as Energy-The Underlying Structure of the Observed Universe — published work: Space is the Same thing as Energy-The Underlying Structure of the Observed Universe (as of 2029-05-15)."
+          },
+          {
+            "id": "crossref-10.33140%2Fatcp.02.02.1-F2",
+            "sourceId": "crossref-10.33140%2Fatcp.02.02.1",
+            "subject": "Space is the Same thing as Energy-The Underlying Structure of the Observed Universe",
+            "predicate": "Crossref citation count",
+            "value": "0",
+            "kind": "quantity",
+            "unit": "citations",
+            "asOf": "2026-12-06T19:15:41.310Z",
+            "text": "Space is the Same thing as Energy-The Underlying Structure of the Observed Universe — Crossref citation count: 0 citations (as of 2026-12-06T19:15:41.310Z)."
+          },
+          {
+            "id": "crossref-10.3384%2Fecp1392a41-F1",
+            "sourceId": "crossref-10.3384%2Fecp1392a41",
+            "subject": "Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve",
+            "predicate": "published work",
+            "value": "Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve",
+            "kind": "metadata",
+            "unit": null,
+            "asOf": "2103-09-09",
+            "text": "Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve — published work: Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve (as of 2103-09-09)."
+          },
+          {
+            "id": "crossref-10.3384%2Fecp1392a41-F2",
+            "sourceId": "crossref-10.3384%2Fecp1392a41",
+            "subject": "Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve",
+            "predicate": "Crossref citation count",
+            "value": "0",
+            "kind": "quantity",
+            "unit": "citations",
+            "asOf": "2026-12-06T19:15:41.310Z",
+            "text": "Investigation on Velocity Response and Energy Saving Performance of Water Hydraulic Systems Without Using Servo Valve — Crossref citation count: 0 citations (as of 2026-12-06T19:15:41.310Z)."
+          }
+        ],
+        "citations": [
+          {
+            "label": "S1",
+            "sourceId": "crossref-10.25303%2F193da15023"
+          },
+          {
+            "label": "S2",
+            "sourceId": "crossref-10.33140%2Fatcp.02.02.1"
+          },
+          {
+            "label": "S3",
+            "sourceId": "crossref-10.3384%2Fecp1392a41"
+          }
+        ],
+        "comparison": {
+          "conflicts": [],
+          "agreements": []
+        },
+        "freshness": "insufficient",
+        "limitations": [
+          "No verified measurement/publication within 30 days; retrieval time is not fact freshness."
+        ],
+        "generated": false,
+        "cache": "miss",
+        "answerFactIds": []
+      }
+    },
+    {
+      "name": "unsupported_current",
+      "query": "current weather in Berlin",
+      "wallMs": 1,
+      "status": "unavailable",
+      "code": "AWI_PROVIDER_NOT_CONFIGURED",
+      "web": {
+        "schemaVersion": 1,
+        "status": "unavailable",
+        "code": "AWI_PROVIDER_NOT_CONFIGURED",
+        "reply": "No sufficiently current, supported information is available.",
+        "sources": [],
+        "facts": [],
+        "citations": [],
+        "comparison": {
+          "conflicts": [],
+          "agreements": []
+        },
+        "freshness": "insufficient",
+        "limitations": [],
+        "generated": false,
+        "cache": "miss",
+        "answerFactIds": []
+      }
+    }
+  ],
+  "network": [
+    {
+      "host": "en.wikipedia.org",
+      "path": "/w/api.php",
+      "status": 200,
+      "headerMs": 590
+    },
+    {
+      "host": "api.crossref.org",
+      "path": "/works",
+      "status": 200,
+      "headerMs": 614
+    },
+    {
+      "host": "www.wikidata.org",
+      "path": "/w/api.php",
+      "status": 200,
+      "headerMs": 512
+    },
+    {
+      "host": "www.wikidata.org",
+      "path": "/w/api.php",
+      "status": 200,
+      "headerMs": 762
+    },
+    {
+      "host": "en.wikipedia.org",
+      "path": "/w/api.php",
+      "status": 200,
+      "headerMs": 467
+    },
+    {
+      "host": "www.wikidata.org",
+      "path": "/w/api.php",
+      "status": 200,
+      "headerMs": 532
+    },
+    {
+      "host": "api.crossref.org",
+      "path": "/works",
+      "status": 200,
+      "headerMs": 522
+    }
+  ],
+  "approvals": [
+    {
+      "query": "photosynthesis",
+      "intent": "reference",
+      "providers": [
+        "wikipedia"
+      ]
+    },
+    {
+      "query": "solar energy",
+      "intent": "academic",
+      "providers": [
+        "crossref"
+      ]
+    },
+    {
+      "query": "Berlin",
+      "intent": "population",
+      "providers": [
+        "wikidata"
+      ]
+    },
+    {
+      "query": "photosynthesis",
+      "intent": "comparison",
+      "providers": [
+        "wikipedia",
+        "wikidata"
+      ]
+    },
+    {
+      "query": "solar energy",
+      "intent": "academic",
+      "providers": [
+        "crossref"
+      ]
+    }
+  ],
+  "localModelCalls": 3,
+  "localModelOutputs": [
+    {
+      "wallMs": 4093,
+      "reply": "{\"factIds\":[\"F1\"],\"intro\":\"The sources report:\"}"
+    },
+    {
+      "wallMs": 3593,
+      "reply": "{\"factIds\":[\"F1\"],\"intro\":\"The sources report:\"}"
+    },
+    {
+      "wallMs": 2549,
+      "reply": "{\"factIds\":[\"F1\"],\"intro\":\"The sources report:\"}"
+    }
+  ],
+  "cloudCalls": 0
+}

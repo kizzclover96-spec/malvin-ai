@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T20:24:15.518Z",
+  "scope": "Developer evaluation only, not production/native resource approval",
+  "resources": [
+    {
+      "id": "whisper-windows",
+      "file": "whisper-bin-Win32.zip",
+      "url": "https://github.com/ggml-org/whisper.cpp/releases/download/b5907/whisper-bin-Win32.zip",
+      "bytes": 5742070,
+      "sha256": "6758a64559eaf8a83e74b50040a234fb9a690c6e97190c1576216c90bbd8f7ec",
+      "license": "MIT",
+      "provenance": "official GitHub release digest",
+      "revision": "5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec"
+    },
+    {
+      "id": "whisper-tiny-en-q5",
+      "file": "ggml-tiny.en-q5_1.bin",
+      "url": "https://huggingface.co/ggerganov/whisper.cpp/resolve/5359861c739e955e79d9a303bcbc70fb988958b1/ggml-tiny.en-q5_1.bin",
+      "bytes": 32166155,
+      "sha256": "c77c5766f1cef09b6b7d47f21b546cbddd4157886b3b5d6d4f709e91e66c7c2b",
+      "license": "MIT",
+      "provenance": "pinned official model LFS digest",
+      "revision": "5359861c739e955e79d9a303bcbc70fb988958b1"
+    },
+    {
+      "id": "piper-hifi92",
+      "file": "en_US-hifi_tts_92-medium.onnx",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx",
+      "bytes": 63221984,
+      "sha256": "14d19c09e5b08c9416ef856fd669118f91813b0772714e3d989adbd70f05ff91",
+      "license": "dataset CC BY 4.0; model card/provenance retained",
+      "provenance": "pinned model LFS digest",
+      "revision": "b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25"
+    },
+    {
+      "id": "piper-config",
+      "file": "en_US-hifi_tts_92-medium.onnx.json",
+      "url": "https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hifi_tts_92/medium/en_US-hifi_tts_92-medium.onnx.json",
+      "bytes": 6409,
+      "license": "voice configuration; see model card",
+      "revision": "b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25",
+      "sha256": "e593b75cb2795f02e3094831754746d1a9a5abfeb1f05f948c8d1753874e288b"
+    },
+    {
+      "id": "piper-card",
+      "file": "PIPER_MODEL_CARD.md",
+      "url": "https://huggingface.co/rhasspy/piper-voices/raw/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hifi_tts_92/medium/MODEL_CARD",
+      "bytes": 1422,
+      "license": "model provenance; Hi-Fi TTS NVIDIA CC BY 4.0 attribution",
+      "revision": "b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25",
+      "sha256": "62cafa98605100626d876aadcfd3dfa961cac263fa338b1fe17fe0989545e700"
+    },
+    {
+      "id": "vosk-small-en",
+      "file": "vosk-model-small-en-us-0.15.zip",
+      "url": "https://alphacephei.com/vosk/models/vosk-model-small-en-us-0.15.zip",
+      "maximumBytes": 50000000,
+      "license": "Apache-2.0",
+      "provenance": "official HTTPS first-fetch pin; no independent published SHA established",
+      "bytes": 41205931,
+      "sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498"
+    },
+    {
+      "id": "whisper-license",
+      "file": "WHISPER_LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/ggml-org/whisper.cpp/5eaee0cc9024eb9e9a99469199920c8b7f5cb9ec/LICENSE",
+      "maximumBytes": 10000,
+      "license": "MIT",
+      "bytes": 1078,
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d"
+    }
+  ]
+}

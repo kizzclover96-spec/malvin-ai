@@ -1,0 +1,9 @@
+{
+  "offlineSummary": "User-provided business priorities and planning. Offline responses are limited to saved settings, supported commands, and real device data.",
+  "onlineTopics": [
+    "Priorities",
+    "Planning",
+    "User-provided business context"
+  ],
+  "status": "planned"
+}

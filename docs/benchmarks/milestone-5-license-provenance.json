@@ -1,0 +1,28 @@
+{
+  "verifiedAt": "2026-12-06T19:49:21.680Z",
+  "scope": "Existing local evaluation artifacts; no new model distribution or dependency",
+  "records": [
+    {
+      "name": "llama.cpp-MIT.txt",
+      "url": "https://raw.githubusercontent.com/ggml-org/llama.cpp/1579b02545274244eb159d204218d8dfab37baf0/LICENSE",
+      "sha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "verifiedSha256": "94f29bbed6a22c35b992c5c6ebf0e7c92f13b836b90f36f461c9cf2f0f1d010d",
+      "bytes": 1078
+    },
+    {
+      "name": "qwen2.5-1.5b-instruct-q4-k-m-LICENSE.txt",
+      "url": "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/LICENSE",
+      "sha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "verifiedSha256": "832dd9e00a68dd83b3c3fb9f5588dad7dcf337a0db50f7d9483f310cd292e92e",
+      "bytes": 11343
+    },
+    {
+      "name": "LICENSE-LLVM-OpenMP",
+      "source": "Verified llama-b12977-bin-win-cpu-x64.zip / LICENSE-LLVM-OpenMP",
+      "license": "Apache-2.0 WITH LLVM-exception",
+      "sha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+      "verifiedSha256": "fdad1758a9e1f9d5a81e18879b3406772115edc92c24bfa36b70c654f325e8e4",
+      "bytes": 19741
+    }
+  ]
+}

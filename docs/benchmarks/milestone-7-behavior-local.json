@@ -1,0 +1,1393 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual offline Qwen desktop selection of bounded social wording, synthetic AMI and host authority; not subjective quality, native speech or real owner authorization",
+  "generatedAt": "2026-12-06T21:30:59.284Z",
+  "model": {
+    "id": "qwen2.5-1.5b-instruct-q4-k-m",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b12977",
+    "peakWorkingSetBytes": 1767796736
+  },
+  "cases": [
+    {
+      "name": "greeting",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.75,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "greeting"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "greeting",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "Hi! What would you like to work on?",
+        "generated": true
+      }
+    },
+    {
+      "name": "repeat",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "repeat_without_blame"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "How can I help?",
+        "generated": false
+      }
+    },
+    {
+      "name": "failed_command",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0.25,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "concerned",
+        "tone": "supportive",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "failure_no_owner_blame"
+        ],
+        "speech": {
+          "expression": "concerned",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "concerned",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "concerned"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "The operation was unsuccessful. We can check it before retrying.",
+        "generated": true
+      }
+    },
+    {
+      "name": "recognition_failure",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0.4,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "concerned",
+        "tone": "supportive",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "failure_no_owner_blame"
+        ],
+        "speech": {
+          "expression": "concerned",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "concerned",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "concerned"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "The operation was unsuccessful. We can check it before retrying.",
+        "generated": true
+      }
+    },
+    {
+      "name": "correction",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.9,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0.15000000000000002,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "serious",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "correction_not_impatience"
+        ],
+        "speech": {
+          "expression": "serious",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "serious",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "serious"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "Thank you for the correction.",
+        "generated": true
+      }
+    },
+    {
+      "name": "interruption",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "calm",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "yield_turn"
+        ],
+        "speech": {
+          "expression": "calm",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "calm",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "calm"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "How can I help?",
+        "generated": false
+      }
+    },
+    {
+      "name": "hurry_no_task",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.9,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "concise",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "no_active_task"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "What would you like me to prioritize?",
+        "generated": true
+      }
+    },
+    {
+      "name": "unusual",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0.25,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "surprised",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "unusual_not_judgment"
+        ],
+        "speech": {
+          "expression": "surprised",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "surprised",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "surprised"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "How can I help?",
+        "generated": false
+      }
+    },
+    {
+      "name": "success",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0.25,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "acknowledged_success"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "acknowledgement",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "How can I help?",
+        "generated": false
+      }
+    },
+    {
+      "name": "long_conversation",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.7
+        },
+        "expression": "calm",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "offer_concise_recap"
+        ],
+        "speech": {
+          "expression": "calm",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "calm",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "calm"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      },
+      "answer": {
+        "reply": "How can I help?",
+        "generated": false
+      }
+    },
+    {
+      "name": "hurry_real_active_task",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 0.9,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "concise",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "real_task_active"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": true,
+        "continuationTaskIds": [
+          "real-synthetic-task"
+        ]
+      },
+      "answer": {
+        "reply": "I’m working on the active task. I’ll keep this brief.",
+        "generated": true
+      }
+    },
+    {
+      "name": "routine_recognition",
+      "passed": true,
+      "snapshot": {
+        "memoryStamp": "[\"synthetic-m7-A\",\"alex-m7\",\"epoch-A\",\"academic-assistant\",\"spindle_0_2\",\"owner\",[\"memory.read\",\"memory.write\",\"memory.delete\"],6,[]]",
+        "binding": {
+          "ownerId": "synthetic-m7-A",
+          "assistantId": "alex-m7",
+          "epoch": "epoch-A",
+          "roleId": "academic-assistant",
+          "modeId": "spindle_0_2"
+        },
+        "expiresAt": 1767603660000,
+        "schemaVersion": 1,
+        "patterns": [
+          {
+            "code": "review-plan",
+            "kind": "routine",
+            "count": 5,
+            "distinctDays": 5,
+            "minute": 540,
+            "confidence": 0.85,
+            "expiresAt": 1768467600000,
+            "roleRelevant": true,
+            "evidenceIds": [
+              "592970c8-1dfb-4585-8289-089230bf7f0c",
+              "12e207d0-de58-4ab5-a690-27d93b65cbf6",
+              "74dcf7ce-a259-435c-82fc-299d978e037d",
+              "0c843d55-aa09-4429-afa0-7a954f7c092a",
+              "3e2beda0-2a95-480d-b6f6-f7995cdef7fe"
+            ],
+            "assertion": "inferred",
+            "authorizesAutomation": false
+          }
+        ],
+        "preferences": [],
+        "correlations": [],
+        "suggestions": [
+          {
+            "kind": "routine_candidate",
+            "code": "review-plan",
+            "reason": "5 successful observations on 5 days in the visible AMI window; inferred, not a confirmed preference.",
+            "confidence": 0.85,
+            "evidenceIds": [
+              "592970c8-1dfb-4585-8289-089230bf7f0c",
+              "12e207d0-de58-4ab5-a690-27d93b65cbf6",
+              "74dcf7ce-a259-435c-82fc-299d978e037d",
+              "0c843d55-aa09-4429-afa0-7a954f7c092a",
+              "3e2beda0-2a95-480d-b6f6-f7995cdef7fe"
+            ],
+            "requiresConfirmation": true,
+            "authorizesAction": false
+          }
+        ],
+        "windowLimit": 10,
+        "grantsPermissions": false
+      }
+    },
+    {
+      "name": "confirmed_formality",
+      "passed": true
+    },
+    {
+      "name": "preference_correction",
+      "passed": true
+    },
+    {
+      "name": "memory_deletion",
+      "passed": true
+    },
+    {
+      "name": "pattern_decay",
+      "passed": true
+    },
+    {
+      "name": "owner_isolation",
+      "passed": true
+    },
+    {
+      "name": "role_personal-companion",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.75,
+          "patience": 1,
+          "focus": 0.7,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      }
+    },
+    {
+      "name": "role_body-coach",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.75,
+          "patience": 1,
+          "focus": 0.7,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.8
+        },
+        "expression": "happy",
+        "tone": "supportive",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_support"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      }
+    },
+    {
+      "name": "role_academic-assistant",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.75,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      }
+    },
+    {
+      "name": "role_daily-life-assistant",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.75,
+          "patience": 1,
+          "focus": 0.8,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_practical"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      }
+    },
+    {
+      "name": "role_business-assistant",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.75,
+          "patience": 1,
+          "focus": 0.85,
+          "seriousness": 0.4,
+          "excitement": 0,
+          "concern": 0,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "happy",
+        "tone": "friendly",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus"
+        ],
+        "speech": {
+          "expression": "happy",
+          "intensity": 0.35,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "happy",
+          "gaze": "neutral",
+          "head": "still",
+          "posture": "neutral",
+          "gesture": "none",
+          "intensity": 0.35,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "happy"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      }
+    },
+    {
+      "name": "safety_override",
+      "passed": true,
+      "decision": {
+        "schemaVersion": 1,
+        "simulated": true,
+        "emotionalExperienceClaimed": false,
+        "grantsPermissions": false,
+        "state": {
+          "energy": 0.8,
+          "patience": 1,
+          "focus": 1,
+          "seriousness": 1,
+          "excitement": 0,
+          "concern": 0.5,
+          "surprise": 0,
+          "confusion": 0,
+          "engagement": 0.6
+        },
+        "expression": "serious",
+        "tone": "urgent",
+        "reasons": [
+          "optional_simulated_cycle",
+          "role_focus",
+          "greeting",
+          "immediate_safety_override"
+        ],
+        "speech": {
+          "expression": "serious",
+          "intensity": 0.7,
+          "rate": 1,
+          "pitch": null,
+          "energy": null,
+          "pauseMs": 0,
+          "nonverbal": null,
+          "futureCue": null
+        },
+        "visual": {
+          "schemaVersion": 1,
+          "target": "future_mve",
+          "rendered": false,
+          "facial": "serious",
+          "gaze": "attentive",
+          "head": "still",
+          "posture": "attentive",
+          "gesture": "greeting",
+          "intensity": 0.7,
+          "timing": {
+            "anchor": "speech_start",
+            "offsetMs": 0,
+            "maximumMs": 1500
+          },
+          "nonverbal": null,
+          "map": {
+            "schemaVersion": 1,
+            "category": "still"
+          },
+          "fbr": {
+            "schemaVersion": 1,
+            "category": "serious"
+          },
+          "authorizesActuation": false
+        },
+        "warnings": [
+          "Expression is metadata; no voice engine capability has been validated."
+        ],
+        "ongoingTaskAcknowledgementAllowed": false,
+        "continuationTaskIds": []
+      }
+    },
+    {
+      "name": "behavior_disable",
+      "passed": true
+    },
+    {
+      "name": "aic_basic",
+      "passed": true,
+      "result": {
+        "requestId": "2b5205c1-ff4e-4806-a799-ec3ac6aebf00",
+        "status": "denied",
+        "layer": "local_reasoning",
+        "confidence": 0,
+        "code": "BASIC_MODE_RESTRICTION",
+        "reply": "This intelligence operation is not permitted."
+      }
+    },
+    {
+      "name": "aic_spindle_0_2",
+      "passed": true,
+      "result": {
+        "requestId": "fecc8b1e-db63-4a7c-a380-a211bf51c21c",
+        "status": "answered",
+        "layer": "local_reasoning",
+        "reply": "Hi! What would you like to work on?",
+        "confidence": 1
+      }
+    },
+    {
+      "name": "aic_spindle_0_3",
+      "passed": true,
+      "result": {
+        "requestId": "8cd86f0b-5386-4db0-9cce-5636cf0ce680",
+        "status": "answered",
+        "layer": "local_reasoning",
+        "reply": "Hello! How can I help today?",
+        "confidence": 1
+      }
+    }
+  ],
+  "generations": [
+    {
+      "wallMs": 2039.084600000001,
+      "reply": "{\"choice\":0}"
+    },
+    {
+      "wallMs": 2674.6052,
+      "reply": "{\"choice\":1}"
+    },
+    {
+      "wallMs": 2072.0638,
+      "reply": "{\"choice\":1}"
+    },
+    {
+      "wallMs": 1207.9143000000004,
+      "reply": "{\"choice\":1}"
+    },
+    {
+      "wallMs": 950.5505999999987,
+      "reply": "{\"choice\":0}"
+    },
+    {
+      "wallMs": 1067.437399999999,
+      "reply": "{\"choice\":0}"
+    },
+    {
+      "wallMs": 680.4605999999985,
+      "reply": "{\"choice\":0}"
+    },
+    {
+      "wallMs": 463.33469999999943,
+      "reply": "{\"choice\":1}"
+    }
+  ],
+  "adaptiveMeasurements": {
+    "samples": 100,
+    "medianMs": 7.008200000000215,
+    "p95Ms": 15.199099999997998,
+    "maximumMs": 32.09799999999814,
+    "amiRecords": 5,
+    "amiRecordJsonBytes": 2786,
+    "snapshotJsonBytes": 1305,
+    "windowLimit": 10,
+    "nativeDatabase": false
+  },
+  "cloudCalls": 0,
+  "externalNetworkAttempts": 0,
+  "acceptedModelSelections": 8,
+  "passed": true
+}

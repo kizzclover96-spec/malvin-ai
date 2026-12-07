@@ -1,0 +1,12 @@
+{
+  "name": "anthony-assistant-backend",
+  "private": true,
+  "version": "0.2.0",
+  "type": "module",
+  "description": "Gemini backend for Anthony Connected mode. The API key stays on this server.",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node selftest.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

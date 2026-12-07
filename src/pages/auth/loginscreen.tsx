@@ -1,77 +1,52 @@
 
-import React, { useState } from "react";
-import { auth, functions } from "../../firebase";
+import React, { useEffect, useState } from "react";
+import { auth } from "../../studio/firebase-auth";
 import {
   GoogleAuthProvider,
-  FacebookAuthProvider,
-  OAuthProvider,
+  sendPasswordResetEmail,
+  setPersistence,
+  browserLocalPersistence,
+  browserSessionPersistence,
   signInWithCredential,
   signInWithPopup,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
 } from "firebase/auth";
-import { httpsCallable } from "firebase/functions";
 import * as Sentry from "@sentry/react";
 import { GoogleAuth } from "@codetrix-studio/capacitor-google-auth";
 import { Capacitor } from "@capacitor/core";
 import { useNavigate } from "react-router-dom";
-import { ref, update, serverTimestamp } from "firebase/database";
-import { db } from "../../firebase";
-import { initializeUser } from "../../services/initializeUser";
+
+const resetConfirmation = "If an account exists for that email, a reset link has been sent.";
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSignUp, setIsSignUp] = useState(false);
   const [agreed, setAgreed] = useState(false);
-  const [rememberMe, setRememberMe] = useState(false);
+  const [rememberMe, setRememberMe] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const navigate = useNavigate();
+  const [persistenceChoice, setPersistenceChoice] = useState<boolean | null>(null);
+  const [persistenceError, setPersistenceError] = useState(false);
 
-  /*
-   * ---------------------------------------------------------
-   * USER SECURITY METADATA
-   * ---------------------------------------------------------
-   */
+  useEffect(() => {
+    let current = true;
+    setPersistenceError(false);
+    setPersistenceChoice(null);
+    auth.authStateReady()
+      .then(() => {
+        if (current && !auth.currentUser) {
+          return setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
+        }
+      })
+      .then(() => { if (current) setPersistenceChoice(rememberMe); })
+      .catch(() => { if (current) setPersistenceError(true); });
+    return () => { current = false; };
+  }, [rememberMe]);
 
-  const saveUserMetadata = async (userUid: string) => {
-    try {
-      const ipRes = await fetch("https://api.ipify.org?format=json");
-      const { ip } = await ipRes.json();
-
-      const userAgent = navigator.userAgent;
-
-      const userRef = ref(db, `users/${userUid}/security`);
-
-      await update(userRef, {
-        lastIp: ip,
-        userAgent: userAgent,
-        lastLogin: serverTimestamp(),
-      });
-    } catch (err) {
-      console.error("Security logging failed:", err);
-    }
-  };
-
-  /*
-   * ---------------------------------------------------------
-   * COMMON SOCIAL LOGIN FINALIZER
-   * ---------------------------------------------------------
-   */
-
-  const finishSocialLogin = async (userCredential: any) => {
-    if (userCredential?.user) {
-      await saveUserMetadata(userCredential.user.uid);
-      await initializeUser(userCredential.user);
-    }
-  };
-
-  /*
-   * ---------------------------------------------------------
-   * PASSWORD RESET
-   * ---------------------------------------------------------
-   */
+  const signInDisabled = !agreed || isSubmitting || persistenceChoice !== rememberMe;
 
   const handleForgotPassword = async () => {
     if (!email) {
@@ -84,26 +59,21 @@ export default function Login() {
     setIsSubmitting(true);
 
     try {
-      const requestReset = httpsCallable(
-        functions,
-        "requestAccountPasswordReset"
-      );
+      await sendPasswordResetEmail(auth, email.trim());
 
-      await requestReset({ email });
-
-      alert(
-        "If an account exists for that email, a reset link has been sent."
-      );
+      alert(resetConfirmation);
     } catch (error: any) {
       Sentry.captureException(error, {
         extra: { flow: "forgotPassword" },
       });
 
-      alert(
-        error?.code === "functions/resource-exhausted"
-          ? "Too many attempts. Please wait a bit before trying again."
-          : "Something went wrong sending the reset email. Please try again shortly."
-      );
+      if (error?.code === "auth/user-not-found") {
+        alert(resetConfirmation);
+      } else if (error?.code === "auth/too-many-requests") {
+        alert("Too many attempts. Please wait before trying again.");
+      } else {
+        alert("Unable to request a reset. Check your connection and try again shortly.");
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -116,13 +86,11 @@ export default function Login() {
    */
 
   const handleGoogleLogin = async () => {
-    if (!agreed || isSubmitting) return;
+    if (signInDisabled) return;
 
     setIsSubmitting(true);
 
     try {
-      let userCredential;
-
       if (Capacitor.isNativePlatform()) {
         const googleUser = await GoogleAuth.signIn();
 
@@ -130,7 +98,7 @@ export default function Login() {
           googleUser.authentication.idToken
         );
 
-        userCredential = await signInWithCredential(auth, credential);
+        await signInWithCredential(auth, credential);
       } else {
         const provider = new GoogleAuthProvider();
 
@@ -138,115 +106,15 @@ export default function Login() {
           prompt: "select_account",
         });
 
-        userCredential = await signInWithPopup(auth, provider);
+        await signInWithPopup(auth, provider);
       }
 
-      await finishSocialLogin(userCredential);
     } catch (error: any) {
       Sentry.captureException(error, {
         extra: { flow: "googleLogin" },
       });
 
       alert("Google login failed: " + error.message);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  /*
-   * ---------------------------------------------------------
-   * FACEBOOK LOGIN
-   * ---------------------------------------------------------
-   */
-
-  const handleFacebookLogin = async () => {
-    if (!agreed || isSubmitting) return;
-
-    setIsSubmitting(true);
-
-    try {
-      const provider = new FacebookAuthProvider();
-
-      provider.setCustomParameters({
-        display: "popup",
-      });
-
-      const userCredential = await signInWithPopup(auth, provider);
-
-      await finishSocialLogin(userCredential);
-    } catch (error: any) {
-      Sentry.captureException(error, {
-        extra: { flow: "facebookLogin" },
-      });
-
-      alert("Facebook login failed: " + error.message);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  /*
-   * ---------------------------------------------------------
-   * APPLE LOGIN
-   * ---------------------------------------------------------
-   */
-
-  const handleAppleLogin = async () => {
-    if (!agreed || isSubmitting) return;
-
-    setIsSubmitting(true);
-
-    try {
-      const provider = new OAuthProvider("apple.com");
-
-      provider.addScope("email");
-      provider.addScope("name");
-
-      provider.setCustomParameters({
-        locale: "en",
-      });
-
-      const userCredential = await signInWithPopup(auth, provider);
-
-      await finishSocialLogin(userCredential);
-    } catch (error: any) {
-      Sentry.captureException(error, {
-        extra: { flow: "appleLogin" },
-      });
-
-      alert("Apple login failed: " + error.message);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
-
-  /*
-   * ---------------------------------------------------------
-   * YAHOO LOGIN
-   * ---------------------------------------------------------
-   */
-
-  const handleYahooLogin = async () => {
-    if (!agreed || isSubmitting) return;
-
-    setIsSubmitting(true);
-
-    try {
-      const provider = new OAuthProvider("yahoo.com");
-
-      provider.setCustomParameters({
-        prompt: "login",
-      });
-
-      const userCredential = await signInWithPopup(auth, provider);
-
-      await finishSocialLogin(userCredential);
-    } catch (error: any) {
-      Sentry.captureException(error, {
-        extra: { flow: "yahooLogin" },
-      });
-
-      alert("Yahoo login failed: " + error.message);
     } finally {
       setIsSubmitting(false);
     }
@@ -261,31 +129,25 @@ export default function Login() {
   const handleAuth = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!agreed || isSubmitting) return;
+    if (signInDisabled) return;
 
     setIsSubmitting(true);
 
     try {
-      let userCredential;
-
       if (isSignUp) {
-        userCredential = await createUserWithEmailAndPassword(
+        await createUserWithEmailAndPassword(
           auth,
           email,
           password
         );
       } else {
-        userCredential = await signInWithEmailAndPassword(
+        await signInWithEmailAndPassword(
           auth,
           email,
           password
         );
       }
 
-      if (userCredential.user) {
-        await saveUserMetadata(userCredential.user.uid);
-        await initializeUser(userCredential.user);
-      }
     } catch (error: any) {
       Sentry.captureException(error, {
         extra: {
@@ -1846,7 +1708,7 @@ export default function Login() {
             <button
               type="submit"
               className="primary-button"
-              disabled={!agreed || isSubmitting}
+              disabled={signInDisabled}
             >
               {isSubmitting
                 ? "Please wait…"
@@ -1873,7 +1735,7 @@ export default function Login() {
             <button
               type="button"
               className="social-button"
-              disabled={!agreed || isSubmitting}
+              disabled={signInDisabled}
               onClick={handleGoogleLogin}
               aria-label="Continue with Google"
               title="Continue with Google"
@@ -1885,70 +1747,9 @@ export default function Login() {
               />
             </button>
 
-            {/* APPLE */}
-
-            <button
-              type="button"
-              className="social-button"
-              disabled={!agreed || isSubmitting}
-              onClick={handleAppleLogin}
-              aria-label="Continue with Apple"
-              title="Continue with Apple"
-            >
-              <svg
-                className="apple-icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <path d="M17.05 12.9c-.02-2.05 1.67-3.04 1.75-3.09-.96-1.4-2.45-1.59-2.97-1.61-1.26-.13-2.48.75-3.12.75-.65 0-1.64-.74-2.7-.72-1.38.02-2.66.8-3.37 2.03-1.45 2.5-.37 6.18 1.02 8.2.69.99 1.5 2.1 2.58 2.06 1.04-.04 1.43-.66 2.69-.66 1.25 0 1.61.66 2.7.64 1.12-.02 1.83-1.01 2.5-2.01.79-1.14 1.12-2.24 1.14-2.3-.03-.01-2.19-.84-2.22-3.29ZM15 6.83c.57-.69.96-1.65.85-2.61-.82.03-1.82.55-2.41 1.23-.53.61-.99 1.59-.86 2.52.91.07 1.84-.46 2.42-1.14Z" />
-              </svg>
-            </button>
-
-            {/* FACEBOOK */}
-
-            <button
-              type="button"
-              className="social-button"
-              disabled={!agreed || isSubmitting}
-              onClick={handleFacebookLogin}
-              aria-label="Continue with Facebook"
-              title="Continue with Facebook"
-            >
-              <svg
-                className="facebook-icon"
-                viewBox="0 0 24 24"
-                aria-hidden="true"
-              >
-                <circle
-                  cx="12"
-                  cy="12"
-                  r="12"
-                  fill="#1877F2"
-                />
-
-                <path
-                  fill="#fff"
-                  d="M13.6 20v-7h2.3l.35-2.7H13.6V8.6c0-.78.22-1.31 1.36-1.31h1.45V4.88c-.25-.03-1.1-.1-2.08-.1-2.06 0-3.47 1.26-3.47 3.58v1.95H8.53V13h2.33v7h2.74Z"
-                />
-              </svg>
-            </button>
-
-            {/* YAHOO */}
-
-            <button
-              type="button"
-              className="social-button"
-              disabled={!agreed || isSubmitting}
-              onClick={handleYahooLogin}
-              aria-label="Continue with Yahoo"
-              title="Continue with Yahoo"
-            >
-              <span className="yahoo-icon">
-                y!
-              </span>
-            </button>
-
           </div>
+
+          {persistenceError && <p role="alert">Browser sign-in storage is unavailable. Check your browser settings and reload to try again.</p>}
 
           {/* SWITCH */}
 

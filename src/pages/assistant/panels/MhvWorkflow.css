@@ -1,0 +1,22 @@
+.mhv-workflow button.mhv-choice {
+  border: 2px solid #94a3b8;
+  background: #f8fafc;
+  color: #172a45;
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+.mhv-workflow button.mhv-choice:hover { border-color: #2563eb; background: #eff6ff; }
+.mhv-workflow button.mhv-choice[aria-pressed="true"] { border-color: #1d4ed8; background: #dbeafe; color: #1e3a8a; }
+.mhv-workflow button.mhv-verify {
+  border: 1px solid #1d4ed8;
+  background: #1d4ed8;
+  color: #fff;
+  padding: 0.75rem 1.25rem;
+  font-size: 1rem;
+  font-weight: 700;
+}
+.mhv-workflow button.mhv-verify:hover:not(:disabled) { background: #1e40af; }
+.mhv-workflow button.mhv-verify:disabled { border-color: #cbd5e1; background: #e2e8f0; color: #64748b; box-shadow: none; cursor: not-allowed; }
+.mhv-workflow button.mhv-secondary { border: 1px solid #aab9cc; background: #fff; padding: 0.5rem 1rem; color: #334155; font-size: 0.875rem; }
+.mhv-workflow button.mhv-secondary:hover:not(:disabled) { background: #f1f5f9; }
+.mhv-workflow button:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }

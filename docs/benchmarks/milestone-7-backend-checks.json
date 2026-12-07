@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "scope": "Local SQL regression and Edge type checks only, no deployment or live Firebase authentication",
+  "generatedAt": "2026-12-06T21:30:19.141Z",
+  "sql": [
+    {
+      "file": "admin_step_up.sql",
+      "expected": 18,
+      "passed": 18,
+      "exitCode": 0,
+      "rollback": true,
+      "ok": true
+    },
+    {
+      "file": "mss_hardening.sql",
+      "expected": 83,
+      "passed": 83,
+      "exitCode": 0,
+      "rollback": true,
+      "ok": true
+    },
+    {
+      "file": "account_isolation.sql",
+      "expected": 64,
+      "passed": 64,
+      "exitCode": 0,
+      "rollback": true,
+      "ok": true
+    }
+  ],
+  "edge": [
+    {
+      "function": "alex-account-status",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-admin-analytics",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-admin-update-policy",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-cloud-chat",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-mss",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-mss-authorized-export",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-save-config",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-set-analytics-consent",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-submit-analytics",
+      "exitCode": 0,
+      "ok": true
+    },
+    {
+      "function": "alex-vin-usage",
+      "exitCode": 0,
+      "ok": true
+    }
+  ],
+  "postChecks": {
+    "rlsTables": 32,
+    "publicTables": 32,
+    "availableMavMethods": 0,
+    "remainingSyntheticAccounts": 0
+  },
+  "passed": true
+}

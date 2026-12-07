@@ -1,0 +1,14 @@
+{
+  "fields": [
+    {
+      "onDeviceDefault": false,
+      "key": "companion_goal",
+      "help": "Optional. Used only when its storage or sharing toggles are enabled.",
+      "maxLength": 160,
+      "prompt": "What personal goal would you like Ale-X to keep in mind?",
+      "label": "Current personal goal",
+      "privacyClass": "personal",
+      "cloudDefault": false
+    }
+  ]
+}

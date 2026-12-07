@@ -1,0 +1,11 @@
+{
+  "storage": "local-by-default",
+  "structuredRecords": [
+    "preferences",
+    "goals"
+  ],
+  "priorities": [
+    "User-approved role settings",
+    "Explicit user corrections"
+  ]
+}

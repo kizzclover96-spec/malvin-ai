@@ -1,0 +1,28 @@
+{
+  "settingQueries": [
+    {
+      "response": "Your saved wellbeing goal is {coach_goal}.",
+      "label": "Saved Wellbeing goal",
+      "phrases": [
+        "what is my wellbeing goal",
+        "what did i say about wellbeing goal",
+        "do you remember my wellbeing goal"
+      ],
+      "settingKey": "coach_goal",
+      "id": "role.setting.coach_goal",
+      "unavailableResponseId": "sys_not_saved"
+    },
+    {
+      "response": "Your saved movement preferences or limits is {coach_limits}.",
+      "label": "Saved Movement preferences or limits",
+      "phrases": [
+        "what is my movement preferences or limits",
+        "what did i say about movement preferences or limits",
+        "do you remember my movement preferences or limits"
+      ],
+      "settingKey": "coach_limits",
+      "id": "role.setting.coach_limits",
+      "unavailableResponseId": "sys_not_saved"
+    }
+  ]
+}

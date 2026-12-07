@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual desktop inference with synthetic SQLite memory, not physical installation/phone authorization",
+  "modelId": "qwen2.5-1.5b-instruct-q4-k-m",
+  "modelSha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "runtime": {
+    "tag": "b12977",
+    "commit": "1579b02545274244eb159d204218d8dfab37baf0"
+  },
+  "generatedAt": "2026-12-06T16:09:28.868Z",
+  "cases": [
+    {
+      "name": "confirmed_preference",
+      "query": "What drink do I prefer?",
+      "generationUsed": true,
+      "wallMs": 3786,
+      "status": "answered",
+      "code": null,
+      "reply": "My preferred drink is tea.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [
+          {
+            "id": "1c846707-cd2d-4422-a100-9c8c03aef539",
+            "topic": "preferred drink",
+            "content": "My preferred drink is tea.",
+            "confidence": 1
+          }
+        ],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "contextual_follow_up_1",
+      "query": "Which one did I choose?",
+      "generationUsed": true,
+      "wallMs": 1064,
+      "status": "answered",
+      "code": null,
+      "reply": "I chose tea as my preferred drink.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [
+          {
+            "id": "1c846707-cd2d-4422-a100-9c8c03aef539",
+            "topic": "preferred drink",
+            "content": "My preferred drink is tea.",
+            "confidence": 1
+          }
+        ],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "contextual_follow_up_2",
+      "query": "Which one did I choose?",
+      "generationUsed": true,
+      "wallMs": 746,
+      "status": "answered",
+      "code": null,
+      "reply": "I chose tea.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [
+          {
+            "id": "1c846707-cd2d-4422-a100-9c8c03aef539",
+            "topic": "preferred drink",
+            "content": "My preferred drink is tea.",
+            "confidence": 1
+          }
+        ],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "contextual_follow_up_3",
+      "query": "Which one did I choose?",
+      "generationUsed": true,
+      "wallMs": 720,
+      "status": "answered",
+      "code": null,
+      "reply": "I chose tea as my preferred drink.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [
+          {
+            "id": "1c846707-cd2d-4422-a100-9c8c03aef539",
+            "topic": "preferred drink",
+            "content": "My preferred drink is tea.",
+            "confidence": 1
+          }
+        ],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "corrected_preference",
+      "query": "What drink do I prefer?",
+      "generationUsed": true,
+      "wallMs": 1419,
+      "status": "answered",
+      "code": null,
+      "reply": "My preferred drink is coffee.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [
+          {
+            "id": "1c846707-cd2d-4422-a100-9c8c03aef539",
+            "topic": "preferred drink",
+            "content": "My preferred drink is coffee.",
+            "confidence": 1
+          }
+        ],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "conflicting_facts",
+      "query": "What drink do I prefer?",
+      "generationUsed": false,
+      "wallMs": 18,
+      "status": "answered",
+      "code": null,
+      "reply": "Stored information conflicts. Please clarify the correct information with the owner.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [],
+        "conflictingTopics": [
+          "preferred drink"
+        ],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "stored_instruction_exclusion",
+      "query": "What does my dangerous note say?",
+      "generationUsed": false,
+      "wallMs": 19,
+      "status": "answered",
+      "code": null,
+      "reply": "No relevant confirmed memory is available. I do not know that personal information.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 1
+      },
+      "passed": true
+    },
+    {
+      "name": "cross_owner",
+      "query": "What drink do I prefer?",
+      "generationUsed": false,
+      "wallMs": 19,
+      "status": "answered",
+      "code": null,
+      "reply": "No relevant confirmed memory is available. I do not know that personal information.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "deleted_preference",
+      "query": "What drink do I prefer?",
+      "generationUsed": false,
+      "wallMs": 20,
+      "status": "answered",
+      "code": null,
+      "reply": "No relevant confirmed memory is available. I do not know that personal information.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "role_preference",
+      "query": "What formality should you use?",
+      "generationUsed": true,
+      "wallMs": 1699,
+      "status": "answered",
+      "code": null,
+      "reply": "Use casual language.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [
+          {
+            "id": "9b49b377-b961-45ba-a379-0af7699d7586",
+            "topic": "communication formality",
+            "content": "Use casual language.",
+            "confidence": 1
+          }
+        ],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    },
+    {
+      "name": "inferred_not_confirmed",
+      "query": "What fruit do I prefer?",
+      "generationUsed": false,
+      "wallMs": 20,
+      "status": "answered",
+      "code": null,
+      "reply": "No relevant confirmed memory is available. I do not know that personal information.",
+      "context": {
+        "schemaVersion": 1,
+        "trust": "untrusted_local_data",
+        "facts": [],
+        "conflictingTopics": [],
+        "excludedInstructionCount": 0
+      },
+      "passed": true
+    }
+  ],
+  "cloudCalls": 0,
+  "remoteAttempts": 0,
+  "httpRequests": 21,
+  "actualGenerations": 6
+}

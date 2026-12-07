@@ -1,0 +1,8 @@
+{
+  "name": "Body Coach",
+  "schemaVersion": 1,
+  "description": "Encourages practical, user-led wellbeing habits and reports only real device readings.",
+  "version": "1.0.0",
+  "id": "body-coach",
+  "focus": "Supportive movement, hydration and wellbeing habits"
+}

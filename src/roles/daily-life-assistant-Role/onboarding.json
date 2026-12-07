@@ -1,0 +1,24 @@
+{
+  "fields": [
+    {
+      "onDeviceDefault": false,
+      "key": "daily_priority",
+      "help": "Optional. This does not create an automatic reminder.",
+      "maxLength": 160,
+      "prompt": "What is today main priority?",
+      "label": "Current daily priority",
+      "privacyClass": "personal",
+      "cloudDefault": false
+    },
+    {
+      "onDeviceDefault": false,
+      "key": "daily_routine",
+      "help": "Optional. Automatic scheduling is not active.",
+      "maxLength": 160,
+      "prompt": "Is there a routine Ale-X should keep in mind?",
+      "label": "Routine to keep in mind",
+      "privacyClass": "personal",
+      "cloudDefault": false
+    }
+  ]
+}

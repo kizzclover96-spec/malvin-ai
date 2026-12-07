@@ -4,10 +4,22 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "npm run validate:roles && npm run validate:voices && npm run prepare:mss-recognition && vite",
+    "build": "npm run validate:roles && npm run validate:voices && node scripts/prepare-mss-recognition.mjs clean && vite build",
+    "prepare:mss-recognition": "node scripts/prepare-mss-recognition.mjs",
+    "validate:roles": "node scripts/validate-roles.mjs",
+    "validate:voices": "node scripts/validate-voices.mjs",
+    "test:studio": "node scripts/test-studio-auth.mjs && node scripts/test-firebase-backend-auth.mjs && node scripts/run-studio-selftest.mjs && node --test scripts/aic-core.test.mjs scripts/intelligence-provisioning.test.mjs scripts/local-inference-boundaries.test.mjs scripts/ami.test.mjs scripts/awi.test.mjs scripts/ake-ale.test.mjs scripts/speech.test.mjs scripts/adaptive-behavior.test.mjs scripts/system-integration.test.mjs && node scripts/generate-intelligence-contracts.mjs --check && node scripts/generate-ami-contract.mjs --check && node scripts/generate-awi-contract.mjs --check && node scripts/generate-ake-resources.mjs --check && node scripts/generate-ake-contract.mjs --check && node scripts/generate-speech-contract.mjs --check && node scripts/generate-behavior-contract.mjs --check && node scripts/generate-aisdk-manifest.mjs --check && node scripts/audit-aisdk-boundary.mjs",
+    "test:speech": "node --test scripts/speech.test.mjs",
+    "test:ake": "node --test scripts/ake-ale.test.mjs",
+    "test:awi": "node --test scripts/awi.test.mjs",
+    "test:ami": "node --test scripts/ami.test.mjs",
+    "test:mss": "node scripts/test-mss.mjs && node scripts/test-admin-totp-migration.mjs && node --test scripts/mss-unit.test.mjs scripts/mss-beta-unit.test.mjs scripts/mss-edge-validation.test.mjs scripts/shared-auth.test.mjs scripts/mhv-workflow.test.mjs",
+    "test:mss:unit": "node --test scripts/mss-unit.test.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:behavior": "node --test scripts/adaptive-behavior.test.mjs",
+    "test:system": "node --test scripts/system-integration.test.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.1",
@@ -23,6 +35,7 @@
     "@codetrix-studio/capacitor-google-auth": "^3.4.0-rc.4",
     "@livekit/components-react": "^2.9.20",
     "@livekit/components-styles": "^1.2.0",
+    "@mediapipe/tasks-vision": "^1.3.0",
     "@sentry/react": "^8.55.2",
     "@tailwindcss/vite": "^4.3.1",
     "@types/qrcode": "^1.5.6",
@@ -48,6 +61,7 @@
     "react-router-dom": "^7.17.0",
     "socket.io-client": "^4.8.3",
     "tailwindcss": "^4.3.1",
+    "tesseract.js": "^7.0.0",
     "uuid": "^13.0.0"
   },
   "devDependencies": {

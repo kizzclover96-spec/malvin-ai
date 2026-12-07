@@ -1,4 +1,3 @@
-@"
 node_modules/
 dist/
 .firebase/
@@ -36,4 +35,16 @@ ios/App/DerivedData/
 *.key
 serviceAccountKey.json
 google-services-admin.json
-"@ | Set-Content .gitignore
+public/mss-recognition/
+firebase-admin-*.json
+*-service-account*.json
+*-auth-admin*.json
+
+# Developer-only local inference runtime, models and transient measurements
+.local/intelligence-eval/
+.local/ami-eval/
+.local/awi-eval/
+.local/ake-eval/
+.local/speech-eval/
+.local/behavior-eval/
+.local/system-eval/

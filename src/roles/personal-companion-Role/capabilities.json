@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "id": "setting-retrieval",
+      "dependencies": [
+        "selected setting saved on device",
+        "matching offline intent package"
+      ],
+      "name": "Retrieve saved role settings offline",
+      "status": "firmware-ready"
+    },
+    {
+      "id": "general-role-guidance",
+      "dependencies": [
+        "connected mode"
+      ],
+      "name": "Role-informed online responses",
+      "status": "requires-internet"
+    },
+    {
+      "id": "proactive-routines",
+      "dependencies": [
+        "future scheduler"
+      ],
+      "name": "Automatic proactive routines",
+      "status": "planned"
+    }
+  ]
+}

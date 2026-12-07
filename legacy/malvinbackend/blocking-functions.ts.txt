@@ -1,0 +1,59 @@
+import { beforeUserCreated, beforeUserSignedIn } from "firebase-functions/v2/identity";
+/*
+=====================================
+0A. AUTH ABUSE PROTECTION (BLOCKING FUNCTIONS)
+=====================================
+Account creation, sign-in, and (below) password reset all go straight from
+the browser to Google's Identity Platform servers — the Firebase client SDK
+calls sendPasswordResetEmail/signInWithEmailAndPassword/etc. directly, they
+never touch our own Cloud Functions. That means a conventional "put a rate
+limiter/WAF in front of the API" layer never sees these requests at all, so
+it can't protect them.
+
+Blocking functions are Google's actual hook for this: they run ON THE
+IDENTITY PLATFORM SERVER, before an account is created or a sign-in is
+finalized. A client can't skip them, can't see them, and can't call around
+them — there is no frontend code path involved. Throwing here rejects the
+create/sign-in outright.
+
+One-time setup required (not code — a console step):
+  Firebase Console → Authentication → Settings → "Upgrade to Identity
+  Platform". This unlocks blocking functions; it does not change behavior
+  for any existing user. Then `firebase deploy --only functions` as usual.
+
+Also worth turning on while you're in that console, since it protects the
+same direct-to-Google endpoints with zero code on either end: Identity
+Platform → Settings → the built-in SMS/email abuse protection (adds
+reCAPTCHA Enterprise scoring at Google's edge, invisible to your UI).
+*/
+const SIGNUP_LIMIT: RateLimitRule = { name: "signup", max: 5, windowMs: 60 * 60 * 1000 }; // 5 new accounts / IP / hour
+const SIGNIN_LIMIT: RateLimitRule = { name: "signin", max: 20, windowMs: 10 * 60 * 1000 }; // 20 successful sign-ins / IP / 10 min
+
+export const blockAbusiveSignups = beforeUserCreated(async (event) => {
+  const ip = event.ipAddress || "unknown";
+  try {
+    await enforceRateLimit({ ip }, [SIGNUP_LIMIT]);
+  } catch (err) {
+    captureError(err, { scope: "blockAbusiveSignups", ip });
+    throw err;
+  }
+});
+
+export const guardSignIns = beforeUserSignedIn(async (event) => {
+  const ip = event.ipAddress || "unknown";
+  const uid = event.data?.uid;
+  if (!uid) return; // no user record on the event — nothing to key a bucket on, let it through
+
+  // This can't stop password *guessing* — Identity Platform already throttles
+  // repeated failed attempts on its own before this hook ever fires, and a
+  // wrong password never reaches beforeUserSignedIn since no sign-in
+  // succeeded. What this does stop is rapid automated re-logins and
+  // "credential stuffing succeeded, now hammer the session" from one IP.
+  try {
+    await enforceRateLimit({ ip, uid }, [SIGNIN_LIMIT]);
+  } catch (err) {
+    captureError(err, { scope: "guardSignIns", ip, uid });
+    throw err;
+  }
+});
+

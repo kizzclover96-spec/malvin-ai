@@ -1,0 +1,16 @@
+{
+  "settingQueries": [
+    {
+      "response": "Your saved current personal goal is {companion_goal}.",
+      "label": "Saved Current personal goal",
+      "phrases": [
+        "what is my current personal goal",
+        "what did i say about current personal goal",
+        "do you remember my current personal goal"
+      ],
+      "settingKey": "companion_goal",
+      "id": "role.setting.companion_goal",
+      "unavailableResponseId": "sys_not_saved"
+    }
+  ]
+}

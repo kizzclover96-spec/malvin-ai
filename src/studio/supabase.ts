@@ -1,0 +1,204 @@
+import type { AssistantConfig } from './types';
+import type { ChatTurn, ConnectedReply } from './api';
+import type { UsageSummary } from './usage';
+import { rolePack } from '../roles/registry';
+import { parseCloudReply } from './cloudReply';
+
+const supabaseUrl = (import.meta.env?.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, '') ?? '';
+const publishableKey = (import.meta.env?.VITE_SUPABASE_PUBLISHABLE_KEY as string | undefined)
+  ?? (import.meta.env?.VITE_SUPABASE_ANON_KEY as string | undefined)
+  ?? '';
+
+export const SUPABASE_CONFIGURED = !!supabaseUrl && !!publishableKey;
+
+export class SupabaseStudioError extends Error {
+  constructor(public status: number, message: string, public code = 'SUPABASE_ERROR') {
+    super(message);
+  }
+}
+
+async function firebaseToken(required: boolean): Promise<string | null> {
+  const { auth } = await import('./firebase-auth');
+  await auth.authStateReady();
+  const user = auth.currentUser;
+  if (!user) {
+    if (required) throw new SupabaseStudioError(401, 'Sign in to Malvin with a real account to use cloud intelligence and account-synced usage.', 'AUTH_REQUIRED');
+    return null;
+  }
+  if (user.isAnonymous) throw new SupabaseStudioError(401, 'Sign in to Malvin with a real account to use protected Studio services.', 'AUTH_REQUIRED');
+  // Firebase refreshes an expired or near-expiry ID token automatically when
+  // getIdToken(false) is called; the current user's token is never cached here.
+  const token = await user.getIdToken(false);
+  return token;
+}
+
+async function request(path: string, init: RequestInit = {}, requireUser = true) {
+  if (!SUPABASE_CONFIGURED) throw new SupabaseStudioError(0, 'Supabase is not configured in this deployment. Local Ale-X features remain available.', 'SUPABASE_NOT_CONFIGURED');
+  const token = await firebaseToken(requireUser);
+  const response = await fetch(`${supabaseUrl}/${path.replace(/^\/+/, '')}`, {
+    ...init,
+    signal: init.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(20_000)]) : AbortSignal.timeout(20_000),
+    headers: {
+      apikey: publishableKey,
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      'Content-Type': 'application/json',
+      ...init.headers,
+    },
+  });
+  const payload = await response.json().catch(() => ({})) as Record<string, unknown>;
+  if (!response.ok) {
+    throw new SupabaseStudioError(response.status, typeof payload.message === 'string' ? payload.message : typeof payload.error === 'string' ? payload.error : `Supabase request failed (${response.status}).`, String(payload.code ?? 'SUPABASE_ERROR'));
+  }
+  return payload;
+}
+
+export async function checkSupabaseConnection() {
+  const payload = await request('functions/v1/alex-account-status', { method: 'POST', body: JSON.stringify({}) }, true);
+  return payload;
+}
+
+export type MssRequirement = { id: string; label: string; required: boolean; complete: boolean; available: boolean; action: string; status?: string; version?: string; minimumAge?: number; limit?: number; enrolled?: boolean };
+export type MssClearance = { authorized: boolean; modeId: string; policyVersion: number; requirements: MssRequirement[]; ageVerificationAvailable?: boolean; creationLimit?: number; reason?: string };
+export type MavStatus = {
+  methods: { methodId: string; displayName: string; category: string; available: boolean; availabilityStatus: string; assuranceLevel: string | null; supportedThresholds: number[]; unavailableReason: string }[];
+  attestation: null | { status: string; verifiedThreshold: number | null; verifiedAt: string | null; expiresAt: string | null; revoked: boolean };
+  privacy: { documentsEnabled: false; biometricProcessingEnabled: false; retainsFullDateOfBirth: false; retainsIdentityDocumentImages: false; retainsRawOcr: false };
+};
+export type MavSessionResult = { verificationId?: string; status: string; expiresAt?: string; requestedThreshold?: number; alreadyVerified: boolean; code?: string; retryAt?: string; verifiedThreshold?: number };
+
+export async function mssAction<T = Record<string, unknown>>(action: string, values: Record<string, unknown> = {}, signal?: AbortSignal) {
+  return await request('functions/v1/alex-mss', { method: 'POST', body: JSON.stringify({ action, ...values }), signal }, true) as T;
+}
+export async function authorizeMssMode(modeId: string, signal?: AbortSignal) {
+  return mssAction<MssClearance>('authorize', { modeId }, signal);
+}
+export async function getMssPolicies() {
+  return mssAction<{ policies: Array<Record<string, unknown>> }>('policy');
+}
+export type MssPolicyDocument = {
+  modeId: 'spindle_0_2' | 'spindle_0_3';
+  version: string;
+  document: {
+    title: string; overview: string; advantages: string[]; limitations: string[];
+    risks: string[]; privacy: string[]; recommendedUsage: string; terms: string[];
+    capabilityStatus: { available: string[]; beta: string[]; planned: string[] };
+  };
+};
+export async function getMssPolicyDocument(modeId: 'spindle_0_2' | 'spindle_0_3') {
+  return mssAction<MssPolicyDocument>('agreement_document', { modeId });
+}
+export async function createMssCaptcha(purpose: string, signal?: AbortSignal) {
+  return mssAction<{ challengeId: string; expiresAt: string; image: string; target: string; targetPrompt: string; purpose: string; alternatives: { kind: string; positions: number[] } }>('captcha_create', { purpose }, signal);
+}
+export async function verifyMssCaptcha(challengeId: string, position: number, purpose: string, signal?: AbortSignal) {
+  return mssAction<{ verified: boolean; code?: string }>('captcha_verify', { challengeId, position, purpose }, signal);
+}
+export async function requestMssEligibilityReview() {
+  return mssAction<{ status: string; message: string }>('eligibility_request');
+}
+
+export async function setMalvinAccountStatus(userId: string, status: 'active' | 'restricted' | 'disabled', restrictions: string[], reasonCode: string) {
+  return mssAction<{ updated: boolean; firebaseUid: string; accountStatus: string; restrictions: string[] }>('admin_account_status', { userId, status, restrictions, reasonCode });
+}
+
+export async function getMavStatus() { return mssAction<MavStatus>('mav_methods'); }
+export async function startMavVerification(modeId: string, methodId: string, requestId: string) {
+  return mssAction<MavSessionResult>('mav_start', { modeId, methodId, requestId });
+}
+export async function cancelMavVerification(verificationId: string) {
+  return mssAction<{ cancelled: boolean; status?: string; code?: string }>('mav_cancel', { verificationId });
+}
+export async function getMavVerificationStatus(verificationId: string, signal?: AbortSignal) {
+  return mssAction<MavSessionResult & { completedAt?: string }>('mav_session', { verificationId }, signal);
+}
+export async function acceptMssAgreement(version: string) {
+  return mssAction<{ accepted: boolean; version: string }>('agreement_accept', { version });
+}
+export async function beginMssTotpSetup() {
+  return mssAction<{ enrollmentId: string; secret: string; otpauthUri: string; expiresInSeconds: number; instructions: string }>('totp_begin');
+}
+export async function verifyMssTotp(code: string, enrollment = false, enrollmentId?: string, scope: 'select' | 'admin' = 'select') {
+  return mssAction<{ verified?: boolean; enabled?: boolean; validUntil?: string; code?: string; recoveryCodes?: string[] }>(enrollment ? 'totp_enroll_verify' : 'totp_verify', { code, enrollmentId, scope });
+}
+
+/** Server authorizes official package export and returns the original ANTP bytes unchanged. */
+export async function authorizeOfficialPackageExport(bytes: Uint8Array, modeId: string, requestId: string) {
+  if (!SUPABASE_CONFIGURED) throw new SupabaseStudioError(0, 'Connect the Malvin security service before generating or exporting an official Ale-X package.', 'MSS_NOT_CONFIGURED');
+  const token = await firebaseToken(true);
+  const response = await fetch(`${supabaseUrl}/functions/v1/alex-mss-authorized-export`, {
+    method: 'POST', body: bytes as BodyInit,
+    headers: { apikey: publishableKey, Authorization: `Bearer ${token}`, 'Content-Type': 'application/octet-stream', 'x-alex-mode-id': modeId, 'x-alex-request-id': requestId },
+  });
+  if (!response.ok) {
+    const payload = await response.json().catch(() => ({})) as Record<string, unknown>;
+    const clearance = payload.clearance as MssClearance | undefined;
+    throw Object.assign(new SupabaseStudioError(response.status, typeof payload.message === 'string' ? payload.message : typeof payload.error === 'string' ? payload.error : 'Malvin did not authorize this package export.', String(payload.code ?? 'MSS_EXPORT_DENIED')), { clearance });
+  }
+  const returned = new Uint8Array(await response.arrayBuffer());
+  if (returned.byteLength !== bytes.byteLength || returned.some((byte, index) => byte !== bytes[index])) throw new SupabaseStudioError(502, 'The authorized export did not match the locally validated ANTP package.', 'MSS_EXPORT_MISMATCH');
+  return returned;
+}
+
+export async function getMyVinUsage(): Promise<{ usage: UsageSummary & { cloudAllowance: number; cloudRemaining: number }; syncStatus: string }> {
+  return await request('functions/v1/alex-vin-usage', { method: 'POST', body: JSON.stringify({}) }, true) as { usage: UsageSummary & { cloudAllowance: number; cloudRemaining: number }; syncStatus: string };
+}
+
+export async function submitProductAnalytics(report: Record<string, unknown>) {
+  return request('functions/v1/alex-submit-analytics', { method: 'POST', body: JSON.stringify(report) }, true);
+}
+
+export async function saveAccountConfiguration(config: AssistantConfig) {
+  // Only service preferences required for account continuity are synced. No profile, memory, voice clips or cloud credentials.
+  return request('functions/v1/alex-save-config', {
+    method: 'POST',
+    body: JSON.stringify({
+      intelligenceModeId: config.intelligenceModeId,
+      intelligenceModeVersion: config.intelligenceModeVersion,
+      assistantId: config.id,
+      roleId: config.role.id,
+      roleVersion: config.role.version,
+      vinPolicyVersion: config.vinPolicyVersion,
+      deviceControl: config.deviceControl,
+      analyticsConsent: config.analyticsConsent.status,
+    }),
+  }, true);
+}
+
+export async function chatWithCloud(config: AssistantConfig, messages: ChatTurn[], _sensors: { heart_rate: number | null; spo2: number | null }, signal?: AbortSignal): Promise<ConnectedReply & { usage: { cloudVins: number; remaining: number; policyVersion: number; providerUsage: { model: string; inputTokens: number; outputTokens: number; estimatedCostUsd: number | null } } }> {
+  const selectedRole = rolePack(config.role.id);
+  const response = await request('functions/v1/alex-cloud-chat', {
+    method: 'POST',
+    signal,
+    body: JSON.stringify({
+      assistant: { name: config.identity.name, personality: config.identity.personality, style: config.identity.communicationStyle, language: config.profile.language || 'English' },
+      profile: config.profile.shareWithCloud ? {
+        preferredName: config.profile.preferredName,
+        language: config.profile.language,
+        interests: config.profile.interests,
+        preferences: config.profile.preferences,
+        occupation: config.profile.occupation,
+        routines: config.profile.routines,
+        custom: config.profile.custom.filter((item) => item.value.trim()).map(({ label, value }) => ({ label, value })),
+      } : null,
+      roleId: config.role.id,
+      role: selectedRole ? { id: selectedRole.manifest.id, name: selectedRole.manifest.name, focus: selectedRole.manifest.focus, instructions: selectedRole.instructions } : null,
+      roleSettings: Object.fromEntries(Object.entries(config.role.settingsByRole[config.role.id] ?? {}).filter(([, value]) => value.shareWithCloud && value.value.trim()).map(([key, value]) => [key, value.value.trim()])),
+      messages: messages.slice(-12),
+      requestId: globalThis.crypto.randomUUID(),
+    }),
+  }, true);
+  try { return parseCloudReply(response); }
+  catch { throw new SupabaseStudioError(502, 'The cloud service returned an invalid response.', 'INVALID_CLOUD_RESPONSE'); }
+}
+
+export async function getAdminAnalytics(period?: string) {
+  return request('functions/v1/alex-admin-analytics', { method: 'POST', body: JSON.stringify({ period }) }, true);
+}
+
+export async function updateAdminVinPolicy(policy: { policyVersion: number; operationId: string; category: 'local' | 'cloud' | 'zero-essential'; modeId: string | null; modelId?: string; baseVins: number; inputVinsPer1k?: number; outputVinsPer1k?: number; inputUsdPerMillion?: number | null; outputUsdPerMillion?: number | null; essentialZero?: boolean }) {
+  return request('functions/v1/alex-admin-update-policy', { method: 'POST', body: JSON.stringify(policy) }, true);
+}
+
+export async function updateAnalyticsConsent(status: 'granted' | 'denied') {
+  return request('functions/v1/alex-set-analytics-consent', { method: 'POST', body: JSON.stringify({ status }) }, true);
+}

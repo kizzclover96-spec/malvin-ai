@@ -14,26 +14,8 @@ import {
   Users,
   Building2,
   ExternalLink,
-  Mail,
-  Lock,
-  X,
-  AlertTriangle,
 } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import {
-  signInWithEmailAndPassword,
-  signInWithPopup,
-  signInWithCredential,
-  GoogleAuthProvider,
-  signOut,
-} from 'firebase/auth';
-import { ref, get } from 'firebase/database';
-import { Capacitor } from '@capacitor/core';
-import { GoogleAuth } from '@codetrix-studio/capacitor-google-auth';
-import { auth, db } from '../../firebase';
-import { OWNER_EMAIL, emailToAdminKey } from '../../hooks/useAdminRole';
-
-import Explore from './Explore';
 import About from './About';
 
 /* ============================================================================
@@ -155,6 +137,22 @@ const LandingPage: React.FC<LandingPageProps> = () => {
         .malvin-nav-link.active {
           color: ${T.ink};
           font-weight: 600;
+        }
+
+        .malvin-login {
+          background: ${T.blue};
+          color: #fff;
+          padding: 9px 20px;
+          border-radius: 10px;
+          font-size: 0.88rem;
+          font-weight: 600;
+          text-decoration: none;
+          transition: background 0.2s ease, transform 0.2s ease;
+        }
+
+        .malvin-login:hover {
+          background: #2459B8;
+          transform: translateY(-1px);
         }
 
         .malvin-primary {
@@ -443,7 +441,9 @@ const LandingPage: React.FC<LandingPageProps> = () => {
           </span>
         </button>
 
-        {/* Links */}
+        {/* Links + Login */}
+
+        <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
 
         <div
           className="malvin-nav-links"
@@ -495,6 +495,12 @@ const LandingPage: React.FC<LandingPageProps> = () => {
           >
             Contact
           </Link>
+        </div>
+
+        <Link to="/assistant/login" className="malvin-login">
+          Login
+        </Link>
+
         </div>
       </nav>
 
@@ -2380,399 +2386,6 @@ const NewsPage: React.FC = () => {
    FOOTER
 ============================================================================ */
 
-/* ============================================================================
-   ADMIN-ONLY ACCESS MODAL
-   Reached only via the mail icon in the footer's "Connect" column. This is
-   NOT the regular customer sign-in flow — it is a restricted gate intended
-   solely for authorized Malvin personnel/admins. Non-admin credentials are
-   accepted by Firebase Auth (any real account can technically authenticate)
-   but are immediately signed back out the moment we confirm the signed-in
-   email isn't the Owner or an active admin record, so no non-admin session
-   is ever left standing from this entry point.
-============================================================================ */
-
-const AdminAccessModal: React.FC<{
-  open: boolean;
-  onClose: () => void;
-}> = ({ open, onClose }) => {
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  if (!open) return null;
-
-  const resetAndClose = () => {
-    setEmail('');
-    setPassword('');
-    setError(null);
-    setSubmitting(false);
-    onClose();
-  };
-
-  // Shared post-auth gate: any real Google/email account can technically
-  // authenticate with Firebase, but only the Owner or an active admin
-  // record is allowed past this point. Everyone else is signed straight
-  // back out so no non-admin session is ever left standing here.
-  const verifyAdminAndProceed = async (signedInEmail: string) => {
-    const normalized = signedInEmail.toLowerCase();
-    const isOwner = normalized === OWNER_EMAIL.toLowerCase();
-
-    let isActiveAdmin = false;
-    if (!isOwner) {
-      const key = emailToAdminKey(normalized);
-      const snap = await get(ref(db, `admin/admins/${key}`));
-      const record = snap.exists() ? snap.val() : null;
-      isActiveAdmin = record?.status === 'active';
-    }
-
-    if (isOwner || isActiveAdmin) {
-      // Recognized admin — let the normal app-level auth listener pick
-      // this session up and route into the admin dashboard.
-      window.location.reload();
-      return;
-    }
-
-    await signOut(auth);
-    setError(
-      'Access denied. This account is not authorized for Malvin admin access. This attempt has been logged.'
-    );
-  };
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (submitting) return;
-    setError(null);
-    setSubmitting(true);
-
-    try {
-      const cred = await signInWithEmailAndPassword(
-        auth,
-        email.trim(),
-        password
-      );
-      await verifyAdminAndProceed(cred.user.email || '');
-    } catch (err: any) {
-      setError('Sign-in failed. Check your credentials and try again.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const handleGoogleSignIn = async () => {
-    if (submitting) return;
-    setError(null);
-    setSubmitting(true);
-
-    try {
-      let signedInEmail = '';
-
-      if (Capacitor.isNativePlatform()) {
-        const googleUser = await GoogleAuth.signIn();
-        const credential = GoogleAuthProvider.credential(
-          googleUser.authentication.idToken
-        );
-        const cred = await signInWithCredential(auth, credential);
-        signedInEmail = cred.user.email || '';
-      } else {
-        const provider = new GoogleAuthProvider();
-        provider.setCustomParameters({ prompt: 'select_account' });
-        const cred = await signInWithPopup(auth, provider);
-        signedInEmail = cred.user.email || '';
-      }
-
-      await verifyAdminAndProceed(signedInEmail);
-    } catch (err: any) {
-      setError('Google sign-in failed. Please try again.');
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  return (
-    <div
-      role="dialog"
-      aria-modal="true"
-      onClick={resetAndClose}
-      style={{
-        position: 'fixed',
-        inset: 0,
-        zIndex: 9999,
-        background: 'rgba(7,21,47,0.72)',
-        backdropFilter: 'blur(6px)',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: 20,
-      }}
-    >
-      <div
-        onClick={(e) => e.stopPropagation()}
-        style={{
-          width: '100%',
-          maxWidth: 400,
-          background: T.paper,
-          borderRadius: 16,
-          border: `1px solid ${T.line}`,
-          boxShadow: '0 30px 80px rgba(7,21,47,0.35)',
-          padding: '28px 26px 26px',
-          position: 'relative',
-        }}
-      >
-        <button
-          onClick={resetAndClose}
-          aria-label="Close"
-          style={{
-            position: 'absolute',
-            top: 14,
-            right: 14,
-            border: 'none',
-            background: 'transparent',
-            cursor: 'pointer',
-            color: T.inkFaint,
-            padding: 4,
-            display: 'flex',
-          }}
-        >
-          <X size={18} />
-        </button>
-
-        <div
-          style={{
-            display: 'flex',
-            alignItems: 'center',
-            gap: 9,
-            marginBottom: 14,
-          }}
-        >
-          <div
-            style={{
-              width: 34,
-              height: 34,
-              borderRadius: 10,
-              background: T.blueDeep,
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              flexShrink: 0,
-            }}
-          >
-            <Lock size={16} color="#fff" />
-          </div>
-          <div>
-            <div
-              style={{
-                fontWeight: 700,
-                fontSize: '0.95rem',
-                color: T.ink,
-              }}
-            >
-              Malvin Admin Access
-            </div>
-            <div
-              className="malvin-mono"
-              style={{
-                fontSize: '0.6rem',
-                letterSpacing: '1px',
-                color: T.inkFaint,
-              }}
-            >
-              RESTRICTED
-            </div>
-          </div>
-        </div>
-
-        <div
-          style={{
-            display: 'flex',
-            gap: 9,
-            alignItems: 'flex-start',
-            background: 'rgba(191,0,0,0.06)',
-            border: '1px solid rgba(191,0,0,0.18)',
-            borderRadius: 10,
-            padding: '11px 12px',
-            marginBottom: 18,
-          }}
-        >
-          <AlertTriangle
-            size={15}
-            color="#a30000"
-            style={{ flexShrink: 0, marginTop: 1 }}
-          />
-          <p
-            style={{
-              margin: 0,
-              fontSize: '0.72rem',
-              lineHeight: 1.5,
-              color: '#7a0d0d',
-            }}
-          >
-            For authorized Malvin personnel only. Unauthorized users are
-            likely to have their data stolen, and Malvin plays no part in
-            that outcome.
-          </p>
-        </div>
-
-        <form onSubmit={handleSubmit}>
-          <button
-            type="button"
-            onClick={handleGoogleSignIn}
-            disabled={submitting}
-            style={{
-              width: '100%',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 9,
-              padding: '10px 0',
-              borderRadius: 9,
-              border: `1px solid ${T.line}`,
-              background: '#fff',
-              color: T.ink,
-              fontWeight: 600,
-              fontSize: '0.82rem',
-              cursor: submitting ? 'default' : 'pointer',
-              marginBottom: 16,
-              opacity: submitting ? 0.6 : 1,
-            }}
-          >
-            <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
-              <path
-                fill="#FFC107"
-                d="M43.6 20.5H42V20.4H24v7.2h11.3c-1.6 4.6-6 7.9-11.3 7.9-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.4-5.4C34.6 6 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.2-.1-2.4-.4-3.5z"
-              />
-              <path
-                fill="#FF3D00"
-                d="M6.3 14.7l6 4.4C13.9 15.6 18.6 12.4 24 12.4c3.1 0 5.9 1.2 8 3.1l5.4-5.4C34.6 6.7 29.6 4.7 24 4.7c-7.5 0-14 4.3-17.3 10.6z"
-              />
-              <path
-                fill="#4CAF50"
-                d="M24 44c5.5 0 10.4-1.9 14.2-5.1l-6.6-5.4c-2 1.4-4.6 2.2-7.6 2.2-5.2 0-9.7-3.5-11.3-8.2l-6.2 4.8C10 39.6 16.5 44 24 44z"
-              />
-              <path
-                fill="#1976D2"
-                d="M43.6 20.5H42V20.4H24v7.2h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.6 5.4C41.6 35.4 44 30.1 44 24c0-1.2-.1-2.4-.4-3.5z"
-              />
-            </svg>
-            {submitting ? 'Verifying…' : 'Sign in with Google'}
-          </button>
-
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              gap: 10,
-              marginBottom: 16,
-            }}
-          >
-            <div style={{ flex: 1, height: 1, background: T.line }} />
-            <span
-              style={{
-                fontSize: '0.65rem',
-                color: T.inkFaint,
-                letterSpacing: '0.5px',
-              }}
-            >
-              OR
-            </span>
-            <div style={{ flex: 1, height: 1, background: T.line }} />
-          </div>
-
-          <label
-            style={{
-              display: 'block',
-              fontSize: '0.72rem',
-              fontWeight: 600,
-              color: T.inkSoft,
-              marginBottom: 6,
-            }}
-          >
-            Admin email
-          </label>
-          <input
-            type="email"
-            required
-            autoFocus
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@malvinai.com"
-            style={{
-              width: '100%',
-              padding: '10px 12px',
-              borderRadius: 8,
-              border: `1px solid ${T.line}`,
-              fontSize: '0.85rem',
-              marginBottom: 14,
-              boxSizing: 'border-box',
-              outline: 'none',
-            }}
-          />
-
-          <label
-            style={{
-              display: 'block',
-              fontSize: '0.72rem',
-              fontWeight: 600,
-              color: T.inkSoft,
-              marginBottom: 6,
-            }}
-          >
-            Password
-          </label>
-          <input
-            type="password"
-            required
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            style={{
-              width: '100%',
-              padding: '10px 12px',
-              borderRadius: 8,
-              border: `1px solid ${T.line}`,
-              fontSize: '0.85rem',
-              marginBottom: 16,
-              boxSizing: 'border-box',
-              outline: 'none',
-            }}
-          />
-
-          {error && (
-            <div
-              style={{
-                fontSize: '0.72rem',
-                color: '#a30000',
-                marginBottom: 14,
-                lineHeight: 1.4,
-              }}
-            >
-              {error}
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            style={{
-              width: '100%',
-              padding: '11px 0',
-              borderRadius: 9,
-              border: 'none',
-              background: submitting ? T.inkFaint : T.blueDeep,
-              color: '#fff',
-              fontWeight: 700,
-              fontSize: '0.82rem',
-              cursor: submitting ? 'default' : 'pointer',
-            }}
-          >
-            {submitting ? 'Verifying…' : 'Sign in'}
-          </button>
-        </form>
-      </div>
-    </div>
-  );
-};
-
 const MalvinFooter: React.FC<{
   onHome: () => void;
   onProducts: () => void;
@@ -2784,7 +2397,6 @@ const MalvinFooter: React.FC<{
   onCompany,
   onNews,
 }) => {
-  const [adminModalOpen, setAdminModalOpen] = useState(false);
 
   return (
     <footer
@@ -3073,24 +2685,9 @@ const MalvinFooter: React.FC<{
               LinkedIn
             </span>
 
-            <button
-              onClick={() => setAdminModalOpen(true)}
-              aria-label="Admin access"
-              className="malvin-footer-link"
-              style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 6,
-                border: 'none',
-                background: 'transparent',
-                padding: 0,
-                font: 'inherit',
-                cursor: 'pointer',
-              }}
-            >
-              <Mail size={13} />
-              Admin
-            </button>
+            <Link to="/assistant/admin" className="malvin-footer-link">
+              Studio administration
+            </Link>
           </div>
         </div>
       </div>
@@ -3162,10 +2759,6 @@ const MalvinFooter: React.FC<{
         </div>
       </div>
 
-      <AdminAccessModal
-        open={adminModalOpen}
-        onClose={() => setAdminModalOpen(false)}
-      />
     </footer>
   );
 };

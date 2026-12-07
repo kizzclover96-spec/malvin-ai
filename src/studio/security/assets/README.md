@@ -1,0 +1,1 @@
+`face_landmarker.task` is the official MediaPipe Face Landmarker model downloaded from Google's published model location for the local demo. The dev preparation script copies it to the Vite public directory; production builds clean that generated directory before packaging.

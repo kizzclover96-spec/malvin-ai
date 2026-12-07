@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-07T08:18:10.278Z",
+  "scope": "Actual generated PCM -> actual Vosk -> AIC/ALE -> actual Piper; output is measured sink, not physical speaker/earbud playback",
+  "wallMs": 11914.8486,
+  "result": {
+    "schemaVersion": 1,
+    "status": "completed",
+    "code": "SPEECH_COMPLETED",
+    "result": {
+      "requestId": "speech.409401e6-e193-4d8f-b489-eccfe5302006",
+      "status": "answered",
+      "layer": "logic",
+      "reply": "12",
+      "confidence": 1,
+      "code": "ALE_COMPUTED",
+      "logic": {
+        "schemaVersion": 1,
+        "status": "answered",
+        "code": "ALE_COMPUTED",
+        "operation": "expression",
+        "value": 12,
+        "reply": "12",
+        "limitations": [
+          "Numbers use bounded IEEE-754 arithmetic; displayed decimals use 12 significant digits. UTC calculations do not model local time zones or DST. No device action was executed."
+        ]
+      }
+    },
+    "recognitionEngine": "vosk-local-evaluation",
+    "voiceId": "evaluation-hifi92",
+    "warnings": []
+  },
+  "states": [
+    "authorizing",
+    "capturing",
+    "recognizing",
+    "thinking",
+    "synthesizing",
+    "playing",
+    "completed"
+  ],
+  "localSpeechJobs": 2,
+  "outputPcmBytes": 26624,
+  "cloudCalls": 0,
+  "cleanupCalls": 1,
+  "passed": true
+}

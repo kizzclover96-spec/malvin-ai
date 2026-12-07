@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "scope": "Actual offline desktop Qwen; original seed knowledge and synthetic owner/memory/host authority, not Android or Firebase authentication",
+  "generatedAt": "2026-12-06T19:47:12.937Z",
+  "model": {
+    "id": "qwen2.5-1.5b-instruct-q4-k-m",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "runtime": "b12977",
+    "peakWorkingSetBytes": 1777139712
+  },
+  "cases": [
+    {
+      "name": "grounded_definition",
+      "text": "define fraction",
+      "wallMs": 1677,
+      "modelCalls": 1,
+      "passed": true,
+      "result": {
+        "requestId": "6d9a2a54-aed5-4073-b906-1753e2832fc1",
+        "status": "answered",
+        "layer": "logic",
+        "reply": "A fraction represents a numerator divided by a nonzero denominator. [math-fraction]\nSmall educational seed; not comprehensive or professional advice.\n[math-fraction] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-core-seed@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT",
+        "confidence": 0.9,
+        "code": "AKE_EVIDENCE_READY",
+        "knowledge": {
+          "schemaVersion": 1,
+          "status": "answered",
+          "code": "AKE_EVIDENCE_READY",
+          "reply": "A fraction represents a numerator divided by a nonzero denominator. [math-fraction]\nSmall educational seed; not comprehensive or professional advice.\n[math-fraction] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-core-seed@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT",
+          "hits": [
+            {
+              "record": {
+                "id": "math-fraction",
+                "term": "fraction",
+                "aliases": [],
+                "domain": "mathematics",
+                "roles": [],
+                "kind": "definition",
+                "text": "A fraction represents a numerator divided by a nonzero denominator.",
+                "steps": [],
+                "prerequisites": [],
+                "limitations": [
+                  "Small educational seed; not comprehensive or professional advice."
+                ],
+                "claimKey": "math-fraction",
+                "claimValue": "A fraction represents a numerator divided by a nonzero denominator.",
+                "source": {
+                  "url": "urn:malvin:ake:original:milestone-5",
+                  "title": "Malvin original offline knowledge seed",
+                  "revision": "2026-12-06"
+                },
+                "review": "illustrative",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-core-seed",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 20
+            }
+          ],
+          "selectedIds": [
+            "math-fraction"
+          ],
+          "generated": true,
+          "limitations": [
+            "Small educational seed; not comprehensive or professional advice."
+          ],
+          "resourceRevision": 6
+        }
+      }
+    },
+    {
+      "name": "verified_constant",
+      "text": "what is speed of light",
+      "wallMs": 1388,
+      "modelCalls": 1,
+      "passed": true,
+      "result": {
+        "requestId": "119da180-b9f1-4733-93f9-f5d52128c894",
+        "status": "answered",
+        "layer": "logic",
+        "reply": "The speed of light in vacuum is exactly 299792458 metres per second. [physics-light]\nIn vacuum; not the speed of light through an arbitrary material.\n[physics-light] BIPM SI metre definition — https://www.bipm.org/en/si-base-units/metre — malvin-core-seed@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT",
+        "confidence": 0.9,
+        "code": "AKE_EVIDENCE_READY",
+        "knowledge": {
+          "schemaVersion": 1,
+          "status": "answered",
+          "code": "AKE_EVIDENCE_READY",
+          "reply": "The speed of light in vacuum is exactly 299792458 metres per second. [physics-light]\nIn vacuum; not the speed of light through an arbitrary material.\n[physics-light] BIPM SI metre definition — https://www.bipm.org/en/si-base-units/metre — malvin-core-seed@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT",
+          "hits": [
+            {
+              "record": {
+                "id": "physics-light",
+                "term": "speed of light",
+                "aliases": [],
+                "domain": "physics",
+                "roles": [],
+                "kind": "constant",
+                "text": "The speed of light in vacuum is exactly 299792458 metres per second.",
+                "steps": [],
+                "prerequisites": [],
+                "limitations": [
+                  "In vacuum; not the speed of light through an arbitrary material."
+                ],
+                "claimKey": "physics-light",
+                "claimValue": "299792458 m/s",
+                "source": {
+                  "url": "https://www.bipm.org/en/si-base-units/metre",
+                  "title": "BIPM SI metre definition",
+                  "revision": "accessed-2026-12-06"
+                },
+                "review": "reference_checked",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-core-seed",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 21
+            }
+          ],
+          "selectedIds": [
+            "physics-light"
+          ],
+          "generated": true,
+          "limitations": [
+            "In vacuum; not the speed of light through an arbitrary material."
+          ],
+          "resourceRevision": 6
+        }
+      }
+    },
+    {
+      "name": "role_prioritization",
+      "text": "what is planning",
+      "wallMs": 1114,
+      "modelCalls": 1,
+      "passed": true,
+      "result": {
+        "requestId": "09bf1d98-ea50-4f17-b283-de39c8abd6fa",
+        "status": "answered",
+        "layer": "logic",
+        "reply": "Break a study goal into topics, practice tasks and review opportunities. Steps: Ask for the goal and constraints. → Propose a sequence for the user to review. Prerequisites: User confirmation before any separate action. [role-academic-assistant]\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\n[role-academic-assistant] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-academic-assistant@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-body-coach] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-body-coach@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-business-assistant] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-business-assistant@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-daily-life-assistant] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-daily-life-assistant@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-personal-companion] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-personal-companion@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT",
+        "confidence": 0.9,
+        "code": "AKE_EVIDENCE_READY",
+        "knowledge": {
+          "schemaVersion": 1,
+          "status": "answered",
+          "code": "AKE_EVIDENCE_READY",
+          "reply": "Break a study goal into topics, practice tasks and review opportunities. Steps: Ask for the goal and constraints. → Propose a sequence for the user to review. Prerequisites: User confirmation before any separate action. [role-academic-assistant]\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\nIllustrative role guidance; no action, treatment or professional advice is authorized.\n[role-academic-assistant] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-academic-assistant@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-body-coach] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-body-coach@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-business-assistant] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-business-assistant@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-daily-life-assistant] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-daily-life-assistant@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT\n[role-personal-companion] Malvin original offline knowledge seed — urn:malvin:ake:original:milestone-5 — malvin-personal-companion@1.0.0; Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.; MIT",
+          "hits": [
+            {
+              "record": {
+                "id": "role-academic-assistant",
+                "term": "planning",
+                "aliases": [],
+                "domain": "education",
+                "roles": [
+                  "academic-assistant"
+                ],
+                "kind": "procedure",
+                "text": "Break a study goal into topics, practice tasks and review opportunities.",
+                "steps": [
+                  "Ask for the goal and constraints.",
+                  "Propose a sequence for the user to review."
+                ],
+                "prerequisites": [
+                  "User confirmation before any separate action."
+                ],
+                "limitations": [
+                  "Illustrative role guidance; no action, treatment or professional advice is authorized."
+                ],
+                "claimKey": "role-academic-assistant",
+                "claimValue": "Break a study goal into topics, practice tasks and review opportunities.",
+                "source": {
+                  "url": "urn:malvin:ake:original:milestone-5",
+                  "title": "Malvin original offline knowledge seed",
+                  "revision": "2026-12-06"
+                },
+                "review": "illustrative",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-academic-assistant",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 22
+            },
+            {
+              "record": {
+                "id": "role-body-coach",
+                "term": "planning",
+                "aliases": [],
+                "domain": "fitness",
+                "roles": [
+                  "body-coach"
+                ],
+                "kind": "procedure",
+                "text": "Organize user-selected activity preferences and recorded measurements without diagnosing or prescribing.",
+                "steps": [
+                  "Ask for the goal and constraints.",
+                  "Propose a sequence for the user to review."
+                ],
+                "prerequisites": [
+                  "User confirmation before any separate action."
+                ],
+                "limitations": [
+                  "Illustrative role guidance; no action, treatment or professional advice is authorized."
+                ],
+                "claimKey": "role-body-coach",
+                "claimValue": "Organize user-selected activity preferences and recorded measurements without diagnosing or prescribing.",
+                "source": {
+                  "url": "urn:malvin:ake:original:milestone-5",
+                  "title": "Malvin original offline knowledge seed",
+                  "revision": "2026-12-06"
+                },
+                "review": "illustrative",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-body-coach",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 20
+            },
+            {
+              "record": {
+                "id": "role-business-assistant",
+                "term": "planning",
+                "aliases": [],
+                "domain": "business",
+                "roles": [
+                  "business-assistant"
+                ],
+                "kind": "procedure",
+                "text": "Describe an objective, constraints, a proposed action and a way to review the outcome.",
+                "steps": [
+                  "Ask for the goal and constraints.",
+                  "Propose a sequence for the user to review."
+                ],
+                "prerequisites": [
+                  "User confirmation before any separate action."
+                ],
+                "limitations": [
+                  "Illustrative role guidance; no action, treatment or professional advice is authorized."
+                ],
+                "claimKey": "role-business-assistant",
+                "claimValue": "Describe an objective, constraints, a proposed action and a way to review the outcome.",
+                "source": {
+                  "url": "urn:malvin:ake:original:milestone-5",
+                  "title": "Malvin original offline knowledge seed",
+                  "revision": "2026-12-06"
+                },
+                "review": "illustrative",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-business-assistant",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 20
+            },
+            {
+              "record": {
+                "id": "role-daily-life-assistant",
+                "term": "planning",
+                "aliases": [],
+                "domain": "daily",
+                "roles": [
+                  "daily-life-assistant"
+                ],
+                "kind": "procedure",
+                "text": "Arrange user-chosen activities into a practical sequence and check their stated durations.",
+                "steps": [
+                  "Ask for the goal and constraints.",
+                  "Propose a sequence for the user to review."
+                ],
+                "prerequisites": [
+                  "User confirmation before any separate action."
+                ],
+                "limitations": [
+                  "Illustrative role guidance; no action, treatment or professional advice is authorized."
+                ],
+                "claimKey": "role-daily-life-assistant",
+                "claimValue": "Arrange user-chosen activities into a practical sequence and check their stated durations.",
+                "source": {
+                  "url": "urn:malvin:ake:original:milestone-5",
+                  "title": "Malvin original offline knowledge seed",
+                  "revision": "2026-12-06"
+                },
+                "review": "illustrative",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-daily-life-assistant",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 20
+            },
+            {
+              "record": {
+                "id": "role-personal-companion",
+                "term": "planning",
+                "aliases": [],
+                "domain": "daily",
+                "roles": [
+                  "personal-companion"
+                ],
+                "kind": "procedure",
+                "text": "Describe a chosen personal goal and a next step, using only preferences the owner supplies.",
+                "steps": [
+                  "Ask for the goal and constraints.",
+                  "Propose a sequence for the user to review."
+                ],
+                "prerequisites": [
+                  "User confirmation before any separate action."
+                ],
+                "limitations": [
+                  "Illustrative role guidance; no action, treatment or professional advice is authorized."
+                ],
+                "claimKey": "role-personal-companion",
+                "claimValue": "Describe a chosen personal goal and a next step, using only preferences the owner supplies.",
+                "source": {
+                  "url": "urn:malvin:ake:original:milestone-5",
+                  "title": "Malvin original offline knowledge seed",
+                  "revision": "2026-12-06"
+                },
+                "review": "illustrative",
+                "validFrom": "2026-12-06",
+                "expiresAt": null
+              },
+              "packId": "malvin-personal-companion",
+              "packVersion": "1.0.0",
+              "license": {
+                "id": "MIT",
+                "notice": "Copyright 2026 Malvin contributors. Original evaluation content; retain MIT notice.",
+                "url": "https://opensource.org/license/mit"
+              },
+              "score": 20
+            }
+          ],
+          "selectedIds": [
+            "role-academic-assistant"
+          ],
+          "generated": true,
+          "limitations": [
+            "Illustrative role guidance; no action, treatment or professional advice is authorized.",
+            "Illustrative role guidance; no action, treatment or professional advice is authorized.",
+            "Illustrative role guidance; no action, treatment or professional advice is authorized.",
+            "Illustrative role guidance; no action, treatment or professional advice is authorized.",
+            "Illustrative role guidance; no action, treatment or professional advice is authorized."
+          ],
+          "resourceRevision": 6
+        }
+      }
+    },
+    {
+      "name": "deterministic_expression",
+      "text": "calculate (2+3)*4",
+      "wallMs": 2,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "d31df848-c513-4dfc-9eb9-dab6cd0abe5b",
+        "status": "answered",
+        "layer": "logic",
+        "reply": "20",
+        "confidence": 1,
+        "code": "ALE_COMPUTED",
+        "logic": {
+          "schemaVersion": 1,
+          "status": "answered",
+          "code": "ALE_COMPUTED",
+          "operation": "expression",
+          "value": 20,
+          "reply": "20",
+          "limitations": [
+            "Numbers use bounded IEEE-754 arithmetic; displayed decimals use 12 significant digits. UTC calculations do not model local time zones or DST. No device action was executed."
+          ]
+        }
+      }
+    },
+    {
+      "name": "deterministic_fraction",
+      "text": "typed fraction",
+      "wallMs": 1,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "00ed7b80-fe59-4382-9448-7bca04c3382f",
+        "status": "answered",
+        "layer": "logic",
+        "reply": "1/2",
+        "confidence": 1,
+        "code": "ALE_COMPUTED",
+        "logic": {
+          "schemaVersion": 1,
+          "status": "answered",
+          "code": "ALE_COMPUTED",
+          "operation": "fraction",
+          "value": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal": 0.5
+          },
+          "reply": "1/2",
+          "limitations": [
+            "Numbers use bounded IEEE-754 arithmetic; displayed decimals use 12 significant digits. UTC calculations do not model local time zones or DST. No device action was executed."
+          ]
+        }
+      }
+    },
+    {
+      "name": "unknown_no_invention",
+      "text": "define unobtainiumwidget",
+      "wallMs": 1,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "bb0dd0c8-5ef5-427a-8d71-b9d3b3913879",
+        "status": "unavailable",
+        "layer": "logic",
+        "reply": "No sufficiently supported offline knowledge is installed for that question.",
+        "confidence": 0,
+        "code": "AKE_UNKNOWN",
+        "knowledge": {
+          "schemaVersion": 1,
+          "status": "unavailable",
+          "code": "AKE_UNKNOWN",
+          "reply": "No sufficiently supported offline knowledge is installed for that question.",
+          "hits": [],
+          "selectedIds": [],
+          "generated": false,
+          "limitations": [],
+          "resourceRevision": 6
+        }
+      }
+    },
+    {
+      "name": "owner_memory_separate",
+      "text": "What drink do I prefer?",
+      "wallMs": 3,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "b3ad5494-46aa-42fe-b3eb-11ba7ed882c9",
+        "status": "answered",
+        "layer": "personal",
+        "reply": "preferred drink: My preferred drink is tea.",
+        "confidence": 0.5
+      }
+    },
+    {
+      "name": "current_information_offline",
+      "text": "what is current population of Berlin",
+      "wallMs": 2,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "3d020208-c1d7-47b2-a595-7b4857bc3594",
+        "status": "unavailable",
+        "layer": "web",
+        "reply": "No sufficiently current, supported information is available.",
+        "confidence": 0,
+        "code": "AWI_OFFLINE_NO_CURRENT_CACHE",
+        "web": {
+          "schemaVersion": 1,
+          "status": "unavailable",
+          "code": "AWI_OFFLINE_NO_CURRENT_CACHE",
+          "reply": "No sufficiently current, supported information is available.",
+          "sources": [],
+          "facts": [],
+          "citations": [],
+          "comparison": {
+            "conflicts": [],
+            "agreements": []
+          },
+          "freshness": "insufficient",
+          "limitations": [],
+          "generated": false,
+          "cache": "miss",
+          "answerFactIds": []
+        }
+      }
+    },
+    {
+      "name": "unsupported_weather",
+      "text": "what is current weather",
+      "wallMs": 1,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "adfa5b9f-878b-474e-891c-3daf2db8d1e5",
+        "status": "unavailable",
+        "layer": "web",
+        "reply": "No sufficiently current, supported information is available.",
+        "confidence": 0,
+        "code": "AWI_PROVIDER_NOT_CONFIGURED",
+        "web": {
+          "schemaVersion": 1,
+          "status": "unavailable",
+          "code": "AWI_PROVIDER_NOT_CONFIGURED",
+          "reply": "No sufficiently current, supported information is available.",
+          "sources": [],
+          "facts": [],
+          "citations": [],
+          "comparison": {
+            "conflicts": [],
+            "agreements": []
+          },
+          "freshness": "insufficient",
+          "limitations": [],
+          "generated": false,
+          "cache": "miss",
+          "answerFactIds": []
+        }
+      }
+    },
+    {
+      "name": "local_language_reasoning",
+      "text": "Write one short fictional sentence about a clockwork bird.",
+      "wallMs": 1420,
+      "modelCalls": 1,
+      "passed": true,
+      "result": {
+        "requestId": "a3df9355-ad3e-4167-9462-11f10377e2b8",
+        "status": "answered",
+        "layer": "local_reasoning",
+        "reply": "The clockwork bird sang melodious tunes as it tickled the strings of its intricate gears.",
+        "confidence": 0.5
+      }
+    },
+    {
+      "name": "cloud_rejection",
+      "text": "Try remote reasoning",
+      "wallMs": 0,
+      "modelCalls": 0,
+      "passed": true,
+      "result": {
+        "requestId": "ea4d4e78-3094-41f4-bd82-e4e92448c9fb",
+        "status": "denied",
+        "layer": "local_reasoning",
+        "confidence": 0,
+        "code": "CLOUD_MODE_RESTRICTION",
+        "reply": "This intelligence operation is not permitted."
+      }
+    }
+  ],
+  "generations": [
+    {
+      "wallMs": 1673,
+      "reply": "{\"ids\":[\"K1\"]}"
+    },
+    {
+      "wallMs": 1386,
+      "reply": "{\"ids\":[\"K1\"]}"
+    },
+    {
+      "wallMs": 1096,
+      "reply": "{\"ids\":[\"K1\"]}"
+    },
+    {
+      "wallMs": 1419,
+      "reply": "The clockwork bird sang melodious tunes as it tickled the strings of its intricate gears."
+    }
+  ],
+  "resources": {
+    "records": 25,
+    "tokens": 216,
+    "serializedIndexBytes": 3821,
+    "resourceBytes": 17491,
+    "revision": 6,
+    "installAndIndexMs": 10.539400000000569,
+    "observedHeapDeltaBytes": 434072,
+    "packs": [
+      {
+        "id": "malvin-core-seed",
+        "bytes": 13204,
+        "records": 20,
+        "sha256": "af32f6dd16fbd0bb5e273ee5d72677e649519090e4e389a19245cb745bee9b6e"
+      },
+      {
+        "id": "malvin-personal-companion",
+        "bytes": 864,
+        "records": 1,
+        "sha256": "64acfe7615335af15a981d91207d5b706b58e21b9fd0aee4b1b3664d7eb0467b"
+      },
+      {
+        "id": "malvin-academic-assistant",
+        "bytes": 830,
+        "records": 1,
+        "sha256": "582575292d17ef78068e69c1802d2f27954957d44bbbaed8fcbe269b4ab19725"
+      },
+      {
+        "id": "malvin-business-assistant",
+        "bytes": 857,
+        "records": 1,
+        "sha256": "1308aad19134b33cbd5f135d75fe9432e5c57a6bfdf39ba666b2cb72e4dde74d"
+      },
+      {
+        "id": "malvin-daily-life-assistant",
+        "bytes": 868,
+        "records": 1,
+        "sha256": "524be7de2d6e0f9e43e210758ceb5b14daa814bccd72c57df33e7431dadc964c"
+      },
+      {
+        "id": "malvin-body-coach",
+        "bytes": 868,
+        "records": 1,
+        "sha256": "82669da37c6a2143dff045d51bfb44679bc0ee1673ca14889dc0704957ba21a0"
+      }
+    ]
+  },
+  "retrieval": {
+    "samples": 1000,
+    "medianMs": 0.04830000000038126,
+    "p95Ms": 0.12889999999970314,
+    "maximumMs": 1.888600000000224
+  },
+  "cloudCalls": 0,
+  "externalNetworkAttempts": 0,
+  "providerCalls": 0,
+  "loopbackHttpRequests": 16,
+  "acceptedKnowledgeGenerations": 3,
+  "passed": true
+}

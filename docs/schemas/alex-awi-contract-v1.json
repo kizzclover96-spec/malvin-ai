@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "policy": {
+    "schemaVersion": 1,
+    "maxResults": 5,
+    "maxDocuments": 3,
+    "maxBytes": 262144,
+    "deadlineMs": 15000,
+    "retries": 1,
+    "maxRequests": 6,
+    "maxRedirects": 2,
+    "cacheTtlMs": 21600000,
+    "currentCacheMaxAgeMs": 60000,
+    "allowStaleOffline": true
+  },
+  "providers": [
+    {
+      "id": "wikipedia",
+      "status": "implemented",
+      "rights": "CC BY-SA text; attribution/license/history",
+      "cost": "Public API; rate policy applies"
+    },
+    {
+      "id": "wikidata",
+      "status": "implemented",
+      "rights": "CC0 structured data",
+      "cost": "Public API; rate policy applies"
+    },
+    {
+      "id": "crossref",
+      "status": "implemented",
+      "rights": "Bibliographic metadata; abstracts excluded",
+      "cost": "Public API; limited usage, no subscription required here"
+    },
+    {
+      "id": "openalex",
+      "status": "not_enabled",
+      "rights": "CC0 data; hosting API budgets separate",
+      "cost": "Unkeyed limited access/free key budgets; scaling may cost; no account created"
+    },
+    {
+      "id": "openstreetmap",
+      "status": "not_enabled",
+      "rights": "ODbL attribution/share-alike; public service restrictions",
+      "cost": "No generic geocoding service approval; no personal locations sent"
+    },
+    {
+      "id": "open_meteo",
+      "status": "not_enabled",
+      "rights": "CC BY data does not grant free commercial endpoint use",
+      "cost": "Free endpoint noncommercial; commercial subscription not approved"
+    },
+    {
+      "id": "searxng",
+      "status": "interface_only",
+      "rights": "AGPL code; instance and upstream terms separate",
+      "cost": "No approved public instance or mandatory self-hosting"
+    },
+    {
+      "id": "duckduckgo",
+      "status": "not_enabled",
+      "rights": "No verified unrestricted commercial full-search API permission",
+      "cost": "No scraping; no provider/key assumed"
+    },
+    {
+      "id": "official_public_sources",
+      "status": "review_per_source",
+      "rights": "Agency-specific API/license/access review required",
+      "cost": "No blanket approval for arbitrary government URLs"
+    }
+  ],
+  "requiredHostAuthority": [
+    "verified_owner_and_assistant_context",
+    "web.read",
+    "explicit_public_query_approval",
+    "no_private_conversation_context"
+  ],
+  "transport": [
+    "fixed_https_endpoints",
+    "vetted_dns_pinned_to_connection",
+    "tls_verification",
+    "bounded_streams",
+    "manual_same_origin_redirects",
+    "shared_physical_request_budget"
+  ],
+  "privateMemoryToProviders": false,
+  "unrestrictedGeneralSearch": false,
+  "apiCredentialsInAntp": false,
+  "defaultStudioPortRegistered": false
+}

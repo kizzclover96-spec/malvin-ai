@@ -1,0 +1,28 @@
+{
+  "settingQueries": [
+    {
+      "response": "Your saved business focus is {business_focus}.",
+      "label": "Saved Business focus",
+      "phrases": [
+        "what is my business focus",
+        "what did i say about business focus",
+        "do you remember my business focus"
+      ],
+      "settingKey": "business_focus",
+      "id": "role.setting.business_focus",
+      "unavailableResponseId": "sys_not_saved"
+    },
+    {
+      "response": "Your saved current business priority is {business_priority}.",
+      "label": "Saved Current business priority",
+      "phrases": [
+        "what is my current business priority",
+        "what did i say about current business priority",
+        "do you remember my current business priority"
+      ],
+      "settingKey": "business_priority",
+      "id": "role.setting.business_priority",
+      "unavailableResponseId": "sys_not_saved"
+    }
+  ]
+}

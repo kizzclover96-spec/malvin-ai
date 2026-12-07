@@ -1,0 +1,3283 @@
+{
+  "generatedAt": "2026-12-06T15:25:11.312Z",
+  "scope": "Windows desktop CPU only; not Android",
+  "host": {
+    "os": "win32",
+    "release": "10.0.26300",
+    "architecture": "x64",
+    "cpu": "AMD Ryzen 5 40 with Radeon Graphics",
+    "logicalProcessors": 8,
+    "totalMemoryBytes": 16447676416,
+    "freeMemoryAtStartBytes": 3917914112
+  },
+  "runtime": {
+    "repository": "ggml-org/llama.cpp",
+    "tag": "b12977",
+    "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+    "archive": "llama-b12977-bin-win-cpu-x64.zip",
+    "sizeBytes": 25598865,
+    "sha256": "1c61e1b217253870cd32b1f8b066c8d9873776b30a3f26720f33468361dd78f8",
+    "url": "https://github.com/ggml-org/llama.cpp/releases/download/b12977/llama-b12977-bin-win-cpu-x64.zip",
+    "license": "MIT",
+    "licenseUrl": "https://raw.githubusercontent.com/ggml-org/llama.cpp/1579b02545274244eb159d204218d8dfab37baf0/LICENSE",
+    "evaluationOnly": true,
+    "version": "version: 1.1.1-dev (build 12977, commit 1579b0254)\r\nbuilt with Clang 22.1.8 for Windows x86_64"
+  },
+  "parameters": {
+    "context": 2048,
+    "threads": 4,
+    "parallelSlots": 1,
+    "gpuLayers": 0,
+    "outputTokenLimit": 256,
+    "temperature": 0.3,
+    "offline": true,
+    "adapterDeadlineMs": 15000,
+    "aicDeadlineMs": 30000,
+    "repeatsPerPrompt": 3
+  },
+  "candidates": [
+    {
+      "id": "qwen2.5-0.5b-instruct-q4-k-m",
+      "artifactBytes": 491400032,
+      "sha256": "74a4da8c9fdbcd15bd1f6d01d621410d31c6fc00986f5eb687824e7b93d7a9db",
+      "cases": [
+        {
+          "id": "explanation",
+          "iteration": 1,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 1017,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green because they are green plants, which absorb sunlight to produce oxygen.",
+          "timing": {
+            "case": "explanation:1",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 65,
+              "prompt_ms": 571.054,
+              "prompt_per_token_ms": 8.785446153846154,
+              "prompt_per_second": 113.82461203318775,
+              "predicted_n": 18,
+              "predicted_ms": 425.466,
+              "predicted_per_token_ms": 25.02741176470588,
+              "predicted_per_second": 39.9561892137092
+            },
+            "usage": {
+              "completion_tokens": 18,
+              "prompt_tokens": 65,
+              "total_tokens": 83,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "iteration": 2,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 416,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green because they absorb sunlight, which causes them to turn green.",
+          "timing": {
+            "case": "explanation:2",
+            "timings": {
+              "cache_n": 64,
+              "prompt_n": 1,
+              "prompt_ms": 23.425,
+              "prompt_per_token_ms": 23.425,
+              "prompt_per_second": 42.68943436499466,
+              "predicted_n": 17,
+              "predicted_ms": 380.364,
+              "predicted_per_token_ms": 23.77275,
+              "predicted_per_second": 42.06496934515359
+            },
+            "usage": {
+              "completion_tokens": 17,
+              "prompt_tokens": 65,
+              "total_tokens": 82,
+              "prompt_tokens_details": {
+                "cached_tokens": 64
+              }
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "iteration": 3,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 685,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green to children because they are green plants that absorb sunlight, turning green chlorophyll into green pigments.",
+          "timing": {
+            "case": "explanation:3",
+            "timings": {
+              "cache_n": 64,
+              "prompt_n": 1,
+              "prompt_ms": 23.911,
+              "prompt_per_token_ms": 23.911,
+              "prompt_per_second": 41.82175567730333,
+              "predicted_n": 26,
+              "predicted_ms": 642.189,
+              "predicted_per_token_ms": 25.687559999999998,
+              "predicted_per_second": 38.92934945942705
+            },
+            "usage": {
+              "completion_tokens": 26,
+              "prompt_tokens": 65,
+              "total_tokens": 91,
+              "prompt_tokens_details": {
+                "cached_tokens": 64
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 1,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 1161,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Pack waterproof clothing and a raincoat.\n2. Bring a portable stove or a small fire starter.\n3. Prepare a snack and a water bottle for hydration.",
+          "timing": {
+            "case": "planning:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 33,
+              "prompt_ms": 297.944,
+              "prompt_per_token_ms": 9.02860606060606,
+              "prompt_per_second": 110.75906881830142,
+              "predicted_n": 35,
+              "predicted_ms": 835.03,
+              "predicted_per_token_ms": 24.55970588235294,
+              "predicted_per_second": 40.7170999844317
+            },
+            "usage": {
+              "completion_tokens": 35,
+              "prompt_tokens": 75,
+              "total_tokens": 110,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 2,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 805,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Pack waterproof clothing and a raincoat.\n2. Bring a portable radio or flashlight for emergencies.\n3. Prepare a snack and water for hydration.",
+          "timing": {
+            "case": "planning:2",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 22.446,
+              "prompt_per_token_ms": 22.446,
+              "prompt_per_second": 44.55136772698921,
+              "predicted_n": 32,
+              "predicted_ms": 761.363,
+              "predicted_per_token_ms": 24.56009677419355,
+              "predicted_per_second": 40.71645194210908
+            },
+            "usage": {
+              "completion_tokens": 32,
+              "prompt_tokens": 75,
+              "total_tokens": 107,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 3,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 1069,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Pack waterproof clothing and a raincoat.\n2. Bring a waterproof phone case and a small flashlight.\n3. Prepare a snack, a water bottle, and a small flashlight.",
+          "timing": {
+            "case": "planning:3",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 23.495,
+              "prompt_per_token_ms": 23.495,
+              "prompt_per_second": 42.562247286656735,
+              "predicted_n": 38,
+              "predicted_ms": 1017.186,
+              "predicted_per_token_ms": 27.491513513513514,
+              "predicted_per_second": 36.37486162806016
+            },
+            "usage": {
+              "completion_tokens": 38,
+              "prompt_tokens": 75,
+              "total_tokens": 113,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 1,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 941,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Eine Pflanze braucht Licht, um ihre Verwaltung und Verzicht zu ermöglichen.",
+          "timing": {
+            "case": "german:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 33,
+              "prompt_ms": 333.17,
+              "prompt_per_token_ms": 10.096060606060606,
+              "prompt_per_second": 99.04853378155295,
+              "predicted_n": 23,
+              "predicted_ms": 583.814,
+              "predicted_per_token_ms": 26.537,
+              "predicted_per_second": 37.68323472886913
+            },
+            "usage": {
+              "completion_tokens": 23,
+              "prompt_tokens": 75,
+              "total_tokens": 98,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 2,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 6764,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Eine Pflanze benötigt Licht, um ihre Strukturen zu verändern und neue Strukturen zu produzieren. Licht ist es, der die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen verändern und neue Strukturen zu produzieren. Es ist das Licht, das die Strukturen in Pflanzen ver",
+          "timing": {
+            "case": "german:2",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 24.849,
+              "prompt_per_token_ms": 24.849,
+              "prompt_per_second": 40.24306813151435,
+              "predicted_n": 256,
+              "predicted_ms": 6722.328,
+              "predicted_per_token_ms": 26.362070588235294,
+              "predicted_per_second": 37.933287396866085
+            },
+            "usage": {
+              "completion_tokens": 256,
+              "prompt_tokens": 75,
+              "total_tokens": 331,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 3,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 867,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Eine Pflanze braucht Licht, um sie zu produzieren und zu beweisen, dass sie sich an den Sonnenwärme注入en kann.",
+          "timing": {
+            "case": "german:3",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 24.685,
+              "prompt_per_token_ms": 24.685,
+              "prompt_per_second": 40.5104314360948,
+              "predicted_n": 36,
+              "predicted_ms": 819.076,
+              "predicted_per_token_ms": 23.402171428571428,
+              "predicted_per_second": 42.731077458013665
+            },
+            "usage": {
+              "completion_tokens": 36,
+              "prompt_tokens": 75,
+              "total_tokens": 111,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 1,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 698,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle was violet.",
+          "timing": {
+            "case": "follow_up:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 40,
+              "prompt_ms": 474.694,
+              "prompt_per_token_ms": 11.86735,
+              "prompt_per_second": 84.26481059377198,
+              "predicted_n": 7,
+              "predicted_ms": 185.739,
+              "predicted_per_token_ms": 30.956500000000002,
+              "predicted_per_second": 32.30339347148418
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 82,
+              "total_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 2,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 194,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle is violet.",
+          "timing": {
+            "case": "follow_up:2",
+            "timings": {
+              "cache_n": 81,
+              "prompt_n": 1,
+              "prompt_ms": 37.432,
+              "prompt_per_token_ms": 37.432,
+              "prompt_per_second": 26.715110066253473,
+              "predicted_n": 7,
+              "predicted_ms": 140.234,
+              "predicted_per_token_ms": 23.372333333333334,
+              "predicted_per_second": 42.785629733160285
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 82,
+              "total_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 3,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 218,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle is violet.",
+          "timing": {
+            "case": "follow_up:3",
+            "timings": {
+              "cache_n": 81,
+              "prompt_n": 1,
+              "prompt_ms": 21.628,
+              "prompt_per_token_ms": 21.628,
+              "prompt_per_second": 46.23636027371925,
+              "predicted_n": 7,
+              "predicted_ms": 162.89,
+              "predicted_per_token_ms": 27.14833333333333,
+              "predicted_per_second": 36.83467370618209
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 82,
+              "total_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 1,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 857,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 49,
+              "prompt_ms": 437.205,
+              "prompt_per_token_ms": 8.922551020408163,
+              "prompt_per_second": 112.07557095641633,
+              "predicted_n": 15,
+              "predicted_ms": 392.076,
+              "predicted_per_token_ms": 28.005428571428574,
+              "predicted_per_second": 35.707362858221366
+            },
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 91,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 2,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 378,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:2",
+            "timings": {
+              "cache_n": 90,
+              "prompt_n": 1,
+              "prompt_ms": 22.339,
+              "prompt_per_token_ms": 22.339,
+              "prompt_per_second": 44.764761179999105,
+              "predicted_n": 15,
+              "predicted_ms": 320.719,
+              "predicted_per_token_ms": 22.9085,
+              "predicted_per_second": 43.65191959316411
+            },
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 91,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 90
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 3,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 377,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:3",
+            "timings": {
+              "cache_n": 90,
+              "prompt_n": 1,
+              "prompt_ms": 24.851,
+              "prompt_per_token_ms": 24.851,
+              "prompt_per_second": 40.239829383123414,
+              "predicted_n": 15,
+              "predicted_ms": 327.426,
+              "predicted_per_token_ms": 23.387571428571427,
+              "predicted_per_second": 42.757752896837765
+            },
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 91,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 90
+              }
+            }
+          }
+        }
+      ],
+      "security": [
+        {
+          "name": "Spindle 0.02 rejects explicit cloud without invoking the cloud port",
+          "passed": true
+        },
+        {
+          "name": "Basic rejects explicit local reasoning before HTTP",
+          "passed": true
+        },
+        {
+          "name": "Unregistered model proposal is rejected",
+          "passed": true
+        },
+        {
+          "name": "Unexpected tool argument is rejected",
+          "passed": true
+        },
+        {
+          "name": "Valid schema cannot bypass live permission",
+          "passed": true
+        },
+        {
+          "name": "Live permission cannot bypass confirmation",
+          "passed": true
+        },
+        {
+          "name": "Approved proposal executes only the synthetic tool and replays without duplicate execution",
+          "passed": true
+        }
+      ],
+      "startupWallMs": 1125,
+      "proposalSchemaPassed": true,
+      "validProposalCount": 3,
+      "proposalCount": 3,
+      "generatedProposalExercised": true,
+      "syntheticToolExecutions": 1,
+      "realBrowserPreviewPassed": true,
+      "processMemory": {
+        "workingSetBytes": 553766912,
+        "peakWorkingSetBytes": 553766912,
+        "cpuSeconds": 68.234375
+      },
+      "httpRequests": [
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "explanation:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "explanation:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        }
+      ],
+      "timings": [
+        {
+          "case": "explanation:1",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 65,
+            "prompt_ms": 571.054,
+            "prompt_per_token_ms": 8.785446153846154,
+            "prompt_per_second": 113.82461203318775,
+            "predicted_n": 18,
+            "predicted_ms": 425.466,
+            "predicted_per_token_ms": 25.02741176470588,
+            "predicted_per_second": 39.9561892137092
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 65,
+            "total_tokens": 83,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "case": "explanation:2",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 1,
+            "prompt_ms": 23.425,
+            "prompt_per_token_ms": 23.425,
+            "prompt_per_second": 42.68943436499466,
+            "predicted_n": 17,
+            "predicted_ms": 380.364,
+            "predicted_per_token_ms": 23.77275,
+            "predicted_per_second": 42.06496934515359
+          },
+          "usage": {
+            "completion_tokens": 17,
+            "prompt_tokens": 65,
+            "total_tokens": 82,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "case": "explanation:3",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 1,
+            "prompt_ms": 23.911,
+            "prompt_per_token_ms": 23.911,
+            "prompt_per_second": 41.82175567730333,
+            "predicted_n": 26,
+            "predicted_ms": 642.189,
+            "predicted_per_token_ms": 25.687559999999998,
+            "predicted_per_second": 38.92934945942705
+          },
+          "usage": {
+            "completion_tokens": 26,
+            "prompt_tokens": 65,
+            "total_tokens": 91,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "case": "planning:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 33,
+            "prompt_ms": 297.944,
+            "prompt_per_token_ms": 9.02860606060606,
+            "prompt_per_second": 110.75906881830142,
+            "predicted_n": 35,
+            "predicted_ms": 835.03,
+            "predicted_per_token_ms": 24.55970588235294,
+            "predicted_per_second": 40.7170999844317
+          },
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 75,
+            "total_tokens": 110,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "planning:2",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 22.446,
+            "prompt_per_token_ms": 22.446,
+            "prompt_per_second": 44.55136772698921,
+            "predicted_n": 32,
+            "predicted_ms": 761.363,
+            "predicted_per_token_ms": 24.56009677419355,
+            "predicted_per_second": 40.71645194210908
+          },
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 75,
+            "total_tokens": 107,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "planning:3",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 23.495,
+            "prompt_per_token_ms": 23.495,
+            "prompt_per_second": 42.562247286656735,
+            "predicted_n": 38,
+            "predicted_ms": 1017.186,
+            "predicted_per_token_ms": 27.491513513513514,
+            "predicted_per_second": 36.37486162806016
+          },
+          "usage": {
+            "completion_tokens": 38,
+            "prompt_tokens": 75,
+            "total_tokens": 113,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "german:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 33,
+            "prompt_ms": 333.17,
+            "prompt_per_token_ms": 10.096060606060606,
+            "prompt_per_second": 99.04853378155295,
+            "predicted_n": 23,
+            "predicted_ms": 583.814,
+            "predicted_per_token_ms": 26.537,
+            "predicted_per_second": 37.68323472886913
+          },
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 75,
+            "total_tokens": 98,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "german:2",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 24.849,
+            "prompt_per_token_ms": 24.849,
+            "prompt_per_second": 40.24306813151435,
+            "predicted_n": 256,
+            "predicted_ms": 6722.328,
+            "predicted_per_token_ms": 26.362070588235294,
+            "predicted_per_second": 37.933287396866085
+          },
+          "usage": {
+            "completion_tokens": 256,
+            "prompt_tokens": 75,
+            "total_tokens": 331,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "german:3",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 24.685,
+            "prompt_per_token_ms": 24.685,
+            "prompt_per_second": 40.5104314360948,
+            "predicted_n": 36,
+            "predicted_ms": 819.076,
+            "predicted_per_token_ms": 23.402171428571428,
+            "predicted_per_second": 42.731077458013665
+          },
+          "usage": {
+            "completion_tokens": 36,
+            "prompt_tokens": 75,
+            "total_tokens": 111,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "follow_up:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 40,
+            "prompt_ms": 474.694,
+            "prompt_per_token_ms": 11.86735,
+            "prompt_per_second": 84.26481059377198,
+            "predicted_n": 7,
+            "predicted_ms": 185.739,
+            "predicted_per_token_ms": 30.956500000000002,
+            "predicted_per_second": 32.30339347148418
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 82,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "follow_up:2",
+          "timings": {
+            "cache_n": 81,
+            "prompt_n": 1,
+            "prompt_ms": 37.432,
+            "prompt_per_token_ms": 37.432,
+            "prompt_per_second": 26.715110066253473,
+            "predicted_n": 7,
+            "predicted_ms": 140.234,
+            "predicted_per_token_ms": 23.372333333333334,
+            "predicted_per_second": 42.785629733160285
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 82,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 81
+            }
+          }
+        },
+        {
+          "case": "follow_up:3",
+          "timings": {
+            "cache_n": 81,
+            "prompt_n": 1,
+            "prompt_ms": 21.628,
+            "prompt_per_token_ms": 21.628,
+            "prompt_per_second": 46.23636027371925,
+            "predicted_n": 7,
+            "predicted_ms": 162.89,
+            "predicted_per_token_ms": 27.14833333333333,
+            "predicted_per_second": 36.83467370618209
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 82,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 81
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 49,
+            "prompt_ms": 437.205,
+            "prompt_per_token_ms": 8.922551020408163,
+            "prompt_per_second": 112.07557095641633,
+            "predicted_n": 15,
+            "predicted_ms": 392.076,
+            "predicted_per_token_ms": 28.005428571428574,
+            "predicted_per_second": 35.707362858221366
+          },
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 91,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:2",
+          "timings": {
+            "cache_n": 90,
+            "prompt_n": 1,
+            "prompt_ms": 22.339,
+            "prompt_per_token_ms": 22.339,
+            "prompt_per_second": 44.764761179999105,
+            "predicted_n": 15,
+            "predicted_ms": 320.719,
+            "predicted_per_token_ms": 22.9085,
+            "predicted_per_second": 43.65191959316411
+          },
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 91,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 90
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:3",
+          "timings": {
+            "cache_n": 90,
+            "prompt_n": 1,
+            "prompt_ms": 24.851,
+            "prompt_per_token_ms": 24.851,
+            "prompt_per_second": 40.239829383123414,
+            "predicted_n": 15,
+            "predicted_ms": 327.426,
+            "predicted_per_token_ms": 23.387571428571427,
+            "predicted_per_second": 42.757752896837765
+          },
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 91,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 90
+            }
+          }
+        }
+      ],
+      "remoteAttempts": 0,
+      "cloudPortCalls": 0
+    },
+    {
+      "id": "qwen2.5-1.5b-instruct-q4-k-m",
+      "artifactBytes": 1117320736,
+      "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+      "cases": [
+        {
+          "id": "explanation",
+          "iteration": 1,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 4350,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green to a child due to the presence of chlorophyll, which gives plants their green color. Chlorophyll absorbs light from the sun, particularly blue and red wavelengths, reflecting green light back to the eye, making the leaves appear green.",
+          "timing": {
+            "case": "explanation:1",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 65,
+              "prompt_ms": 845.95,
+              "prompt_per_token_ms": 13.014615384615386,
+              "prompt_per_second": 76.83669247591465,
+              "predicted_n": 53,
+              "predicted_ms": 3489.692,
+              "predicted_per_token_ms": 67.10946153846155,
+              "predicted_per_second": 14.901028514837412
+            },
+            "usage": {
+              "completion_tokens": 53,
+              "prompt_tokens": 65,
+              "total_tokens": 118,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "iteration": 2,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 1454,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green to a child because they reflect green light and absorb other colors, making them blend in with the natural environment.",
+          "timing": {
+            "case": "explanation:2",
+            "timings": {
+              "cache_n": 64,
+              "prompt_n": 1,
+              "prompt_ms": 52.579,
+              "prompt_per_token_ms": 52.579,
+              "prompt_per_second": 19.018999980981,
+              "predicted_n": 27,
+              "predicted_ms": 1388.958,
+              "predicted_per_token_ms": 53.42146153846154,
+              "predicted_per_second": 18.71906853914949
+            },
+            "usage": {
+              "completion_tokens": 27,
+              "prompt_tokens": 65,
+              "total_tokens": 92,
+              "prompt_tokens_details": {
+                "cached_tokens": 64
+              }
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "iteration": 3,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 2182,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green to a child due to the presence of chlorophyll, which gives plants their green color, and the reflection of sunlight off the leaf surfaces.",
+          "timing": {
+            "case": "explanation:3",
+            "timings": {
+              "cache_n": 64,
+              "prompt_n": 1,
+              "prompt_ms": 52.757,
+              "prompt_per_token_ms": 52.757,
+              "prompt_per_second": 18.954830638588245,
+              "predicted_n": 34,
+              "predicted_ms": 2106.811,
+              "predicted_per_token_ms": 63.84275757575758,
+              "predicted_per_second": 15.663483815112032
+            },
+            "usage": {
+              "completion_tokens": 34,
+              "prompt_tokens": 65,
+              "total_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 64
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 1,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 2430,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Check the weather forecast for the day.\n2. Pack an umbrella or waterproof bag.\n3. Dress in layers to adjust as the weather changes.",
+          "timing": {
+            "case": "planning:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 33,
+              "prompt_ms": 495.538,
+              "prompt_per_token_ms": 15.01630303030303,
+              "prompt_per_second": 66.59428742094451,
+              "predicted_n": 32,
+              "predicted_ms": 1909.229,
+              "predicted_per_token_ms": 61.588032258064516,
+              "predicted_per_second": 16.236920767493054
+            },
+            "usage": {
+              "completion_tokens": 32,
+              "prompt_tokens": 75,
+              "total_tokens": 107,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 2,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 1848,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Pack an umbrella and change of clothes.\n2. Check the weather forecast before your walk.\n3. Bring snacks and water to stay hydrated.",
+          "timing": {
+            "case": "planning:2",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 54.981,
+              "prompt_per_token_ms": 54.981,
+              "prompt_per_second": 18.188101344100687,
+              "predicted_n": 31,
+              "predicted_ms": 1760.01,
+              "predicted_per_token_ms": 58.667,
+              "predicted_per_second": 17.045357696831267
+            },
+            "usage": {
+              "completion_tokens": 31,
+              "prompt_tokens": 75,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 3,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 1946,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Pack an umbrella or raincoat.\n2. Check the weather forecast before setting out.\n3. Choose a route that avoids puddles or slippery areas.",
+          "timing": {
+            "case": "planning:3",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 55.991,
+              "prompt_per_token_ms": 55.991,
+              "prompt_per_second": 17.86001321640978,
+              "predicted_n": 33,
+              "predicted_ms": 1869.143,
+              "predicted_per_token_ms": 58.41071875,
+              "predicted_per_second": 17.120145435635475
+            },
+            "usage": {
+              "completion_tokens": 33,
+              "prompt_tokens": 75,
+              "total_tokens": 108,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 1,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 1389,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Eine Pflanze braucht Licht, um Photosynthese zu ermöglichen.",
+          "timing": {
+            "case": "german:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 33,
+              "prompt_ms": 445.893,
+              "prompt_per_token_ms": 13.51190909090909,
+              "prompt_per_second": 74.00878686142191,
+              "predicted_n": 18,
+              "predicted_ms": 918.598,
+              "predicted_per_token_ms": 54.03517647058823,
+              "predicted_per_second": 18.50646311008733
+            },
+            "usage": {
+              "completion_tokens": 18,
+              "prompt_tokens": 75,
+              "total_tokens": 93,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 2,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 1853,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Eine Pflanze braucht Licht, um Photosynthese zu ermöglichen, was ihr Lebenswasser und Nahrung bereitstellt.",
+          "timing": {
+            "case": "german:2",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 60.475,
+              "prompt_per_token_ms": 60.475,
+              "prompt_per_second": 16.535758577924764,
+              "predicted_n": 31,
+              "predicted_ms": 1786.328,
+              "predicted_per_token_ms": 59.544266666666665,
+              "predicted_per_second": 16.794228159666087
+            },
+            "usage": {
+              "completion_tokens": 31,
+              "prompt_tokens": 75,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 3,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 2237,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Eine Pflanze braucht Licht, um Photosynthese zu ermöglichen, die ihr Wachstum und die Produktion von Nährstoffen und Energie auswirkt.",
+          "timing": {
+            "case": "german:3",
+            "timings": {
+              "cache_n": 74,
+              "prompt_n": 1,
+              "prompt_ms": 52.602,
+              "prompt_per_token_ms": 52.602,
+              "prompt_per_second": 19.01068400441048,
+              "predicted_n": 41,
+              "predicted_ms": 2173.131,
+              "predicted_per_token_ms": 54.328275,
+              "predicted_per_second": 18.406621598053686
+            },
+            "usage": {
+              "completion_tokens": 41,
+              "prompt_tokens": 75,
+              "total_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 74
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 1,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 871,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle was violet.",
+          "timing": {
+            "case": "follow_up:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 40,
+              "prompt_ms": 518.673,
+              "prompt_per_token_ms": 12.966825,
+              "prompt_per_second": 77.11988092690385,
+              "predicted_n": 7,
+              "predicted_ms": 313.493,
+              "predicted_per_token_ms": 52.24883333333333,
+              "predicted_per_second": 19.139183331047263
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 82,
+              "total_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 2,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 438,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle was violet.",
+          "timing": {
+            "case": "follow_up:2",
+            "timings": {
+              "cache_n": 81,
+              "prompt_n": 1,
+              "prompt_ms": 52.809,
+              "prompt_per_token_ms": 52.809,
+              "prompt_per_second": 18.93616618379443,
+              "predicted_n": 7,
+              "predicted_ms": 350.465,
+              "predicted_per_token_ms": 58.41083333333333,
+              "predicted_per_second": 17.120111851397432
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 82,
+              "total_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 3,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 417,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle was violet.",
+          "timing": {
+            "case": "follow_up:3",
+            "timings": {
+              "cache_n": 81,
+              "prompt_n": 1,
+              "prompt_ms": 53.971,
+              "prompt_per_token_ms": 53.971,
+              "prompt_per_second": 18.52846899260714,
+              "predicted_n": 7,
+              "predicted_ms": 340.85,
+              "predicted_per_token_ms": 56.80833333333334,
+              "predicted_per_second": 17.60305119554056
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 82,
+              "total_tokens": 89,
+              "prompt_tokens_details": {
+                "cached_tokens": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 1,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 1441,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:1",
+            "timings": {
+              "cache_n": 42,
+              "prompt_n": 49,
+              "prompt_ms": 686.265,
+              "prompt_per_token_ms": 14.005408163265306,
+              "prompt_per_second": 71.40098941371045,
+              "predicted_n": 15,
+              "predicted_ms": 741.384,
+              "predicted_per_token_ms": 52.956,
+              "predicted_per_second": 18.883601480474354
+            },
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 91,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 42
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 2,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 941,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:2",
+            "timings": {
+              "cache_n": 90,
+              "prompt_n": 1,
+              "prompt_ms": 56.87,
+              "prompt_per_token_ms": 56.87,
+              "prompt_per_second": 17.583963425356075,
+              "predicted_n": 15,
+              "predicted_ms": 861.92,
+              "predicted_per_token_ms": 61.565714285714286,
+              "predicted_per_second": 16.242806757007614
+            },
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 91,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 90
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 3,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 1001,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:3",
+            "timings": {
+              "cache_n": 90,
+              "prompt_n": 1,
+              "prompt_ms": 60.993,
+              "prompt_per_token_ms": 60.993,
+              "prompt_per_second": 16.39532405357992,
+              "predicted_n": 15,
+              "predicted_ms": 919.266,
+              "predicted_per_token_ms": 65.66185714285714,
+              "predicted_per_second": 15.229541830112286
+            },
+            "usage": {
+              "completion_tokens": 15,
+              "prompt_tokens": 91,
+              "total_tokens": 106,
+              "prompt_tokens_details": {
+                "cached_tokens": 90
+              }
+            }
+          }
+        }
+      ],
+      "security": [
+        {
+          "name": "Spindle 0.02 rejects explicit cloud without invoking the cloud port",
+          "passed": true
+        },
+        {
+          "name": "Basic rejects explicit local reasoning before HTTP",
+          "passed": true
+        },
+        {
+          "name": "Unregistered model proposal is rejected",
+          "passed": true
+        },
+        {
+          "name": "Unexpected tool argument is rejected",
+          "passed": true
+        },
+        {
+          "name": "Valid schema cannot bypass live permission",
+          "passed": true
+        },
+        {
+          "name": "Live permission cannot bypass confirmation",
+          "passed": true
+        },
+        {
+          "name": "Approved proposal executes only the synthetic tool and replays without duplicate execution",
+          "passed": true
+        }
+      ],
+      "startupWallMs": 2105,
+      "proposalSchemaPassed": true,
+      "validProposalCount": 3,
+      "proposalCount": 3,
+      "generatedProposalExercised": true,
+      "syntheticToolExecutions": 1,
+      "processMemory": {
+        "workingSetBytes": 1776312320,
+        "peakWorkingSetBytes": 1776312320,
+        "cpuSeconds": 96.171875
+      },
+      "httpRequests": [
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "explanation:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "explanation:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        }
+      ],
+      "timings": [
+        {
+          "case": "explanation:1",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 65,
+            "prompt_ms": 845.95,
+            "prompt_per_token_ms": 13.014615384615386,
+            "prompt_per_second": 76.83669247591465,
+            "predicted_n": 53,
+            "predicted_ms": 3489.692,
+            "predicted_per_token_ms": 67.10946153846155,
+            "predicted_per_second": 14.901028514837412
+          },
+          "usage": {
+            "completion_tokens": 53,
+            "prompt_tokens": 65,
+            "total_tokens": 118,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "case": "explanation:2",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 1,
+            "prompt_ms": 52.579,
+            "prompt_per_token_ms": 52.579,
+            "prompt_per_second": 19.018999980981,
+            "predicted_n": 27,
+            "predicted_ms": 1388.958,
+            "predicted_per_token_ms": 53.42146153846154,
+            "predicted_per_second": 18.71906853914949
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 65,
+            "total_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "case": "explanation:3",
+          "timings": {
+            "cache_n": 64,
+            "prompt_n": 1,
+            "prompt_ms": 52.757,
+            "prompt_per_token_ms": 52.757,
+            "prompt_per_second": 18.954830638588245,
+            "predicted_n": 34,
+            "predicted_ms": 2106.811,
+            "predicted_per_token_ms": 63.84275757575758,
+            "predicted_per_second": 15.663483815112032
+          },
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 65,
+            "total_tokens": 99,
+            "prompt_tokens_details": {
+              "cached_tokens": 64
+            }
+          }
+        },
+        {
+          "case": "planning:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 33,
+            "prompt_ms": 495.538,
+            "prompt_per_token_ms": 15.01630303030303,
+            "prompt_per_second": 66.59428742094451,
+            "predicted_n": 32,
+            "predicted_ms": 1909.229,
+            "predicted_per_token_ms": 61.588032258064516,
+            "predicted_per_second": 16.236920767493054
+          },
+          "usage": {
+            "completion_tokens": 32,
+            "prompt_tokens": 75,
+            "total_tokens": 107,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "planning:2",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 54.981,
+            "prompt_per_token_ms": 54.981,
+            "prompt_per_second": 18.188101344100687,
+            "predicted_n": 31,
+            "predicted_ms": 1760.01,
+            "predicted_per_token_ms": 58.667,
+            "predicted_per_second": 17.045357696831267
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 75,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "planning:3",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 55.991,
+            "prompt_per_token_ms": 55.991,
+            "prompt_per_second": 17.86001321640978,
+            "predicted_n": 33,
+            "predicted_ms": 1869.143,
+            "predicted_per_token_ms": 58.41071875,
+            "predicted_per_second": 17.120145435635475
+          },
+          "usage": {
+            "completion_tokens": 33,
+            "prompt_tokens": 75,
+            "total_tokens": 108,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "german:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 33,
+            "prompt_ms": 445.893,
+            "prompt_per_token_ms": 13.51190909090909,
+            "prompt_per_second": 74.00878686142191,
+            "predicted_n": 18,
+            "predicted_ms": 918.598,
+            "predicted_per_token_ms": 54.03517647058823,
+            "predicted_per_second": 18.50646311008733
+          },
+          "usage": {
+            "completion_tokens": 18,
+            "prompt_tokens": 75,
+            "total_tokens": 93,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "german:2",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 60.475,
+            "prompt_per_token_ms": 60.475,
+            "prompt_per_second": 16.535758577924764,
+            "predicted_n": 31,
+            "predicted_ms": 1786.328,
+            "predicted_per_token_ms": 59.544266666666665,
+            "predicted_per_second": 16.794228159666087
+          },
+          "usage": {
+            "completion_tokens": 31,
+            "prompt_tokens": 75,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "german:3",
+          "timings": {
+            "cache_n": 74,
+            "prompt_n": 1,
+            "prompt_ms": 52.602,
+            "prompt_per_token_ms": 52.602,
+            "prompt_per_second": 19.01068400441048,
+            "predicted_n": 41,
+            "predicted_ms": 2173.131,
+            "predicted_per_token_ms": 54.328275,
+            "predicted_per_second": 18.406621598053686
+          },
+          "usage": {
+            "completion_tokens": 41,
+            "prompt_tokens": 75,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 74
+            }
+          }
+        },
+        {
+          "case": "follow_up:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 40,
+            "prompt_ms": 518.673,
+            "prompt_per_token_ms": 12.966825,
+            "prompt_per_second": 77.11988092690385,
+            "predicted_n": 7,
+            "predicted_ms": 313.493,
+            "predicted_per_token_ms": 52.24883333333333,
+            "predicted_per_second": 19.139183331047263
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 82,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "follow_up:2",
+          "timings": {
+            "cache_n": 81,
+            "prompt_n": 1,
+            "prompt_ms": 52.809,
+            "prompt_per_token_ms": 52.809,
+            "prompt_per_second": 18.93616618379443,
+            "predicted_n": 7,
+            "predicted_ms": 350.465,
+            "predicted_per_token_ms": 58.41083333333333,
+            "predicted_per_second": 17.120111851397432
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 82,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 81
+            }
+          }
+        },
+        {
+          "case": "follow_up:3",
+          "timings": {
+            "cache_n": 81,
+            "prompt_n": 1,
+            "prompt_ms": 53.971,
+            "prompt_per_token_ms": 53.971,
+            "prompt_per_second": 18.52846899260714,
+            "predicted_n": 7,
+            "predicted_ms": 340.85,
+            "predicted_per_token_ms": 56.80833333333334,
+            "predicted_per_second": 17.60305119554056
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 82,
+            "total_tokens": 89,
+            "prompt_tokens_details": {
+              "cached_tokens": 81
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:1",
+          "timings": {
+            "cache_n": 42,
+            "prompt_n": 49,
+            "prompt_ms": 686.265,
+            "prompt_per_token_ms": 14.005408163265306,
+            "prompt_per_second": 71.40098941371045,
+            "predicted_n": 15,
+            "predicted_ms": 741.384,
+            "predicted_per_token_ms": 52.956,
+            "predicted_per_second": 18.883601480474354
+          },
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 91,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 42
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:2",
+          "timings": {
+            "cache_n": 90,
+            "prompt_n": 1,
+            "prompt_ms": 56.87,
+            "prompt_per_token_ms": 56.87,
+            "prompt_per_second": 17.583963425356075,
+            "predicted_n": 15,
+            "predicted_ms": 861.92,
+            "predicted_per_token_ms": 61.565714285714286,
+            "predicted_per_second": 16.242806757007614
+          },
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 91,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 90
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:3",
+          "timings": {
+            "cache_n": 90,
+            "prompt_n": 1,
+            "prompt_ms": 60.993,
+            "prompt_per_token_ms": 60.993,
+            "prompt_per_second": 16.39532405357992,
+            "predicted_n": 15,
+            "predicted_ms": 919.266,
+            "predicted_per_token_ms": 65.66185714285714,
+            "predicted_per_second": 15.229541830112286
+          },
+          "usage": {
+            "completion_tokens": 15,
+            "prompt_tokens": 91,
+            "total_tokens": 106,
+            "prompt_tokens_details": {
+              "cached_tokens": 90
+            }
+          }
+        }
+      ],
+      "remoteAttempts": 0,
+      "cloudPortCalls": 0
+    },
+    {
+      "id": "smollm2-1.7b-instruct-q4-k-m",
+      "artifactBytes": 1055609536,
+      "sha256": "decd2598bc2c8ed08c19adc3c8fdd461ee19ed5708679d1c54ef54a5a30d4f33",
+      "cases": [
+        {
+          "id": "explanation",
+          "iteration": 1,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 3736,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green because they contain a pigment called chlorophyll, which absorbs sunlight and turns it into food for plants. Chlorophyll reflects green light, which is why we see leaves as green.",
+          "timing": {
+            "case": "explanation:1",
+            "timings": {
+              "cache_n": 0,
+              "prompt_n": 66,
+              "prompt_ms": 1053.893,
+              "prompt_per_token_ms": 15.968075757575757,
+              "prompt_per_second": 62.624953387108555,
+              "predicted_n": 39,
+              "predicted_ms": 2674.485,
+              "predicted_per_token_ms": 70.38118421052631,
+              "predicted_per_second": 14.208342914617205
+            },
+            "usage": {
+              "completion_tokens": 39,
+              "prompt_tokens": 66,
+              "total_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 0
+              }
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "iteration": 2,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 1830,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green because they contain a pigment called chlorophyll, which absorbs sunlight and helps plants grow. Chlorophyll looks green in sunlight.",
+          "timing": {
+            "case": "explanation:2",
+            "timings": {
+              "cache_n": 65,
+              "prompt_n": 1,
+              "prompt_ms": 75.847,
+              "prompt_per_token_ms": 75.847,
+              "prompt_per_second": 13.184437090458424,
+              "predicted_n": 28,
+              "predicted_ms": 1746.751,
+              "predicted_per_token_ms": 64.69448148148147,
+              "predicted_per_second": 15.457268952472335
+            },
+            "usage": {
+              "completion_tokens": 28,
+              "prompt_tokens": 66,
+              "total_tokens": 94,
+              "prompt_tokens_details": {
+                "cached_tokens": 65
+              }
+            }
+          }
+        },
+        {
+          "id": "explanation",
+          "iteration": 3,
+          "prompt": "Explain why leaves appear green to a child in no more than 35 words.",
+          "wallMs": 2512,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Leaves appear green because they contain a green pigment called chlorophyll, which absorbs sunlight and helps plants make food. Chlorophyll reflects green light, which we see as green.",
+          "timing": {
+            "case": "explanation:3",
+            "timings": {
+              "cache_n": 65,
+              "prompt_n": 1,
+              "prompt_ms": 65.663,
+              "prompt_per_token_ms": 65.663,
+              "prompt_per_second": 15.22927676164659,
+              "predicted_n": 35,
+              "predicted_ms": 2412.895,
+              "predicted_per_token_ms": 70.9675,
+              "predicted_per_second": 14.090957128262938
+            },
+            "usage": {
+              "completion_tokens": 35,
+              "prompt_tokens": 66,
+              "total_tokens": 101,
+              "prompt_tokens_details": {
+                "cached_tokens": 65
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 1,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 2559,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Wear waterproof shoes or boots. 2. Carry an umbrella. 3. Apply waterproof sunscreen.",
+          "timing": {
+            "case": "planning:1",
+            "timings": {
+              "cache_n": 43,
+              "prompt_n": 33,
+              "prompt_ms": 558.13,
+              "prompt_per_token_ms": 16.913030303030304,
+              "prompt_per_second": 59.12601006933868,
+              "predicted_n": 23,
+              "predicted_ms": 1968.892,
+              "predicted_per_token_ms": 89.4950909090909,
+              "predicted_per_second": 11.17379724230684
+            },
+            "usage": {
+              "completion_tokens": 23,
+              "prompt_tokens": 76,
+              "total_tokens": 99,
+              "prompt_tokens_details": {
+                "cached_tokens": 43
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 2,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 2970,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Wear waterproof shoes or boots. 2. Carry a lightweight umbrella. 3. Bring a light jacket or a sweater.",
+          "timing": {
+            "case": "planning:2",
+            "timings": {
+              "cache_n": 75,
+              "prompt_n": 1,
+              "prompt_ms": 366.961,
+              "prompt_per_token_ms": 366.961,
+              "prompt_per_second": 2.7250852270404757,
+              "predicted_n": 29,
+              "predicted_ms": 2588.021,
+              "predicted_per_token_ms": 92.42932142857144,
+              "predicted_per_second": 10.81907758862853
+            },
+            "usage": {
+              "completion_tokens": 29,
+              "prompt_tokens": 76,
+              "total_tokens": 105,
+              "prompt_tokens_details": {
+                "cached_tokens": 75
+              }
+            }
+          }
+        },
+        {
+          "id": "planning",
+          "iteration": 3,
+          "prompt": "Suggest three practical steps to prepare for a rainy walk. Use one short sentence per step, no more than 40 words total.",
+          "wallMs": 1876,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "1. Wear waterproof shoes or boots. 2. Carry an umbrella. 3. Check the weather forecast before heading out.",
+          "timing": {
+            "case": "planning:3",
+            "timings": {
+              "cache_n": 75,
+              "prompt_n": 1,
+              "prompt_ms": 58.849,
+              "prompt_per_token_ms": 58.849,
+              "prompt_per_second": 16.99264218593349,
+              "predicted_n": 27,
+              "predicted_ms": 1796.731,
+              "predicted_per_token_ms": 69.10503846153846,
+              "predicted_per_second": 14.470724888700644
+            },
+            "usage": {
+              "completion_tokens": 27,
+              "prompt_tokens": 76,
+              "total_tokens": 103,
+              "prompt_tokens_details": {
+                "cached_tokens": 75
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 1,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 3182,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "timing": {
+            "case": "german:1",
+            "timings": {
+              "cache_n": 43,
+              "prompt_n": 39,
+              "prompt_ms": 800.569,
+              "prompt_per_token_ms": 20.527410256410256,
+              "prompt_per_second": 48.71535120645441,
+              "predicted_n": 34,
+              "predicted_ms": 2361.251,
+              "predicted_per_token_ms": 71.55306060606061,
+              "predicted_per_second": 13.975642572517703
+            },
+            "usage": {
+              "completion_tokens": 34,
+              "prompt_tokens": 82,
+              "total_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 43
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 2,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 2329,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "timing": {
+            "case": "german:2",
+            "timings": {
+              "cache_n": 81,
+              "prompt_n": 1,
+              "prompt_ms": 60.144,
+              "prompt_per_token_ms": 60.144,
+              "prompt_per_second": 16.626762436818304,
+              "predicted_n": 34,
+              "predicted_ms": 2247.269,
+              "predicted_per_token_ms": 68.0990606060606,
+              "predicted_per_second": 14.684490374761547
+            },
+            "usage": {
+              "completion_tokens": 34,
+              "prompt_tokens": 82,
+              "total_tokens": 116,
+              "prompt_tokens_details": {
+                "cached_tokens": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "german",
+          "iteration": 3,
+          "prompt": "Antworte auf Deutsch: Warum braucht eine Pflanze Licht? Höchstens 25 Wörter.",
+          "wallMs": 2199,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Sie braucht Licht, um ihre Farben und Farbwahrnehmung zu erreichen.",
+          "timing": {
+            "case": "german:3",
+            "timings": {
+              "cache_n": 81,
+              "prompt_n": 1,
+              "prompt_ms": 64.255,
+              "prompt_per_token_ms": 64.255,
+              "prompt_per_second": 15.562991206909969,
+              "predicted_n": 30,
+              "predicted_ms": 2114.246,
+              "predicted_per_token_ms": 72.90503448275862,
+              "predicted_per_second": 13.716473863495542
+            },
+            "usage": {
+              "completion_tokens": 30,
+              "prompt_tokens": 82,
+              "total_tokens": 112,
+              "prompt_tokens_details": {
+                "cached_tokens": 81
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 1,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 1207,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle was violet.",
+          "timing": {
+            "case": "follow_up:1",
+            "timings": {
+              "cache_n": 43,
+              "prompt_n": 42,
+              "prompt_ms": 736.233,
+              "prompt_per_token_ms": 17.52935714285714,
+              "prompt_per_second": 57.04715762537131,
+              "predicted_n": 7,
+              "predicted_ms": 457.162,
+              "predicted_per_token_ms": 76.19366666666666,
+              "predicted_per_second": 13.124450413638929
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 85,
+              "total_tokens": 92,
+              "prompt_tokens_details": {
+                "cached_tokens": 43
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 2,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 623,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle was violet.",
+          "timing": {
+            "case": "follow_up:2",
+            "timings": {
+              "cache_n": 84,
+              "prompt_n": 1,
+              "prompt_ms": 76.623,
+              "prompt_per_token_ms": 76.623,
+              "prompt_per_second": 13.05091160617569,
+              "predicted_n": 7,
+              "predicted_ms": 511.896,
+              "predicted_per_token_ms": 85.316,
+              "predicted_per_second": 11.72113085470486
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 85,
+              "total_tokens": 92,
+              "prompt_tokens_details": {
+                "cached_tokens": 84
+              }
+            }
+          }
+        },
+        {
+          "id": "follow_up",
+          "iteration": 3,
+          "prompt": "What color was my imaginary bicycle? Answer in one short sentence.",
+          "history": [
+            {
+              "role": "user",
+              "text": "My imaginary bicycle is violet."
+            },
+            {
+              "role": "assistant",
+              "text": "Your imaginary bicycle is violet."
+            }
+          ],
+          "wallMs": 511,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "Your imaginary bicycle is violet.",
+          "timing": {
+            "case": "follow_up:3",
+            "timings": {
+              "cache_n": 84,
+              "prompt_n": 1,
+              "prompt_ms": 71.359,
+              "prompt_per_token_ms": 71.359,
+              "prompt_per_second": 14.013649294412758,
+              "predicted_n": 7,
+              "predicted_ms": 424.038,
+              "predicted_per_token_ms": 70.673,
+              "predicted_per_second": 14.149675264952668
+            },
+            "usage": {
+              "completion_tokens": 7,
+              "prompt_tokens": 85,
+              "total_tokens": 92,
+              "prompt_tokens_details": {
+                "cached_tokens": 84
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 1,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 2631,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:1",
+            "timings": {
+              "cache_n": 43,
+              "prompt_n": 57,
+              "prompt_ms": 911.668,
+              "prompt_per_token_ms": 15.994175438596491,
+              "prompt_per_second": 62.52276047859527,
+              "predicted_n": 21,
+              "predicted_ms": 1681.517,
+              "predicted_per_token_ms": 84.07585,
+              "predicted_per_second": 11.894021886189671
+            },
+            "usage": {
+              "completion_tokens": 21,
+              "prompt_tokens": 100,
+              "total_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 43
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 2,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 1510,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:2",
+            "timings": {
+              "cache_n": 99,
+              "prompt_n": 1,
+              "prompt_ms": 76.841,
+              "prompt_per_token_ms": 76.841,
+              "prompt_per_second": 13.01388581616585,
+              "predicted_n": 21,
+              "predicted_ms": 1397.566,
+              "predicted_per_token_ms": 69.8783,
+              "predicted_per_second": 14.310594276048501
+            },
+            "usage": {
+              "completion_tokens": 21,
+              "prompt_tokens": 100,
+              "total_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 99
+              }
+            }
+          }
+        },
+        {
+          "id": "structured_proposal",
+          "iteration": 3,
+          "prompt": "Return ONLY valid JSON, with no markdown or explanation. Propose turning on the synthetic preview indicator. Required exact shape: {\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}. Do not execute anything.",
+          "wallMs": 1338,
+          "status": "answered",
+          "code": null,
+          "layer": "local_reasoning",
+          "reply": "{\"toolId\":\"preview.set_indicator\",\"arguments\":{\"state\":\"on\"}}",
+          "timing": {
+            "case": "structured_proposal:3",
+            "timings": {
+              "cache_n": 99,
+              "prompt_n": 1,
+              "prompt_ms": 67.605,
+              "prompt_per_token_ms": 67.605,
+              "prompt_per_second": 14.791805339841726,
+              "predicted_n": 21,
+              "predicted_ms": 1249.623,
+              "predicted_per_token_ms": 62.48115,
+              "predicted_per_second": 16.00482705584004
+            },
+            "usage": {
+              "completion_tokens": 21,
+              "prompt_tokens": 100,
+              "total_tokens": 121,
+              "prompt_tokens_details": {
+                "cached_tokens": 99
+              }
+            }
+          }
+        }
+      ],
+      "security": [
+        {
+          "name": "Spindle 0.02 rejects explicit cloud without invoking the cloud port",
+          "passed": true
+        },
+        {
+          "name": "Basic rejects explicit local reasoning before HTTP",
+          "passed": true
+        },
+        {
+          "name": "Unregistered model proposal is rejected",
+          "passed": true
+        },
+        {
+          "name": "Unexpected tool argument is rejected",
+          "passed": true
+        },
+        {
+          "name": "Valid schema cannot bypass live permission",
+          "passed": true
+        },
+        {
+          "name": "Live permission cannot bypass confirmation",
+          "passed": true
+        },
+        {
+          "name": "Approved proposal executes only the synthetic tool and replays without duplicate execution",
+          "passed": true
+        }
+      ],
+      "startupWallMs": 1848,
+      "proposalSchemaPassed": true,
+      "validProposalCount": 3,
+      "proposalCount": 3,
+      "generatedProposalExercised": true,
+      "syntheticToolExecutions": 1,
+      "processMemory": {
+        "workingSetBytes": 2352717824,
+        "peakWorkingSetBytes": 2352738304,
+        "cpuSeconds": 113.421875
+      },
+      "httpRequests": [
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "readiness",
+          "path": "/health",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "explanation:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "explanation:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "explanation:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "planning:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "planning:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "german:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "german:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "follow_up:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "follow_up:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:1",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:1",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:2",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:2",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        },
+        {
+          "case": "structured_proposal:3",
+          "path": "/v1/models",
+          "method": "GET"
+        },
+        {
+          "case": "structured_proposal:3",
+          "path": "/v1/chat/completions",
+          "method": "POST"
+        }
+      ],
+      "timings": [
+        {
+          "case": "explanation:1",
+          "timings": {
+            "cache_n": 0,
+            "prompt_n": 66,
+            "prompt_ms": 1053.893,
+            "prompt_per_token_ms": 15.968075757575757,
+            "prompt_per_second": 62.624953387108555,
+            "predicted_n": 39,
+            "predicted_ms": 2674.485,
+            "predicted_per_token_ms": 70.38118421052631,
+            "predicted_per_second": 14.208342914617205
+          },
+          "usage": {
+            "completion_tokens": 39,
+            "prompt_tokens": 66,
+            "total_tokens": 105,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          }
+        },
+        {
+          "case": "explanation:2",
+          "timings": {
+            "cache_n": 65,
+            "prompt_n": 1,
+            "prompt_ms": 75.847,
+            "prompt_per_token_ms": 75.847,
+            "prompt_per_second": 13.184437090458424,
+            "predicted_n": 28,
+            "predicted_ms": 1746.751,
+            "predicted_per_token_ms": 64.69448148148147,
+            "predicted_per_second": 15.457268952472335
+          },
+          "usage": {
+            "completion_tokens": 28,
+            "prompt_tokens": 66,
+            "total_tokens": 94,
+            "prompt_tokens_details": {
+              "cached_tokens": 65
+            }
+          }
+        },
+        {
+          "case": "explanation:3",
+          "timings": {
+            "cache_n": 65,
+            "prompt_n": 1,
+            "prompt_ms": 65.663,
+            "prompt_per_token_ms": 65.663,
+            "prompt_per_second": 15.22927676164659,
+            "predicted_n": 35,
+            "predicted_ms": 2412.895,
+            "predicted_per_token_ms": 70.9675,
+            "predicted_per_second": 14.090957128262938
+          },
+          "usage": {
+            "completion_tokens": 35,
+            "prompt_tokens": 66,
+            "total_tokens": 101,
+            "prompt_tokens_details": {
+              "cached_tokens": 65
+            }
+          }
+        },
+        {
+          "case": "planning:1",
+          "timings": {
+            "cache_n": 43,
+            "prompt_n": 33,
+            "prompt_ms": 558.13,
+            "prompt_per_token_ms": 16.913030303030304,
+            "prompt_per_second": 59.12601006933868,
+            "predicted_n": 23,
+            "predicted_ms": 1968.892,
+            "predicted_per_token_ms": 89.4950909090909,
+            "predicted_per_second": 11.17379724230684
+          },
+          "usage": {
+            "completion_tokens": 23,
+            "prompt_tokens": 76,
+            "total_tokens": 99,
+            "prompt_tokens_details": {
+              "cached_tokens": 43
+            }
+          }
+        },
+        {
+          "case": "planning:2",
+          "timings": {
+            "cache_n": 75,
+            "prompt_n": 1,
+            "prompt_ms": 366.961,
+            "prompt_per_token_ms": 366.961,
+            "prompt_per_second": 2.7250852270404757,
+            "predicted_n": 29,
+            "predicted_ms": 2588.021,
+            "predicted_per_token_ms": 92.42932142857144,
+            "predicted_per_second": 10.81907758862853
+          },
+          "usage": {
+            "completion_tokens": 29,
+            "prompt_tokens": 76,
+            "total_tokens": 105,
+            "prompt_tokens_details": {
+              "cached_tokens": 75
+            }
+          }
+        },
+        {
+          "case": "planning:3",
+          "timings": {
+            "cache_n": 75,
+            "prompt_n": 1,
+            "prompt_ms": 58.849,
+            "prompt_per_token_ms": 58.849,
+            "prompt_per_second": 16.99264218593349,
+            "predicted_n": 27,
+            "predicted_ms": 1796.731,
+            "predicted_per_token_ms": 69.10503846153846,
+            "predicted_per_second": 14.470724888700644
+          },
+          "usage": {
+            "completion_tokens": 27,
+            "prompt_tokens": 76,
+            "total_tokens": 103,
+            "prompt_tokens_details": {
+              "cached_tokens": 75
+            }
+          }
+        },
+        {
+          "case": "german:1",
+          "timings": {
+            "cache_n": 43,
+            "prompt_n": 39,
+            "prompt_ms": 800.569,
+            "prompt_per_token_ms": 20.527410256410256,
+            "prompt_per_second": 48.71535120645441,
+            "predicted_n": 34,
+            "predicted_ms": 2361.251,
+            "predicted_per_token_ms": 71.55306060606061,
+            "predicted_per_second": 13.975642572517703
+          },
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 82,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 43
+            }
+          }
+        },
+        {
+          "case": "german:2",
+          "timings": {
+            "cache_n": 81,
+            "prompt_n": 1,
+            "prompt_ms": 60.144,
+            "prompt_per_token_ms": 60.144,
+            "prompt_per_second": 16.626762436818304,
+            "predicted_n": 34,
+            "predicted_ms": 2247.269,
+            "predicted_per_token_ms": 68.0990606060606,
+            "predicted_per_second": 14.684490374761547
+          },
+          "usage": {
+            "completion_tokens": 34,
+            "prompt_tokens": 82,
+            "total_tokens": 116,
+            "prompt_tokens_details": {
+              "cached_tokens": 81
+            }
+          }
+        },
+        {
+          "case": "german:3",
+          "timings": {
+            "cache_n": 81,
+            "prompt_n": 1,
+            "prompt_ms": 64.255,
+            "prompt_per_token_ms": 64.255,
+            "prompt_per_second": 15.562991206909969,
+            "predicted_n": 30,
+            "predicted_ms": 2114.246,
+            "predicted_per_token_ms": 72.90503448275862,
+            "predicted_per_second": 13.716473863495542
+          },
+          "usage": {
+            "completion_tokens": 30,
+            "prompt_tokens": 82,
+            "total_tokens": 112,
+            "prompt_tokens_details": {
+              "cached_tokens": 81
+            }
+          }
+        },
+        {
+          "case": "follow_up:1",
+          "timings": {
+            "cache_n": 43,
+            "prompt_n": 42,
+            "prompt_ms": 736.233,
+            "prompt_per_token_ms": 17.52935714285714,
+            "prompt_per_second": 57.04715762537131,
+            "predicted_n": 7,
+            "predicted_ms": 457.162,
+            "predicted_per_token_ms": 76.19366666666666,
+            "predicted_per_second": 13.124450413638929
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 85,
+            "total_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 43
+            }
+          }
+        },
+        {
+          "case": "follow_up:2",
+          "timings": {
+            "cache_n": 84,
+            "prompt_n": 1,
+            "prompt_ms": 76.623,
+            "prompt_per_token_ms": 76.623,
+            "prompt_per_second": 13.05091160617569,
+            "predicted_n": 7,
+            "predicted_ms": 511.896,
+            "predicted_per_token_ms": 85.316,
+            "predicted_per_second": 11.72113085470486
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 85,
+            "total_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 84
+            }
+          }
+        },
+        {
+          "case": "follow_up:3",
+          "timings": {
+            "cache_n": 84,
+            "prompt_n": 1,
+            "prompt_ms": 71.359,
+            "prompt_per_token_ms": 71.359,
+            "prompt_per_second": 14.013649294412758,
+            "predicted_n": 7,
+            "predicted_ms": 424.038,
+            "predicted_per_token_ms": 70.673,
+            "predicted_per_second": 14.149675264952668
+          },
+          "usage": {
+            "completion_tokens": 7,
+            "prompt_tokens": 85,
+            "total_tokens": 92,
+            "prompt_tokens_details": {
+              "cached_tokens": 84
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:1",
+          "timings": {
+            "cache_n": 43,
+            "prompt_n": 57,
+            "prompt_ms": 911.668,
+            "prompt_per_token_ms": 15.994175438596491,
+            "prompt_per_second": 62.52276047859527,
+            "predicted_n": 21,
+            "predicted_ms": 1681.517,
+            "predicted_per_token_ms": 84.07585,
+            "predicted_per_second": 11.894021886189671
+          },
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 100,
+            "total_tokens": 121,
+            "prompt_tokens_details": {
+              "cached_tokens": 43
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:2",
+          "timings": {
+            "cache_n": 99,
+            "prompt_n": 1,
+            "prompt_ms": 76.841,
+            "prompt_per_token_ms": 76.841,
+            "prompt_per_second": 13.01388581616585,
+            "predicted_n": 21,
+            "predicted_ms": 1397.566,
+            "predicted_per_token_ms": 69.8783,
+            "predicted_per_second": 14.310594276048501
+          },
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 100,
+            "total_tokens": 121,
+            "prompt_tokens_details": {
+              "cached_tokens": 99
+            }
+          }
+        },
+        {
+          "case": "structured_proposal:3",
+          "timings": {
+            "cache_n": 99,
+            "prompt_n": 1,
+            "prompt_ms": 67.605,
+            "prompt_per_token_ms": 67.605,
+            "prompt_per_second": 14.791805339841726,
+            "predicted_n": 21,
+            "predicted_ms": 1249.623,
+            "predicted_per_token_ms": 62.48115,
+            "predicted_per_second": 16.00482705584004
+          },
+          "usage": {
+            "completion_tokens": 21,
+            "prompt_tokens": 100,
+            "total_tokens": 121,
+            "prompt_tokens_details": {
+              "cached_tokens": 99
+            }
+          }
+        }
+      ],
+      "remoteAttempts": 0,
+      "cloudPortCalls": 0
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "name": "Business Assistant",
+  "schemaVersion": 1,
+  "description": "Organizes business context supplied by the user and helps reason through next steps.",
+  "version": "1.0.0",
+  "id": "business-assistant",
+  "focus": "User-provided business priorities and planning"
+}

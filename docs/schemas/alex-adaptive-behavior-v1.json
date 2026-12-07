@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "sdkVersion": "0.7.0",
+  "adaptiveIntelligence": "AAI",
+  "behavioralEngine": "ABE",
+  "persistence": "AMI only; owner/assistant scoped; no private behavior in AIM/ANTP",
+  "observationWindowMaximum": 10,
+  "observationRetentionDays": 14,
+  "preferenceRetentionDays": 30,
+  "confidenceMaximum": 0.85,
+  "decayHalfLifeDays": 3,
+  "suggestionCooldownHours": 6,
+  "suggestionsAreAuthorizations": false,
+  "personalityDimensions": [
+    "warmth",
+    "humor",
+    "formality",
+    "directness",
+    "enthusiasm",
+    "playfulness",
+    "sarcasmTolerance",
+    "proactivity"
+  ],
+  "personalityBounds": [
+    0,
+    1
+  ],
+  "temporaryStateTtlMs": 300000,
+  "maximumPerTurnDelta": 0.25,
+  "safetyOverrideImmediate": true,
+  "events": [
+    "greeting",
+    "repeat",
+    "interruption",
+    "hurry",
+    "unusual",
+    "success",
+    "failure",
+    "recognition_failure",
+    "correction",
+    "long_conversation",
+    "context_change",
+    "ordinary"
+  ],
+  "expressions": [
+    "neutral",
+    "happy",
+    "excited",
+    "tired",
+    "playful",
+    "surprised",
+    "confused",
+    "concerned",
+    "impatient",
+    "serious",
+    "calm"
+  ],
+  "confirmedPreferenceValues": {
+    "communication.formality": [
+      "casual",
+      "balanced",
+      "formal"
+    ],
+    "communication.humor": [
+      "off",
+      "gentle"
+    ],
+    "communication.sarcasm": [
+      "off",
+      "mild"
+    ],
+    "routine.time_preference": [
+      "early",
+      "regular",
+      "late"
+    ],
+    "role.communication": [
+      "concise",
+      "balanced",
+      "detailed"
+    ],
+    "feedback.correction": [
+      "suggest_less",
+      "suggest_normally"
+    ]
+  },
+  "simulatedEmotions": true,
+  "biologicalExperienceClaimed": false,
+  "visual": {
+    "schemaVersion": 1,
+    "target": "future_mve",
+    "renderingImplemented": false,
+    "actuationAuthorized": false,
+    "mapVersion": 1,
+    "fbrVersion": 1
+  },
+  "localReasoning": "AIC local port; closed social variants; no factual rewriting or cloud fallback",
+  "basic": {
+    "learning": false,
+    "deterministicBehavior": true
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "settingQueries": [
+    {
+      "response": "Your saved main study subject is {study_subject}.",
+      "label": "Saved Main study subject",
+      "phrases": [
+        "what is my main study subject",
+        "what did i say about main study subject",
+        "do you remember my main study subject"
+      ],
+      "settingKey": "study_subject",
+      "id": "role.setting.study_subject",
+      "unavailableResponseId": "sys_not_saved"
+    },
+    {
+      "response": "Your saved study goal is {study_goal}.",
+      "label": "Saved Study goal",
+      "phrases": [
+        "what is my study goal",
+        "what did i say about study goal",
+        "do you remember my study goal"
+      ],
+      "settingKey": "study_goal",
+      "id": "role.setting.study_goal",
+      "unavailableResponseId": "sys_not_saved"
+    }
+  ]
+}

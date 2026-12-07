@@ -1,0 +1,24 @@
+{
+  "fields": [
+    {
+      "onDeviceDefault": false,
+      "key": "business_focus",
+      "help": "Optional context; avoid confidential details unless appropriate.",
+      "maxLength": 160,
+      "prompt": "What business area are you focused on?",
+      "label": "Business focus",
+      "privacyClass": "business",
+      "cloudDefault": false
+    },
+    {
+      "onDeviceDefault": false,
+      "key": "business_priority",
+      "help": "Optional. Ale-X does not access business systems unless integrated.",
+      "maxLength": 160,
+      "prompt": "What is the current business priority?",
+      "label": "Current business priority",
+      "privacyClass": "business",
+      "cloudDefault": false
+    }
+  ]
+}

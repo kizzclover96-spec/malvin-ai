@@ -1,0 +1,1 @@
+The fictional Testland card and its matching logo/emblem are generated for local recognition tests. They are conspicuously marked as synthetic and not valid identification. No official government artwork is present.

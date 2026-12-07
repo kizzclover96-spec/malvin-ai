@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import {build} from 'esbuild';
+import {mkdir,writeFile} from 'node:fs/promises';
+const bundle=await build({entryPoints:['src/studio/aisdk/index.ts'],bundle:true,platform:'neutral',format:'esm',write:false,metafile:true});
+const inputs=Object.keys(bundle.metafile.inputs);
+for(const file of inputs)assert.ok(!/node_modules|supabase\/functions\/(?!_shared\/intelligence-manifest)|\/pages\/|\/security\/|\/aic\/studio|\/ake\/studio|\/intelligence\/desktop|firebase|scripts\//i.test(file),'Nonportable dependency: '+file);
+const js=new TextDecoder().decode(bundle.outputFiles[0].contents);
+assert.ok(!/\b(?:window|document|localStorage|process)\s*\./.test(js),'Platform global in SDK closure');
+await mkdir('docs/benchmarks',{recursive:true});await writeFile('docs/benchmarks/milestone-8-sdk-boundary.json',JSON.stringify({schemaVersion:1,passed:true,scope:'ESM bundle dependency/global audit, not Android execution',modules:inputs,bundleBytes:bundle.outputFiles[0].contents.length},null,2)+'\n');
+console.log(`PASS AISDK neutral ESM closure: ${inputs.length} modules, ${bundle.outputFiles[0].contents.length} bytes, no platform adapter/dependency imports.`);

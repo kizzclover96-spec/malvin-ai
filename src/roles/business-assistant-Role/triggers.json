@@ -1,0 +1,17 @@
+{
+  "categories": [
+    {
+      "id": "user-requested",
+      "name": "User requested",
+      "status": "implemented",
+      "description": "Respond when the user asks for help."
+    },
+    {
+      "id": "scheduled",
+      "name": "Scheduled nudges",
+      "status": "planned",
+      "description": "Requires a future scheduler integration."
+    }
+  ],
+  "status": "planned"
+}

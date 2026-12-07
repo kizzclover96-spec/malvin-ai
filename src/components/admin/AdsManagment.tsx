@@ -19,8 +19,10 @@ import {
     useAdminRole, ADMIN_CAPABILITIES, EMPTY_CAPABILITIES, OWNER_EMAIL,
     emailToAdminKey, AdminCapabilityKey, AdminCapabilities, AdminRecord, AdminStatus
 } from "../../hooks/useAdminRole";
+import AleXAnalyticsPanel from './AleXAnalyticsPanel';
+import AleXSecurityCentre from './AleXSecurityCentre';
 import {
-    LayoutGrid, Megaphone, FileBarChart2, ShieldAlert, Power, LogOut,
+    LayoutGrid, Megaphone, FileBarChart2, ShieldAlert, Power, LogOut, Activity,
     Search, ShieldCheck, Ban, Users as UsersIcon, BadgeCheck, ExternalLink,
     CircleDot, ChevronRight, Crown, UserPlus, X, Eye, Calendar, Tag,
     Wallet, MapPin, Clock, Check, Trash2, Mail
@@ -463,6 +465,9 @@ const AdsManager = () => {
     const NAV_ITEMS: { key: string; label: string; icon: React.ReactNode }[] = [
         { key: "ads", label: "MERCHANTS & ADS", icon: <LayoutGrid size={16} /> },
         { key: "reports", label: "REPORTS", icon: <FileBarChart2 size={16} /> },
+        ...(myRole.isOwner || myRole.can('viewUsers')
+            ? [{ key: "alexAnalytics", label: "ALE-X ANALYTICS", icon: <Activity size={16} /> }]
+            : []),
         ...(myRole.isOwner || myRole.can('manageSupport')
             ? [{ key: "support", label: "SUPPORT", icon: <Mail size={16} /> }]
             : []),
@@ -476,6 +481,7 @@ const AdsManager = () => {
     const PANEL_TITLES: Record<string, string> = {
         ads: "Merchants & Ads",
         reports: "Reports",
+        alexAnalytics: "Ale-X Analytics",
         support: "Support",
         admins: "Admins",
         killswitch: "Kill Switch",
@@ -1160,6 +1166,12 @@ const AdsManager = () => {
                     )}
                     {activePanel === "reports" && (
                         <AdminReports />
+                    )}
+                    {activePanel === "alexAnalytics" && (myRole.isOwner || myRole.can('viewUsers')) && (
+                        <>
+                            <AleXAnalyticsPanel />
+                            <AleXSecurityCentre />
+                        </>
                     )}
                     {activePanel === "support" && (
                         <AdminSupportInbox

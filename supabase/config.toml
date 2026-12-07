@@ -1,0 +1,29 @@
+[functions.alex-account-status]
+verify_jwt = false
+
+[functions.alex-save-config]
+verify_jwt = false
+
+[functions.alex-set-analytics-consent]
+verify_jwt = false
+
+[functions.alex-submit-analytics]
+verify_jwt = false
+
+[functions.alex-vin-usage]
+verify_jwt = false
+
+[functions.alex-cloud-chat]
+verify_jwt = false
+
+[functions.alex-admin-analytics]
+verify_jwt = false
+
+[functions.alex-admin-update-policy]
+verify_jwt = false
+
+[functions.alex-mss]
+verify_jwt = false
+
+[functions.alex-mss-authorized-export]
+verify_jwt = false

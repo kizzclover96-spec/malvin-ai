@@ -1,0 +1,10 @@
+{
+  "templates": [
+    {
+      "id": "next-step",
+      "name": "Choose a next step",
+      "status": "planned",
+      "description": "Suggest one user-requested next step from saved context."
+    }
+  ]
+}

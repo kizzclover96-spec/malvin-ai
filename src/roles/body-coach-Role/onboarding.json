@@ -1,0 +1,24 @@
+{
+  "fields": [
+    {
+      "onDeviceDefault": false,
+      "key": "coach_goal",
+      "help": "Optional habit goal; this is not medical advice.",
+      "maxLength": 160,
+      "prompt": "What simple wellbeing goal should Ale-X keep in mind?",
+      "label": "Wellbeing goal",
+      "privacyClass": "health",
+      "cloudDefault": false
+    },
+    {
+      "onDeviceDefault": false,
+      "key": "coach_limits",
+      "help": "Optional. Share sensitive details only if you choose.",
+      "maxLength": 160,
+      "prompt": "Any movement preferences or limits to respect?",
+      "label": "Movement preferences or limits",
+      "privacyClass": "health",
+      "cloudDefault": false
+    }
+  ]
+}

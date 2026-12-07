@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "requiredFiles": [
+    "manifest.json",
+    "instructions.json",
+    "commands.json",
+    "knowledge.json",
+    "routines.json",
+    "triggers.json",
+    "memory.json",
+    "responses.json",
+    "capabilities.json",
+    "onboarding.json"
+  ],
+  "capabilityStatuses": [
+    "implemented",
+    "simulated",
+    "firmware-ready",
+    "hardware-tested",
+    "requires-smartphone",
+    "requires-internet",
+    "requires-external-integration",
+    "planned",
+    "unavailable"
+  ]
+}

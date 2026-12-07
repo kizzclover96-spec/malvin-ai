@@ -1,0 +1,8 @@
+{
+  "name": "Daily Life Assistant",
+  "schemaVersion": 1,
+  "description": "Helps the user keep track of chosen routines and everyday priorities.",
+  "version": "1.0.0",
+  "id": "daily-life-assistant",
+  "focus": "Everyday organization and practical routines"
+}

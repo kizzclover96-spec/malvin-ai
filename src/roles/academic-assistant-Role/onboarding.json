@@ -1,0 +1,24 @@
+{
+  "fields": [
+    {
+      "onDeviceDefault": false,
+      "key": "study_subject",
+      "help": "Optional context for study support.",
+      "maxLength": 160,
+      "prompt": "What subject are you focused on?",
+      "label": "Main study subject",
+      "privacyClass": "education",
+      "cloudDefault": false
+    },
+    {
+      "onDeviceDefault": false,
+      "key": "study_goal",
+      "help": "Optional; keep it brief.",
+      "maxLength": 160,
+      "prompt": "What learning goal are you working toward?",
+      "label": "Study goal",
+      "privacyClass": "education",
+      "cloudDefault": false
+    }
+  ]
+}

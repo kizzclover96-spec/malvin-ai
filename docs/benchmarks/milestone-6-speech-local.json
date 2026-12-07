@@ -1,0 +1,574 @@
+{
+  "schemaVersion": 1,
+  "at": "2026-12-06T20:26:45.556Z",
+  "scope": "Actual offline desktop speech, licensed catalog synthetic corpus; no physical microphone/native validation",
+  "jobs": [
+    {
+      "engine": "piper-tts-1.9.0",
+      "voice": "hifi_tts_92",
+      "modelLoadMs": 989.6983000217006,
+      "cases": [
+        {
+          "id": "greeting",
+          "text": "Hello Ale-X, are you ready?",
+          "timeToFirstAudioMs": 1792.9813000082504,
+          "totalMs": 1793.2100000034552,
+          "durationSeconds": 1.6950566893424037,
+          "realTimeFactor": 1.0579056212563192,
+          "bytes": 74752,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.14038416743278503
+        },
+        {
+          "id": "arithmetic",
+          "text": "Calculate five plus seven.",
+          "timeToFirstAudioMs": 1102.5588999909814,
+          "totalMs": 1102.6655999885406,
+          "durationSeconds": 1.9156462585034013,
+          "realTimeFactor": 0.5756102386303816,
+          "bytes": 84480,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.1594861000776291
+        },
+        {
+          "id": "device",
+          "text": "Turn on the light.",
+          "timeToFirstAudioMs": 665.5482999922242,
+          "totalMs": 665.6165999884252,
+          "durationSeconds": 1.1145578231292517,
+          "realTimeFactor": 0.597202393788443,
+          "bytes": 49152,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.20721183717250824
+        },
+        {
+          "id": "sensor",
+          "text": "What is my heart rate?",
+          "timeToFirstAudioMs": 1209.6969000122044,
+          "totalMs": 1209.8344000114594,
+          "durationSeconds": 1.4164172335600906,
+          "realTimeFactor": 0.854151143706861,
+          "bytes": 62464,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.22057810425758362
+        },
+        {
+          "id": "battery",
+          "text": "The battery level is forty two percent.",
+          "timeToFirstAudioMs": 1572.4321999878157,
+          "totalMs": 1572.5426999852061,
+          "durationSeconds": 2.449705215419501,
+          "realTimeFactor": 0.6419314005974859,
+          "bytes": 108032,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.10795577615499496
+        },
+        {
+          "id": "repeat",
+          "text": "Repeat the last command.",
+          "timeToFirstAudioMs": 759.9235000088811,
+          "totalMs": 760.0072000059299,
+          "durationSeconds": 1.6370068027210884,
+          "realTimeFactor": 0.4642663663600054,
+          "bytes": 72192,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.13708411157131195
+        },
+        {
+          "id": "repeat_identity",
+          "text": "Hello Ale-X, are you ready?",
+          "timeToFirstAudioMs": 1045.5220000003465,
+          "totalMs": 1046.2832000048365,
+          "durationSeconds": 1.822766439909297,
+          "realTimeFactor": 0.5740083738083859,
+          "bytes": 80384,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.15373630821704865
+        },
+        {
+          "id": "rate_variant",
+          "text": "Hello Ale-X, are you ready?",
+          "timeToFirstAudioMs": 1063.6654999980237,
+          "totalMs": 1063.7664000096265,
+          "durationSeconds": 1.7298866213151927,
+          "realTimeFactor": 0.614934173663283,
+          "bytes": 76288,
+          "sampleRate": 22050,
+          "peak": 0.999969482421875,
+          "rms": 0.14131014049053192
+        }
+      ],
+      "peakWorkingSetBytes": 221655040,
+      "nativeEmotionsValidated": false,
+      "voiceConsistency": "same catalog speaker used; no perceptual/Spine identity validation"
+    },
+    {
+      "engine": "vosk",
+      "modelLoadMs": 1888.3824999793433,
+      "cases": [
+        {
+          "id": "greeting",
+          "reference": "Hello Ale-X, are you ready?",
+          "file": "greeting-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 3,
+          "referenceWords": 6,
+          "wer": 0.5,
+          "cer": 0.24,
+          "transcript": "hello a lax you ready",
+          "wallMs": 1071.9823999970686,
+          "durationSeconds": 1.695,
+          "realTimeFactor": 0.6324379940985655
+        },
+        {
+          "id": "arithmetic",
+          "reference": "Calculate five plus seven.",
+          "file": "arithmetic-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 4,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "calculate five plus seven",
+          "wallMs": 1229.9235999817029,
+          "durationSeconds": 1.915625,
+          "realTimeFactor": 0.6420482087995839
+        },
+        {
+          "id": "device",
+          "reference": "Turn on the light.",
+          "file": "device-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 4,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "turn on the light",
+          "wallMs": 1093.3950999751687,
+          "durationSeconds": 1.1145,
+          "realTimeFactor": 0.9810633467700033
+        },
+        {
+          "id": "sensor",
+          "reference": "What is my heart rate?",
+          "file": "sensor-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 5,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "what is my heart rate",
+          "wallMs": 984.8065999976825,
+          "durationSeconds": 1.416375,
+          "realTimeFactor": 0.6953007501528073
+        },
+        {
+          "id": "battery",
+          "reference": "The battery level is forty two percent.",
+          "file": "battery-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 7,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "the battery level is forty two percent",
+          "wallMs": 1062.0511999877635,
+          "durationSeconds": 2.4496875,
+          "realTimeFactor": 0.43354558489103756
+        },
+        {
+          "id": "repeat",
+          "reference": "Repeat the last command.",
+          "file": "repeat-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 4,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "repeat the last command",
+          "wallMs": 1092.4722999916412,
+          "durationSeconds": 1.637,
+          "realTimeFactor": 0.6673624312716195
+        },
+        {
+          "id": "noisy_10db",
+          "reference": "Turn on the light.",
+          "file": "noisy.wav",
+          "condition": "synthetic_noise_10db",
+          "wordErrors": 4,
+          "referenceWords": 4,
+          "wer": 1,
+          "cer": 0.8235294117647058,
+          "transcript": "my mouth",
+          "wallMs": 908.0457000236493,
+          "durationSeconds": 1.1145,
+          "realTimeFactor": 0.8147561238435614
+        },
+        {
+          "id": "incomplete",
+          "reference": "Turn on the light.",
+          "file": "incomplete.wav",
+          "condition": "deliberate_truncation_reference_is_full_phrase",
+          "wordErrors": 1,
+          "referenceWords": 4,
+          "wer": 0.25,
+          "cer": 0.35294117647058826,
+          "transcript": "turn on the",
+          "wallMs": 777.4875000177417,
+          "durationSeconds": 0.55725,
+          "realTimeFactor": 1.395222072710169
+        },
+        {
+          "id": "repeated",
+          "reference": "Turn on the light. Turn on the light.",
+          "file": "repeated.wav",
+          "condition": "repeated_synthetic_command",
+          "wordErrors": 0,
+          "referenceWords": 8,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "turn on the light turn on the light",
+          "wallMs": 1166.6687999968417,
+          "durationSeconds": 2.729,
+          "realTimeFactor": 0.42750780505564
+        },
+        {
+          "id": "silence",
+          "reference": "",
+          "file": "silence.wav",
+          "condition": "silence_hallucination_probe",
+          "wordErrors": 0,
+          "referenceWords": 0,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "",
+          "wallMs": 655.9628999966662,
+          "durationSeconds": 1,
+          "realTimeFactor": 0.6559628999966662
+        }
+      ],
+      "cleanAggregateWer": 0.1,
+      "peakWorkingSetBytes": 187985920,
+      "scope": "synthetic single-speaker English, not physical microphone/accent robustness"
+    },
+    {
+      "engine": "whisper",
+      "modelLoadMs": 0,
+      "cases": [
+        {
+          "id": "greeting",
+          "reference": "Hello Ale-X, are you ready?",
+          "file": "greeting-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 2,
+          "referenceWords": 6,
+          "wer": 0.3333333333333333,
+          "cer": 0.04,
+          "transcript": "Hello, Alex. Are you ready?",
+          "wallMs": 7243.6091999989,
+          "durationSeconds": 1.695,
+          "realTimeFactor": 4.273515752211741,
+          "observedPeakWorkingSetBytes": 135348224
+        },
+        {
+          "id": "arithmetic",
+          "reference": "Calculate five plus seven.",
+          "file": "arithmetic-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 2,
+          "referenceWords": 4,
+          "wer": 0.5,
+          "cer": 0.36,
+          "transcript": "calculate 5 plus 7.",
+          "wallMs": 7890.723799995612,
+          "durationSeconds": 1.915625,
+          "realTimeFactor": 4.11913803588678,
+          "observedPeakWorkingSetBytes": 135225344
+        },
+        {
+          "id": "device",
+          "reference": "Turn on the light.",
+          "file": "device-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 4,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "Turn on the light.",
+          "wallMs": 5829.982800001744,
+          "durationSeconds": 1.1145,
+          "realTimeFactor": 5.231029878871013,
+          "observedPeakWorkingSetBytes": 135385088
+        },
+        {
+          "id": "sensor",
+          "reference": "What is my heart rate?",
+          "file": "sensor-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 5,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "What is my heart rate?",
+          "wallMs": 4530.155399988871,
+          "durationSeconds": 1.416375,
+          "realTimeFactor": 3.1984152501907133,
+          "observedPeakWorkingSetBytes": 135409664
+        },
+        {
+          "id": "battery",
+          "reference": "The battery level is forty two percent.",
+          "file": "battery-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 3,
+          "referenceWords": 7,
+          "wer": 0.42857142857142855,
+          "cer": 0.4473684210526316,
+          "transcript": "The battery level is 42%.",
+          "wallMs": 5381.097299978137,
+          "durationSeconds": 2.4496875,
+          "realTimeFactor": 2.196646429382579,
+          "observedPeakWorkingSetBytes": 135618560
+        },
+        {
+          "id": "repeat",
+          "reference": "Repeat the last command.",
+          "file": "repeat-16k.wav",
+          "condition": "synthetic_clean",
+          "wordErrors": 0,
+          "referenceWords": 4,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "Repeat the last command.",
+          "wallMs": 6668.736499996157,
+          "durationSeconds": 1.637,
+          "realTimeFactor": 4.073754734267658,
+          "observedPeakWorkingSetBytes": 134594560
+        },
+        {
+          "id": "noisy_10db",
+          "reference": "Turn on the light.",
+          "file": "noisy.wav",
+          "condition": "synthetic_noise_10db",
+          "wordErrors": 1,
+          "referenceWords": 4,
+          "wer": 0.25,
+          "cer": 0.058823529411764705,
+          "transcript": "Turn on the lights.",
+          "wallMs": 5703.0189000070095,
+          "durationSeconds": 1.1145,
+          "realTimeFactor": 5.117109825039937,
+          "observedPeakWorkingSetBytes": 135413760
+        },
+        {
+          "id": "incomplete",
+          "reference": "Turn on the light.",
+          "file": "incomplete.wav",
+          "condition": "deliberate_truncation_reference_is_full_phrase",
+          "wordErrors": 1,
+          "referenceWords": 4,
+          "wer": 0.25,
+          "cer": 0.17647058823529413,
+          "transcript": "Turn on the line.",
+          "wallMs": 4949.370199989062,
+          "durationSeconds": 0.55725,
+          "realTimeFactor": 8.881776940312358,
+          "observedPeakWorkingSetBytes": 135442432
+        },
+        {
+          "id": "repeated",
+          "reference": "Turn on the light. Turn on the light.",
+          "file": "repeated.wav",
+          "condition": "repeated_synthetic_command",
+          "wordErrors": 0,
+          "referenceWords": 8,
+          "wer": 0,
+          "cer": 0,
+          "transcript": "Turn on the light. Turn on the light.",
+          "wallMs": 7486.221099999966,
+          "durationSeconds": 2.729,
+          "realTimeFactor": 2.7432103700989248,
+          "observedPeakWorkingSetBytes": 135360512
+        },
+        {
+          "id": "silence",
+          "reference": "",
+          "file": "silence.wav",
+          "condition": "silence_hallucination_probe",
+          "wordErrors": 1,
+          "referenceWords": 0,
+          "wer": 1,
+          "cer": 3,
+          "transcript": "you",
+          "wallMs": 5404.918699990958,
+          "durationSeconds": 1,
+          "realTimeFactor": 5.404918699990958,
+          "observedPeakWorkingSetBytes": 134225920
+        }
+      ],
+      "cleanAggregateWer": 0.23333333333333334,
+      "peakWorkingSetBytes": 135618560,
+      "scope": "synthetic single-speaker English, not physical microphone/accent robustness"
+    }
+  ],
+  "cancellation": {
+    "stage": "actual synthesis after model-ready signal",
+    "killToExitMs": 4.868399999992107,
+    "scope": "desktop worker termination, not native playback interruption"
+  },
+  "dependencies": [
+    {
+      "name": "piper-tts",
+      "version": "1.9.0",
+      "license": "GPL-3.0-or-later",
+      "url": "https://files.pythonhosted.org/packages/6a/49/c4a5386fabe03fb47f7cd27adada5f1446a152debc435d38684f4b6a2101/piper_tts-1.9.0-cp39-abi3-win_amd64.whl",
+      "sha256": "58f34a4fb6e95f9a114edde28c3bce238e241e867ccebae0ac56f760f2e6d0f8"
+    },
+    {
+      "name": "vosk",
+      "version": "0.3.45",
+      "license": "UNKNOWN",
+      "url": "https://files.pythonhosted.org/packages/c0/4c/deb0861f7da9696f8a255f1731bb73e9412cca29c4b3888a3fcb2a930a59/vosk-0.3.45-py3-none-win_amd64.whl",
+      "sha256": "6994ddc68556c7e5730c3b6f6bad13320e3519b13ce3ed2aa25a86724e7c10ac"
+    },
+    {
+      "name": "onnxruntime",
+      "version": "1.32.0",
+      "license": "MIT License",
+      "url": "https://files.pythonhosted.org/packages/da/50/bcc038601b4c044f07925ac11dc04e8ad4bbea87db9b4b3a2ac0823c6ddb/onnxruntime-1.32.0-cp314-cp314-win_amd64.whl",
+      "sha256": "2b08ee990d00ab2ee129c5e039f7339963335a4d76f5bd22bfb4f896ae1cec0a"
+    },
+    {
+      "name": "pathvalidate",
+      "version": "3.3.1",
+      "license": "MIT License",
+      "url": "https://files.pythonhosted.org/packages/9a/70/875f4a23bfc4731703a5835487d0d2fb999031bd415e7d17c0ae615c18b7/pathvalidate-3.3.1-py3-none-any.whl",
+      "sha256": "5263baab691f8e1af96092fa5137ee17df5bdfbd6cff1fcac4d6ef4bc2e1735f"
+    },
+    {
+      "name": "cffi",
+      "version": "2.1.1",
+      "license": "MIT-0",
+      "url": "https://files.pythonhosted.org/packages/a7/06/1c3e01e3ba14c39f6d10bfbac52753b7e22259e38088e5cfe1d704918690/cffi-2.1.1-cp314-cp314-win_amd64.whl",
+      "sha256": "3222ba5d678f80a030e6afbcc33dc1ae5cb45facabb61cee2c7016b8432fde48"
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "url": "https://files.pythonhosted.org/packages/74/e2/494516771374b43060c1b778b371cba53d576abd3aee1275eecd73896e3b/numpy-2.5.5-cp314-cp314-win_amd64.whl",
+      "sha256": "20145b11776d2f7570cd61351b156a51d3a341822282095baa819d87272bc710"
+    },
+    {
+      "name": "protobuf",
+      "version": "7.36.2",
+      "license": "3-Clause BSD License",
+      "url": "https://files.pythonhosted.org/packages/8a/55/b77bda4e5e5f5971fb51b07663694690e9afdb9402136c16a522bd621cad/protobuf-7.36.2-cp310-abi3-win_amd64.whl",
+      "sha256": "a300819d441e078a5608c0d3c709796bb548136058fda017ae51d425b44fd353"
+    },
+    {
+      "name": "flatbuffers",
+      "version": "25.12.19",
+      "license": "Apache 2.0",
+      "url": "https://files.pythonhosted.org/packages/e8/2d/d2a548598be01649e2d46231d151a6c56d10b964d94043a335ae56ea2d92/flatbuffers-25.12.19-py2.py3-none-any.whl",
+      "sha256": "7634f50c427838bb021c2d66a3d1168e9d199b0607e6329399f04846d42e20b4"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "url": "https://files.pythonhosted.org/packages/ba/7b/5504f91c9c2733f693d7759e50ede5d27119d4da7e5836c46d3b5ff81d56/packaging-26.4-py3-none-any.whl",
+      "sha256": "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+    },
+    {
+      "name": "pycparser",
+      "version": "3.12",
+      "license": "BSD-3-Clause",
+      "url": "https://files.pythonhosted.org/packages/b6/ae/315bbeee126a769cbde43cf4908acb4b40408d8bf8bbf334dd7368d8dadf/pycparser-3.12-py3-none-any.whl",
+      "sha256": "a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e"
+    },
+    {
+      "name": "requests",
+      "version": "2.34.2",
+      "license": "Apache-2.0",
+      "url": "https://files.pythonhosted.org/packages/a0/f4/c67b0b3f1b9245e8d266f0f112c500d50e5b4e83cb6f3b71b6528104182a/requests-2.34.2-py3-none-any.whl",
+      "sha256": "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+    },
+    {
+      "name": "charset-normalizer",
+      "version": "3.5.3",
+      "license": "MIT",
+      "url": "https://files.pythonhosted.org/packages/a0/4e/0d31216be12c3146dd282b043957805d4dda8806cd7b99c90273d251f0f2/charset_normalizer-3.5.3-cp314-cp314-win_amd64.whl",
+      "sha256": "b66a0e045cf859d7418f26a554509b65f21ebb6d90a95152460781939e8264f4"
+    },
+    {
+      "name": "idna",
+      "version": "3.21",
+      "license": "BSD-3-Clause",
+      "url": "https://files.pythonhosted.org/packages/1a/b2/3b613e8a32f9de30d202ae40031f4946248eb716797a3ecb4fc9d9610ef5/idna-3.21-py3-none-any.whl",
+      "sha256": "387ab0bbea1ee7a196ea5b24eb007bad0242cc3127fe96713939942bc9e720d7"
+    },
+    {
+      "name": "urllib3",
+      "version": "2.8.0",
+      "license": "MIT",
+      "url": "https://files.pythonhosted.org/packages/92/9d/c4e665119135114480843e7ab388fa94d8480650450e6f8e26b70d323a4c/urllib3-2.8.0-py3-none-any.whl",
+      "sha256": "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+    },
+    {
+      "name": "certifi",
+      "version": "2026.11.20",
+      "license": "MPL-2.0",
+      "url": "https://files.pythonhosted.org/packages/6d/39/5eec3296860b94ac20bb8ed807725b88f6adfab3f343df592afd975f5f86/certifi-2026.11.20-py3-none-any.whl",
+      "sha256": "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+    },
+    {
+      "name": "srt",
+      "version": "3.5.3",
+      "license": "MIT",
+      "url": "https://files.pythonhosted.org/packages/66/b7/4a1bc231e0681ebf339337b0cd05b91dc6a0d701fa852bb812e244b7a030/srt-3.5.3.tar.gz",
+      "sha256": "4884315043a4f0740fd1f878ed6caa376ac06d70e135f306a6dc44632eed0cc0"
+    },
+    {
+      "name": "tqdm",
+      "version": "4.70.1",
+      "license": "MPL-2.0 AND MIT",
+      "url": "https://files.pythonhosted.org/packages/a7/03/921a3d3c75785aca9ebfbfcabfbc3a1be12e2ab5265deb026d55a5a3f83e/tqdm-4.70.1-py3-none-any.whl",
+      "sha256": "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+    },
+    {
+      "name": "colorama",
+      "version": "0.4.6",
+      "license": null,
+      "url": "https://files.pythonhosted.org/packages/d1/d6/3965ed04c63042e047cb6a3e6ed1a63a35087b6a609aa3a15ed8ac56c221/colorama-0.4.6-py2.py3-none-any.whl",
+      "sha256": "4f1d9991f5acc0ca119f9d443620b77f9d6b33703e51011c16baf57afb285fc6"
+    },
+    {
+      "name": "websockets",
+      "version": "17.4",
+      "license": "BSD-3-Clause",
+      "url": "https://files.pythonhosted.org/packages/6d/85/2496a24de80c215b55a15f037bc368a2ed0ce7ecb1e909039ff4e76395de/websockets-17.4-cp314-cp314-win_amd64.whl",
+      "sha256": "70293c25d79d1f084fdd665894481547575e429d2a75e8d72caec2f6b6b07af8"
+    }
+  ],
+  "offline": {
+    "pythonSocketConnectBlocked": true,
+    "cloudApiUsed": false,
+    "realMicrophoneUsed": false
+  },
+  "passed": true,
+  "storage": {
+    "venvBytes": 238720022,
+    "voskExtractedBytes": 70898967,
+    "whisperExtractedBytes": 13998592,
+    "syntheticCorpusBytes": 1224181,
+    "downloadedResourceBytes": 142345049
+  }
+}

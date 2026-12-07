@@ -1,0 +1,28 @@
+{
+  "settingQueries": [
+    {
+      "response": "Your saved current daily priority is {daily_priority}.",
+      "label": "Saved Current daily priority",
+      "phrases": [
+        "what is my current daily priority",
+        "what did i say about current daily priority",
+        "do you remember my current daily priority"
+      ],
+      "settingKey": "daily_priority",
+      "id": "role.setting.daily_priority",
+      "unavailableResponseId": "sys_not_saved"
+    },
+    {
+      "response": "Your saved routine to keep in mind is {daily_routine}.",
+      "label": "Saved Routine to keep in mind",
+      "phrases": [
+        "what is my routine to keep in mind",
+        "what did i say about routine to keep in mind",
+        "do you remember my routine to keep in mind"
+      ],
+      "settingKey": "daily_routine",
+      "id": "role.setting.daily_routine",
+      "unavailableResponseId": "sys_not_saved"
+    }
+  ]
+}

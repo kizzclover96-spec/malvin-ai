@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "scope": "Real Studio builder and byte validator, synthetic PCM voices, no physical transfer/pairing or production ownership",
+  "passed": true,
+  "rows": [
+    {
+      "mode": "basic",
+      "packageBytes": 39644,
+      "aimBytes": 2424,
+      "voiceResourceCount": 10
+    },
+    {
+      "mode": "spindle_0_2",
+      "packageBytes": 39868,
+      "aimBytes": 2634,
+      "voiceResourceCount": 10
+    },
+    {
+      "mode": "spindle_0_3",
+      "packageBytes": 39864,
+      "aimBytes": 2633,
+      "voiceResourceCount": 10
+    }
+  ]
+}

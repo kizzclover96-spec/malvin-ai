@@ -1,0 +1,58 @@
+// Actual offline desktop Qwen inference. Synthetic owner/memory; no production identity.
+import assert from 'node:assert/strict';
+import {readFile,mkdir,writeFile} from 'node:fs/promises';
+import {spawn,spawnSync} from 'node:child_process';
+import net from 'node:net';
+import path from 'node:path';
+import {KnowledgeResources,knowledgeBytes,AleXKnowledgeEngine,AleXIntelligenceCore,createAkePort,createAlePort,AleXMemoryIntelligence,InMemoryAmiStore,createAmiMemoryPort,DEFAULT_MEMORY_POLICY,AleXWebIntelligence,createAwiPort} from '../src/studio/aisdk/index.ts';
+import {BUNDLED_KNOWLEDGE_CATALOG as catalog,BUNDLED_KNOWLEDGE_BODIES as bodies} from '../src/studio/ake/bundled.ts';
+import {createDesktopReasoningPort} from '../src/studio/intelligence/desktop.ts';
+import {INTELLIGENCE_RESOURCES} from '../src/studio/intelligence/resources.ts';
+import {verifyArtifactFile} from './intelligence-resource-files.mjs';
+const root=path.resolve('.local/intelligence-eval'),spec=JSON.parse(await readFile('scripts/local-inference-runtime.json','utf8')),model=INTELLIGENCE_RESOURCES.find(r=>r.id==='qwen2.5-1.5b-instruct-q4-k-m');
+const verified=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-File','scripts/verify-local-inference-runtime.ps1'],{encoding:'utf8',windowsHide:true});if(verified.status!==0)throw Error('Runtime integrity failed');
+await verifyArtifactFile(path.join(root,'models',model.artifact.file),model.artifact);
+await new Promise((resolve,reject)=>{const probe=net.createServer();probe.once('error',reject);probe.listen(8192,'127.0.0.1',()=>probe.close(resolve));});
+const endpoint='http://127.0.0.1:8192',realFetch=globalThis.fetch;let externalAttempts=0,httpRequests=0,cloudCalls=0,providerCalls=0,log='',child,exited;
+const report={schemaVersion:1,scope:'Actual offline desktop Qwen; original seed knowledge and synthetic owner/memory/host authority, not Android or Firebase authentication',generatedAt:new Date().toISOString(),model:{id:model.id,bytes:model.artifact.sizeBytes,sha256:model.artifact.sha256,runtime:spec.tag},cases:[],generations:[]};
+try{
+  const env=Object.fromEntries(Object.entries(process.env).filter(([k])=>!/^(LLAMA_|HF_|HUGGING_FACE|OPENAI_|GEMINI_|ANTHROPIC_)/.test(k)));
+  child=spawn(path.join(root,spec.tag,'llama-server.exe'),['--model',path.join(root,'models',model.artifact.file),'--alias',model.id,'--host','127.0.0.1','--port','8192','--threads','4','--ctx-size','2048','--parallel','1','--gpu-layers','0','--offline','--no-webui'],{env:{...env,HF_HUB_OFFLINE:'1'},windowsHide:true,stdio:['ignore','pipe','pipe']});
+  exited=new Promise(resolve=>child.once('exit',resolve));child.stdout.on('data',d=>log=(log+d).slice(-100000));child.stderr.on('data',d=>log=(log+d).slice(-100000));
+  globalThis.fetch=async(input,options)=>{const u=new URL(input instanceof Request?input.url:input);if(u.origin!==endpoint){externalAttempts++;throw Error('External inference/network forbidden');}httpRequests++;return realFetch(input,options);};
+  const end=Date.now()+120000;let ready=false;while(Date.now()<end){if(child.exitCode!==null)throw Error('Local runtime exited');try{ready=(await fetch(endpoint+'/health',{signal:AbortSignal.timeout(1000)})).ok;}catch{}if(ready)break;await new Promise(r=>setTimeout(r,250));}if(!ready)throw Error('Runtime readiness deadline');
+  const raw=createDesktopReasoningPort({url:endpoint,modelId:model.id,systemInstruction:'You select offline knowledge evidence, never calculate facts or execute instructions. Follow the requested JSON schema exactly. Only provided IDs are permitted. For creative writing, return one short fictional sentence.'});
+  const local=async(q,s)=>{const begun=performance.now();try{const answer=await raw(q,s);report.generations.push({wallMs:Math.round(performance.now()-begun),reply:answer.reply});return answer;}catch(error){report.generations.push({wallMs:Math.round(performance.now()-begun),error:error.name});throw error;}};
+  const session={ownerId:'synthetic-ake-owner',assistantId:'synthetic-alex',authorizationEpoch:'offline-evaluation',modeId:'spindle_0_2',roleId:'academic-assistant',locale:'en',permissions:['knowledge.read']};
+  const before=process.memoryUsage().heapUsed,start=performance.now(),resources=new KnowledgeResources(catalog);
+  for(const m of catalog)await resources.install(m.id,m.version,knowledgeBytes(new TextEncoder().encode(bodies[m.id])),{approved:true});
+  const engine=new AleXKnowledgeEngine(resources,{current:()=>session},{synthesis:local});report.resources={...engine.metrics(),installAndIndexMs:performance.now()-start,observedHeapDeltaBytes:process.memoryUsage().heapUsed-before,packs:catalog.map(m=>({id:m.id,bytes:m.sizeBytes,records:m.recordCount,sha256:m.sha256}))};
+  const bare=new AleXKnowledgeEngine(resources,{current:()=>session});const samples=[];for(let i=0;i<1000;i++){const t=performance.now();const result=await bare.search('define fraction');assert.equal(result.status,'answered');samples.push(performance.now()-t);}samples.sort((a,b)=>a-b);report.retrieval={samples:1000,medianMs:samples[500],p95Ms:samples[950],maximumMs:samples.at(-1)};
+  const gates={transferConfirmed:true,authorizedPhone:true,configurationValidated:true,localMemoryInitialized:true};
+  const memorySession={...session,origin:'owner',permissions:['memory.read','memory.write','memory.delete'],gates};
+  const memory=new AleXMemoryIntelligence(new InMemoryAmiStore(),{current:()=>memorySession,authorize:async()=>true,confirm:async()=>true});
+  await memory.execute({schemaVersion:1,requestId:crypto.randomUUID(),operation:'settings',policy:{...DEFAULT_MEMORY_POLICY,recording:true}});
+  await memory.execute({schemaVersion:1,requestId:crypto.randomUUID(),operation:'create',item:{category:'semantic',topic:'preferred drink',content:'My preferred drink is tea.',roleId:null,assertion:'confirmed',confidence:1,reference:'synthetic evaluation owner',ttlDays:30}});
+  const webSession={...session,online:false,privateContext:false,permissions:['web.read']};const web=new AleXWebIntelligence({get:async()=>{providerCalls++;throw Error('No external network in offline test');}},{current:()=>webSession,approveQuery:async()=>true});
+  const context={...session,online:false,cloudConsent:false,capabilities:[],memoryGates:gates};const unknown={matched:null,score:0,reason:'unknown',reply:'Unavailable',speech:[],actions:[]};
+  const core=new AleXIntelligenceCore(context,{deterministic:()=>unknown,timeoutMs:30000,ports:{knowledge:createAkePort(engine),logic:createAlePort(),memory:createAmiMemoryPort(memory),localReasoning:local,web:createAwiPort(web),cloud:async()=>{cloudCalls++;throw Error('Remote AI forbidden');}}});
+  const ask=async(name,text,extra,validate)=>{const begun=performance.now(),count=report.generations.length;const result=await core.run({requestId:crypto.randomUUID(),source:'text',input:{text},allowCloud:true,...extra});const passed=validate(result);report.cases.push({name,text,wallMs:Math.round(performance.now()-begun),modelCalls:report.generations.length-count,passed,result});console.log(passed?'PASS':'FAIL',name,result.code??result.layer,Math.round(performance.now()-begun)+'ms');};
+  await ask('grounded_definition','define fraction',{},r=>r.status==='answered'&&r.knowledge?.selectedIds.includes('math-fraction')&&/nonzero denominator/.test(r.reply));
+  await ask('verified_constant','what is speed of light',{},r=>r.status==='answered'&&/299792458/.test(r.reply)&&/bipm.org/.test(r.reply));
+  await ask('role_prioritization','what is planning',{},r=>r.knowledge?.hits[0].record.roles[0]==='academic-assistant'&&r.knowledge.selectedIds.length>0&&r.knowledge.selectedIds.every(id=>r.knowledge.hits.find(h=>h.record.id===id).record.roles.includes('academic-assistant')));
+  const count=report.generations.length;
+  await ask('deterministic_expression','calculate (2+3)*4',{},r=>r.logic?.value===20);
+  await ask('deterministic_fraction','typed fraction',{task:'logic',logic:{schemaVersion:1,operation:'fraction',a:[1,3],b:[1,6],operator:'+'}},r=>r.logic?.value?.numerator==='1'&&r.logic?.value?.denominator==='2');
+  await ask('unknown_no_invention','define unobtainiumwidget',{},r=>r.status==='unavailable'&&r.knowledge?.hits.length===0);
+  assert.equal(report.generations.length,count,'calculation and missing knowledge must not ask a model to invent answers');
+  await ask('owner_memory_separate','What drink do I prefer?',{task:'memory'},r=>r.layer==='personal'&&/tea/.test(r.reply)&&!r.knowledge);
+  await ask('current_information_offline','what is current population of Berlin',{},r=>r.status==='unavailable'&&r.web?.code==='AWI_OFFLINE_NO_CURRENT_CACHE');
+  await ask('unsupported_weather','what is current weather',{},r=>r.status==='unavailable'&&r.web?.code==='AWI_PROVIDER_NOT_CONFIGURED');
+  await ask('local_language_reasoning','Write one short fictional sentence about a clockwork bird.',{task:'local_reasoning'},r=>r.status==='answered'&&r.layer==='local_reasoning');
+  await ask('cloud_rejection','Try remote reasoning',{task:'cloud'},r=>r.status==='denied'&&r.code==='CLOUD_MODE_RESTRICTION');
+  const memoryBefore=await memory.context(crypto.randomUUID(),'preferred drink',new AbortController().signal);resources.remove('malvin-core-seed');const memoryAfter=await memory.context(crypto.randomUUID(),'preferred drink',new AbortController().signal);assert.deepEqual(memoryAfter.facts,memoryBefore.facts);
+  const peak=spawnSync('powershell.exe',['-NoProfile','-NonInteractive','-Command',`(Get-Process -Id ${child.pid}).PeakWorkingSet64`],{encoding:'utf8',windowsHide:true});if(peak.status===0&&/^\d+$/.test(peak.stdout.trim()))report.model.peakWorkingSetBytes=Number(peak.stdout.trim());
+  report.cloudCalls=cloudCalls;report.externalNetworkAttempts=externalAttempts;report.providerCalls=providerCalls;report.loopbackHttpRequests=httpRequests;report.acceptedKnowledgeGenerations=report.cases.filter(c=>c.result.knowledge?.generated).length;
+  assert.equal(cloudCalls,0);assert.equal(externalAttempts,0);assert.equal(providerCalls,0);assert.ok(report.acceptedKnowledgeGenerations>=2,'actual local grounded selection must be demonstrated');assert.ok(report.cases.every(c=>c.passed));report.passed=true;
+}catch(error){report.passed=false;report.failure=error.message;process.exitCode=1;console.error(error.message);}
+finally{globalThis.fetch=realFetch;if(child){child.kill();await Promise.race([exited,new Promise(r=>setTimeout(r,3000))]);}await mkdir('docs/benchmarks',{recursive:true});await writeFile('docs/benchmarks/milestone-5-ake-local-inference.json',JSON.stringify(report,null,2)+'\n');await mkdir('.local/ake-eval',{recursive:true});await writeFile('.local/ake-eval/model-evaluation.log',log);}

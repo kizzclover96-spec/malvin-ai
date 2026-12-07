@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="630" viewBox="0 0 1000 630" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic Malvin document for local recognition testing</title>
+  <desc id="desc">Clearly fictional document. Not a real identity credential.</desc>
+  <rect width="1000" height="630" fill="#344258"/>
+  <rect x="80" y="72" width="840" height="486" rx="24" fill="#fffdf5" stroke="#d5c9a1" stroke-width="6"/>
+  <g transform="translate(128 118)"><circle cx="28" cy="28" r="26" fill="#174a45"/><path d="M16 39 28 13 40 39M20 31h16" fill="none" stroke="#e8d59d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="198" y="151" font-family="Arial,sans-serif" font-size="32" font-weight="700" fill="#183f3b">MALVIN LAB</text>
+  <text x="130" y="205" font-family="Arial,sans-serif" font-size="23" font-weight="700" fill="#7b5d17">SYNTHETIC TEST CARD · NOT VALID ID</text>
+  <g transform="translate(805 113)"><circle cx="28" cy="28" r="26" fill="#e8d59d" stroke="#174a45" stroke-width="3"/><path d="m28 10 5 12 13 1-10 8 3 13-11-7-11 7 3-13-10-8 13-1z" fill="#174a45"/></g>
+  <line x1="128" y1="236" x2="872" y2="236" stroke="#d9d4c3" stroke-width="2"/>
+  <text x="130" y="286" font-family="Arial,sans-serif" font-size="17" fill="#687081">DEMO COUNTRY</text><text x="130" y="316" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#17283d">TESTLAND</text>
+  <text x="530" y="286" font-family="Arial,sans-serif" font-size="17" fill="#687081">DEMO CARD</text><text x="530" y="316" font-family="Arial,sans-serif" font-size="24" font-weight="700" fill="#17283d">LOCAL SYNTHETIC PROFILE</text>
+  <text x="130" y="365" font-family="Arial,sans-serif" font-size="17" fill="#687081">LEGAL NAME</text><text x="130" y="397" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17283d">ALEXANDRA EXAMPLE</text>
+  <text x="130" y="446" font-family="Arial,sans-serif" font-size="17" fill="#687081">DATE OF BIRTH</text><text x="130" y="478" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17283d">04.12.2000</text>
+  <text x="530" y="446" font-family="Arial,sans-serif" font-size="17" fill="#687081">VALID UNTIL</text><text x="530" y="478" font-family="Arial,sans-serif" font-size="25" font-weight="700" fill="#17283d">04.12.2030</text>
+  <text x="130" y="526" font-family="Arial,sans-serif" font-size="13" fill="#7b5d17">FICTIONAL TEST ARTWORK — NOT GOVERNMENT ISSUED — NEVER USE AS IDENTIFICATION</text>
+</svg>

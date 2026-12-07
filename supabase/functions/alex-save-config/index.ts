@@ -1,0 +1,3 @@
+import { readJson, fail, json, requirePost } from '../_shared/http.ts';
+import { callRpc } from '../_shared/rpc.ts';
+Deno.serve(async (request) => { try { const early = requirePost(request); if (early) return early; const b = await readJson(request, 8_000); const data = await callRpc(request, 'alex_save_my_config', { p_mode_id: b.intelligenceModeId, p_mode_version: b.intelligenceModeVersion, p_role_id: b.roleId ?? '', p_role_version: b.roleVersion ?? '', p_policy_version: b.vinPolicyVersion, p_device_control: b.deviceControl, p_assistant_id: b.assistantId }); return json(request, data); } catch (error) { return fail(request, error); } });

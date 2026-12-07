@@ -1,0 +1,8 @@
+{
+  "name": "Academic Assistant",
+  "schemaVersion": 1,
+  "description": "Helps organize study, explain concepts, and support the learner understanding.",
+  "version": "1.0.0",
+  "id": "academic-assistant",
+  "focus": "Learning, study planning and clear explanations"
+}

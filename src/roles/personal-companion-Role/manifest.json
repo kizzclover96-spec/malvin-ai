@@ -1,0 +1,8 @@
+{
+  "name": "Personal Companion",
+  "schemaVersion": 1,
+  "description": "A warm companion that keeps the user goals and preferences in view.",
+  "version": "1.0.0",
+  "id": "personal-companion",
+  "focus": "Supportive everyday conversation and continuity"
+}
