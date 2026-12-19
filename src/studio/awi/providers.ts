@@ -1,4 +1,4 @@
-import type {Document,Fact,Provider,ProviderId,SearchIntent,SearchPolicy,Source,JsonTransport} from './types.ts';
+import type {Document,Fact,Provider,ProviderId,SearchIntent,SearchPolicy,Source} from './types.ts';
 import {cleanText,dateString,fail,object} from './policy.ts';
 const endpoint=(host:string,parameters:Record<string,string>)=>{const url=new URL('https://'+host+'/w/api.php');for(const[k,v]of Object.entries(parameters))url.searchParams.set(k,v);return url.href;};
 const source=(id:string,provider:ProviderId,url:string,title:string,publishedAt:string|null,now:number,policy:SearchPolicy):Source=>({id,provider,url,title:cleanText(title,200),publishedAt,retrievedAt:now,expiresAt:now+policy.cacheTtlMs,

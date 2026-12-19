@@ -2,10 +2,15 @@ import type { AssistantConfig, DeviceInfo, VoiceClip } from '../../../studio/typ
 
 export type TabId =
   | 'overview' | 'profile' | 'identity' | 'intelligence' | 'hardware'
-  | 'voice' | 'test' | 'deploy';
+  | 'voice' | 'test' | 'deploy' | 'connect';
 
 export interface PanelProps {
   accountId: string;
+  backendReady: boolean;
+  modeCleared: boolean;
+  confirmedConsent: AssistantConfig['analyticsConsent']['status'] | null;
+  setConfirmedConsent: (value: AssistantConfig['analyticsConsent']['status'] | null) => void;
+  retrySync: () => void;
   config: AssistantConfig;
   update: (fn: (c: AssistantConfig) => AssistantConfig) => void;
   markInstalled: (device: DeviceInfo) => void;

@@ -1,0 +1,85 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://malvinai.com/schemas/alex-shared-speech-assets-v1.schema.json",
+  "title": "Ale-X shared speech asset manifest v1",
+  "type": "object",
+  "required": ["format", "version", "runtime", "recognition", "synthesis", "voices", "assets", "downloadPolicy"],
+  "properties": {
+    "format": { "const": "Malvin.AleX.SharedSpeechAssetManifest" },
+    "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+    "runtime": {
+      "type": "object",
+      "required": ["id", "version", "browserCompatible"],
+      "properties": {
+        "id": { "type": "string" },
+        "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "browserCompatible": { "type": "boolean" }
+      },
+      "additionalProperties": false
+    },
+    "recognition": {
+      "type": "object",
+      "required": ["status", "engine"],
+      "properties": {
+        "status": { "enum": ["not_implemented", "available"] },
+        "engine": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "synthesis": {
+      "type": "object",
+      "required": ["status", "engine"],
+      "properties": {
+        "status": { "enum": ["not_implemented", "available"] },
+        "engine": { "type": ["string", "null"] }
+      },
+      "additionalProperties": false
+    },
+    "voices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version", "reference", "licensingStatus", "distributionAllowed"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "reference": { "type": "string" },
+          "licensingStatus": { "enum": ["cleared", "pending_review", "blocked"] },
+          "distributionAllowed": { "type": "boolean" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "assets": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "version", "reference", "sha256", "bytes", "compatibility", "licensingStatus", "distributionAllowed", "downloadPolicy"],
+        "properties": {
+          "id": { "type": "string" },
+          "version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+          "reference": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "bytes": { "type": "integer", "minimum": 1 },
+          "compatibility": { "type": "array", "items": { "type": "string" } },
+          "licensingStatus": { "enum": ["cleared", "pending_review", "blocked"] },
+          "distributionAllowed": { "type": "boolean" },
+          "downloadPolicy": { "type": "string" }
+        },
+        "additionalProperties": false
+      }
+    },
+    "downloadPolicy": {
+      "type": "object",
+      "required": ["immutableVersionedReferences", "requireSha256", "cachePolicy", "duplicateAssetsInsidePersonalisedPackages"],
+      "properties": {
+        "immutableVersionedReferences": { "type": "boolean", "const": true },
+        "requireSha256": { "type": "boolean", "const": true },
+        "cachePolicy": { "type": "string" },
+        "duplicateAssetsInsidePersonalisedPackages": { "type": "boolean", "const": false }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

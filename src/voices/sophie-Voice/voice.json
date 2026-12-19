@@ -1,0 +1,2613 @@
+{
+  "version": "1.0.0",
+  "language": "en-US",
+  "accent": "American English",
+  "gender": "female",
+  "description": "Sophie by Malvin \u00b7 Powered by Kokoro (af_heart). 200 functional and 59 numerical recordings. Local development only.",
+  "displayName": "Sophie",
+  "sourcePackId": "malvin-heart-en-us-v1",
+  "sourceVoice": "af_heart",
+  "engine": "Kokoro",
+  "commercialRedistribution": false,
+  "developmentOnly": true,
+  "adpcm": {
+    "format": "adpcm_ima_wav",
+    "sampleRate": 16000,
+    "channels": 1,
+    "blockAlign": 1024,
+    "bytes": 2482464,
+    "sha256": "d52eb4ceb9949bf42e60303ff9eade83c77bbb6e2c6ed2c8aa8b03be506bd409",
+    "responses": [
+      {
+        "id": "mh_system_001",
+        "sourceId": "MH_SYSTEM_001",
+        "text": "Initializing.",
+        "offset": 0,
+        "bytes": 9310,
+        "sha256": "09d600d0d354b740e1790c2e4c41b39920b4b1a14dc956b41f834ad47cee0742",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_system_002",
+        "sourceId": "MH_SYSTEM_002",
+        "text": "System online.",
+        "offset": 9312,
+        "bytes": 9310,
+        "sha256": "ab20e9c1671737591f03265fbb77d37ce126d15f43528a69d63847ce30539854",
+        "startSample": 0,
+        "endSample": 18091
+      },
+      {
+        "id": "mh_system_003",
+        "sourceId": "MH_SYSTEM_003",
+        "text": "System offline.",
+        "offset": 18624,
+        "bytes": 10334,
+        "sha256": "bfac7e02b14113e1a246e3586678ed531803d482c2fe3be9158565e5f68214b1",
+        "startSample": 0,
+        "endSample": 18774
+      },
+      {
+        "id": "mh_system_004",
+        "sourceId": "MH_SYSTEM_004",
+        "text": "Ready.",
+        "offset": 28960,
+        "bytes": 6238,
+        "sha256": "5260a3e80bb92d313b3b24c7c095fd3d58a6c067117bc3be303769dd121a131b",
+        "startSample": 0,
+        "endSample": 10923
+      },
+      {
+        "id": "mh_system_005",
+        "sourceId": "MH_SYSTEM_005",
+        "text": "Standing by.",
+        "offset": 35200,
+        "bytes": 9310,
+        "sha256": "b6306a96fb20541d089251b499bce8614ceffe794aa6bcf12a9b9099a36d3010",
+        "startSample": 0,
+        "endSample": 17067
+      },
+      {
+        "id": "mh_system_006",
+        "sourceId": "MH_SYSTEM_006",
+        "text": "Shutting down.",
+        "offset": 44512,
+        "bytes": 8286,
+        "sha256": "3d4f9100a36c1a7a3b7a020e7b1e7742db044261faa11b1fa4d73310209f9ab0",
+        "startSample": 0,
+        "endSample": 16043
+      },
+      {
+        "id": "mh_system_007",
+        "sourceId": "MH_SYSTEM_007",
+        "text": "Restarting.",
+        "offset": 52800,
+        "bytes": 8286,
+        "sha256": "390c90ab38bbf272e46c75807b5760c7562d5d646def443afd6cd3bb2c0b55ec",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "mh_system_008",
+        "sourceId": "MH_SYSTEM_008",
+        "text": "Initialization complete.",
+        "offset": 61088,
+        "bytes": 12382,
+        "sha256": "8cce0e63798213b2493506344cda304a94875746f9716239123263377060ed5d",
+        "startSample": 0,
+        "endSample": 23894
+      },
+      {
+        "id": "mh_system_009",
+        "sourceId": "MH_SYSTEM_009",
+        "text": "System check complete.",
+        "offset": 73472,
+        "bytes": 11358,
+        "sha256": "bd6dfa7b38f08f084e6c2ad2dd457667cf115de2ce7b8eb032cdf2e0f1bff5b0",
+        "startSample": 0,
+        "endSample": 21504
+      },
+      {
+        "id": "mh_system_010",
+        "sourceId": "MH_SYSTEM_010",
+        "text": "Hello. My name is Ale-X.",
+        "offset": 84832,
+        "bytes": 13406,
+        "sha256": "397cab44fccc7576aeba0a4798867572b4377d282ddb0fcb3b9860691981fc4e",
+        "startSample": 0,
+        "endSample": 26283
+      },
+      {
+        "id": "mh_wake_001",
+        "sourceId": "MH_WAKE_001",
+        "text": "Yes?",
+        "offset": 98240,
+        "bytes": 6238,
+        "sha256": "5c663ed8d2b474e7fc55daaf34c5b7c1681523f40f65e579ced78a8210e59507",
+        "startSample": 0,
+        "endSample": 11606
+      },
+      {
+        "id": "mh_wake_002",
+        "sourceId": "MH_WAKE_002",
+        "text": "Yeah?",
+        "offset": 104480,
+        "bytes": 6238,
+        "sha256": "7884efb3c3dc899f362b9006de6d2acfad795ee3e23b6868eb9453ee3e593434",
+        "startSample": 0,
+        "endSample": 10240
+      },
+      {
+        "id": "mh_wake_003",
+        "sourceId": "MH_WAKE_003",
+        "text": "I'm listening.",
+        "offset": 110720,
+        "bytes": 8286,
+        "sha256": "19e028516d3b0d31e37060d7d68d8553e56bc3cf8ea90e8290a63b86d6de69a3",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "mh_wake_004",
+        "sourceId": "MH_WAKE_004",
+        "text": "Go ahead.",
+        "offset": 119008,
+        "bytes": 7262,
+        "sha256": "4fda5bb989c93667249a81d8f233c3347f4474b8ef9a6d47ce73990e692748f0",
+        "startSample": 0,
+        "endSample": 13995
+      },
+      {
+        "id": "mh_wake_005",
+        "sourceId": "MH_WAKE_005",
+        "text": "What's up?",
+        "offset": 126272,
+        "bytes": 7262,
+        "sha256": "aa747479f2e79cfe0036dda019d244e0f0715f69e2154c30d134ba6042124434",
+        "startSample": 0,
+        "endSample": 13312
+      },
+      {
+        "id": "mh_wake_006",
+        "sourceId": "MH_WAKE_006",
+        "text": "I'm here.",
+        "offset": 133536,
+        "bytes": 7262,
+        "sha256": "259d812a81684928ec648880b4db096a7b228a69d439fbcacb60cc8e22f26b24",
+        "startSample": 0,
+        "endSample": 12630
+      },
+      {
+        "id": "mh_wake_007",
+        "sourceId": "MH_WAKE_007",
+        "text": "What is it?",
+        "offset": 140800,
+        "bytes": 7262,
+        "sha256": "2489c9024c50990232e4f6db7a548c37f40949a5b6d2d73fce9a2a354afc41d3",
+        "startSample": 0,
+        "endSample": 13312
+      },
+      {
+        "id": "mh_wake_008",
+        "sourceId": "MH_WAKE_008",
+        "text": "How can I help?",
+        "offset": 148064,
+        "bytes": 9310,
+        "sha256": "e1944daf66697e93a5c73f6ea1c9aab4554293a0cdd70c70fc993d0c151e8aa4",
+        "startSample": 0,
+        "endSample": 17067
+      },
+      {
+        "id": "mh_wake_009",
+        "sourceId": "MH_WAKE_009",
+        "text": "Tell me.",
+        "offset": 157376,
+        "bytes": 6238,
+        "sha256": "7ec194cbffac66174af0cf5d27eca9e9fae232d87f3a479b1a6f715c9950c623",
+        "startSample": 0,
+        "endSample": 11947
+      },
+      {
+        "id": "mh_wake_010",
+        "sourceId": "MH_WAKE_010",
+        "text": "You called?",
+        "offset": 163616,
+        "bytes": 7262,
+        "sha256": "2cda24f6668f59fba7ea356c155ae82cbdce57a988bf05fa2316c3e8a7b92095",
+        "startSample": 0,
+        "endSample": 13654
+      },
+      {
+        "id": "mh_wake_011",
+        "sourceId": "MH_WAKE_011",
+        "text": "At your service.",
+        "offset": 170880,
+        "bytes": 9310,
+        "sha256": "8571238023115483177f33ef951acd629ab683d6ae0673eafae26c8a147e0166",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_wake_012",
+        "sourceId": "MH_WAKE_012",
+        "text": "What do you need?",
+        "offset": 180192,
+        "bytes": 8286,
+        "sha256": "0eceb10ab2de226f86c43c5cf24077a49c0242a1494d803cc5f79232c87e02fc",
+        "startSample": 0,
+        "endSample": 16043
+      },
+      {
+        "id": "mh_wake_013",
+        "sourceId": "MH_WAKE_013",
+        "text": "I'm all ears.",
+        "offset": 188480,
+        "bytes": 8286,
+        "sha256": "c5ca95dfb8cca87fa2d76df47916995e5c21d4e4fb2b9676d4145c73557b5982",
+        "startSample": 0,
+        "endSample": 15360
+      },
+      {
+        "id": "mh_wake_014",
+        "sourceId": "MH_WAKE_014",
+        "text": "Yes, I'm here.",
+        "offset": 196768,
+        "bytes": 9310,
+        "sha256": "95b149d1d50212e9b7d17d186146545220e6c9693fc5118233d2830fc6c331ef",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_wake_015",
+        "sourceId": "MH_WAKE_015",
+        "text": "How can I assist?",
+        "offset": 206080,
+        "bytes": 10334,
+        "sha256": "9f762635c54a05faf7938fe8d518a5dd6615fa75446d8054caf21c87262e48bf",
+        "startSample": 0,
+        "endSample": 19798
+      },
+      {
+        "id": "mh_acknowledgements_001",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_001",
+        "text": "Roger that.",
+        "offset": 216416,
+        "bytes": 8286,
+        "sha256": "2f23be1bc48f2ca03e0f74eddabc0eeef00c9a9c26564ccef6404fa174fa5aa9",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "understood",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_002",
+        "text": "Understood.",
+        "offset": 224704,
+        "bytes": 8286,
+        "sha256": "136c91bad67d980a307b00c58bf1a9a4793d6fe06051434250460ff3e3ab04c6",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "mh_acknowledgements_003",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_003",
+        "text": "Affirmative.",
+        "offset": 232992,
+        "bytes": 8286,
+        "sha256": "dd7b7e347059bdea08dbd0623ec3b914b9c646eadff9d4fbfb25c5aad8967404",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "mh_acknowledgements_004",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_004",
+        "text": "Negative.",
+        "offset": 241280,
+        "bytes": 8286,
+        "sha256": "2049d48bf25361e6f3c8025a77c2a71f13cd88ec81fc0cd072c11eb629bf0987",
+        "startSample": 0,
+        "endSample": 14336
+      },
+      {
+        "id": "mh_acknowledgements_005",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_005",
+        "text": "Confirmed.",
+        "offset": 249568,
+        "bytes": 7262,
+        "sha256": "7826f16669a6c1ae0526a892d1e228bde1db69e6da6e7e2d6b51b2349ab813a3",
+        "startSample": 0,
+        "endSample": 13654
+      },
+      {
+        "id": "mh_acknowledgements_006",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_006",
+        "text": "Acknowledged.",
+        "offset": 256832,
+        "bytes": 8286,
+        "sha256": "ed70466ea0d31b38d1c281e60cba3a925a995905667961450741dc950057d5c0",
+        "startSample": 0,
+        "endSample": 15702
+      },
+      {
+        "id": "mh_acknowledgements_007",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_007",
+        "text": "Absolutely.",
+        "offset": 265120,
+        "bytes": 8286,
+        "sha256": "5458f0634d17fb5d592400d44a4124678fbd4a8437b6dae6ef2b2e9477ac9c77",
+        "startSample": 0,
+        "endSample": 15360
+      },
+      {
+        "id": "mh_acknowledgements_008",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_008",
+        "text": "Of course.",
+        "offset": 273408,
+        "bytes": 8286,
+        "sha256": "937ea4d5d2a7c0bfa8c70b0a94c77d1d1237fe4c28bb59800dd428f47e007a38",
+        "startSample": 0,
+        "endSample": 14336
+      },
+      {
+        "id": "mh_acknowledgements_009",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_009",
+        "text": "On it.",
+        "offset": 281696,
+        "bytes": 6238,
+        "sha256": "98eacdc5bb302d14fc08a3f3e2680a6d28dbad5291a7db41d3c3dbb5af92381a",
+        "startSample": 0,
+        "endSample": 10923
+      },
+      {
+        "id": "mh_acknowledgements_010",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_010",
+        "text": "Done.",
+        "offset": 287936,
+        "bytes": 6238,
+        "sha256": "2895dc5669eb1b268d05d31f2709efa12af4bbdc9778b6d88b04e50dbc4a2ba6",
+        "startSample": 0,
+        "endSample": 10582
+      },
+      {
+        "id": "mh_acknowledgements_011",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_011",
+        "text": "As requested.",
+        "offset": 294176,
+        "bytes": 9310,
+        "sha256": "12310878bf5741d3157a3e5f5c25fa6f057b386305fccd74f0ac0689d72ed56c",
+        "startSample": 0,
+        "endSample": 17408
+      },
+      {
+        "id": "mh_acknowledgements_012",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_012",
+        "text": "Noted.",
+        "offset": 303488,
+        "bytes": 6238,
+        "sha256": "8bce08c74f84b6b50b555e620bf49536d5417c26364f03a9b9f4a6c65052d74e",
+        "startSample": 0,
+        "endSample": 11947
+      },
+      {
+        "id": "mh_acknowledgements_013",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_013",
+        "text": "Alright.",
+        "offset": 309728,
+        "bytes": 7262,
+        "sha256": "08e5673654351e7ca995e62bb51d4e4f63d582ca7eab56f627880c163e323e0a",
+        "startSample": 0,
+        "endSample": 13995
+      },
+      {
+        "id": "mh_acknowledgements_014",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_014",
+        "text": "Certainly.",
+        "offset": 316992,
+        "bytes": 7262,
+        "sha256": "aa81da7fb45c5f643fe983bec6ddbca8c814f585aa923ffa8da8cbad8c4cef7c",
+        "startSample": 0,
+        "endSample": 13312
+      },
+      {
+        "id": "mh_acknowledgements_015",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_015",
+        "text": "Task completed.",
+        "offset": 324256,
+        "bytes": 10334,
+        "sha256": "317e2872a55747cf356ec81113574d5c5f799004e28d84ec683123e2ceec6219",
+        "startSample": 0,
+        "endSample": 18432
+      },
+      {
+        "id": "mh_acknowledgements_016",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_016",
+        "text": "Request received.",
+        "offset": 334592,
+        "bytes": 10334,
+        "sha256": "f69b6ab5a9e05b2969f8a31b7992d84fb604994099d7771120b125fc1cefc38c",
+        "startSample": 0,
+        "endSample": 18774
+      },
+      {
+        "id": "mh_acknowledgements_017",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_017",
+        "text": "I'll take care of that.",
+        "offset": 344928,
+        "bytes": 11358,
+        "sha256": "694b8e54cc931aaaa89d18111f1a423ed6fca72bd3e38ea586bb9e54ca01ee4b",
+        "startSample": 0,
+        "endSample": 20480
+      },
+      {
+        "id": "mh_acknowledgements_018",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_018",
+        "text": "Consider it done.",
+        "offset": 356288,
+        "bytes": 9310,
+        "sha256": "e64c646dfbcf0cb0a1ba365bd35a1afee8077b7fae3b10e86fb656ab6eb6ccd2",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_acknowledgements_019",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_019",
+        "text": "Settings updated.",
+        "offset": 365600,
+        "bytes": 10334,
+        "sha256": "54637fede170594c7555d1b9445d299338261af645290f213659f594beb191e5",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_acknowledgements_020",
+        "sourceId": "MH_ACKNOWLEDGEMENTS_020",
+        "text": "Operation cancelled.",
+        "offset": 375936,
+        "bytes": 11358,
+        "sha256": "baba936ab1c3792034dc90a3c866fa6ecc001d4aec24580459fdebb64f40b8fc",
+        "startSample": 0,
+        "endSample": 22187
+      },
+      {
+        "id": "device_connected",
+        "sourceId": "MH_CONNECTIVITY_001",
+        "text": "Connected.",
+        "offset": 387296,
+        "bytes": 7262,
+        "sha256": "a45c61ea6577d60301f26ecfbce6eb7d96a533556373f0a9cc2ca86d00d35a8f",
+        "startSample": 0,
+        "endSample": 12630
+      },
+      {
+        "id": "mh_connectivity_002",
+        "sourceId": "MH_CONNECTIVITY_002",
+        "text": "Disconnected.",
+        "offset": 394560,
+        "bytes": 9310,
+        "sha256": "0ece695a8d526a2831f2b0d489719ee5ca4381ecbaaee388c8c969b26c3ffa07",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_connectivity_003",
+        "sourceId": "MH_CONNECTIVITY_003",
+        "text": "Connecting.",
+        "offset": 403872,
+        "bytes": 7262,
+        "sha256": "37d18a780e94408e9e46a6ba3d1a32b884bb892d1059da648ed56fb11aab1783",
+        "startSample": 0,
+        "endSample": 13654
+      },
+      {
+        "id": "mh_connectivity_004",
+        "sourceId": "MH_CONNECTIVITY_004",
+        "text": "Connection successful.",
+        "offset": 411136,
+        "bytes": 11358,
+        "sha256": "6504f4af5086cbfc584b7225433cd56f87f4eaa4e6a87b807ee28975abb0c95f",
+        "startSample": 0,
+        "endSample": 20822
+      },
+      {
+        "id": "mh_connectivity_005",
+        "sourceId": "MH_CONNECTIVITY_005",
+        "text": "Connection failed.",
+        "offset": 422496,
+        "bytes": 9310,
+        "sha256": "031bed844ff740f3632b816c85a83050fae6ea91e451a27e98373c6fdc3285ff",
+        "startSample": 0,
+        "endSample": 18091
+      },
+      {
+        "id": "mh_connectivity_006",
+        "sourceId": "MH_CONNECTIVITY_006",
+        "text": "Connection lost.",
+        "offset": 431808,
+        "bytes": 9310,
+        "sha256": "118f02b5599fb98e76b1fa5414fc6978ed65a880c032d68774d21690ec4c93f0",
+        "startSample": 0,
+        "endSample": 17408
+      },
+      {
+        "id": "mh_connectivity_007",
+        "sourceId": "MH_CONNECTIVITY_007",
+        "text": "Reconnecting.",
+        "offset": 441120,
+        "bytes": 9310,
+        "sha256": "6dae490678ac8a050a4d8fb33f4f23014573f62b564498be3d02383e0d04525a",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_connectivity_008",
+        "sourceId": "MH_CONNECTIVITY_008",
+        "text": "Connection restored.",
+        "offset": 450432,
+        "bytes": 10334,
+        "sha256": "d2842a00e372877c18b44a9f41c1855a096b9c527d909fe0c64ca164b51418e9",
+        "startSample": 0,
+        "endSample": 20139
+      },
+      {
+        "id": "mh_connectivity_009",
+        "sourceId": "MH_CONNECTIVITY_009",
+        "text": "Device detected.",
+        "offset": 460768,
+        "bytes": 11358,
+        "sha256": "3e041749154e6489e2e590b952bf6d5c36f01acb190552a1d84af2b118cb4167",
+        "startSample": 0,
+        "endSample": 20480
+      },
+      {
+        "id": "mh_connectivity_010",
+        "sourceId": "MH_CONNECTIVITY_010",
+        "text": "Device not found.",
+        "offset": 472128,
+        "bytes": 10334,
+        "sha256": "24f747ddae4f90b0b8b62f81d4621ed2093026fd1453bab81331542133cc3932",
+        "startSample": 0,
+        "endSample": 19798
+      },
+      {
+        "id": "mh_connectivity_011",
+        "sourceId": "MH_CONNECTIVITY_011",
+        "text": "Pairing successful.",
+        "offset": 482464,
+        "bytes": 10334,
+        "sha256": "153814616abaca8174ad1cd85152e4af0a58cc332049ace0e581bf96bc878468",
+        "startSample": 0,
+        "endSample": 19115
+      },
+      {
+        "id": "mh_connectivity_012",
+        "sourceId": "MH_CONNECTIVITY_012",
+        "text": "Pairing failed.",
+        "offset": 492800,
+        "bytes": 9310,
+        "sha256": "8aff0c23c2c54aa7fd94ae0f723d983c6cef9e2762971fa489e36b986f857bf5",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_connectivity_013",
+        "sourceId": "MH_CONNECTIVITY_013",
+        "text": "Bluetooth unavailable.",
+        "offset": 502112,
+        "bytes": 11358,
+        "sha256": "ec6bd48055c0111f06231bc29aa85f9cbdbdb31df0aae0cfa3e3f8f950d7d744",
+        "startSample": 0,
+        "endSample": 21163
+      },
+      {
+        "id": "mh_connectivity_014",
+        "sourceId": "MH_CONNECTIVITY_014",
+        "text": "Phone connected.",
+        "offset": 513472,
+        "bytes": 9310,
+        "sha256": "4c4671233a315636a5e6322eb6e2cb737e2669d873f687c20e1165a515b65841",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_connectivity_015",
+        "sourceId": "MH_CONNECTIVITY_015",
+        "text": "NeuralSpine connected.",
+        "offset": 522784,
+        "bytes": 12382,
+        "sha256": "0b6cc314dba3d85f0613eaefbac29fd2b6523df2033d2705d85abd042d0dcc46",
+        "startSample": 0,
+        "endSample": 23552
+      },
+      {
+        "id": "battery_low",
+        "sourceId": "MH_POWER_001",
+        "text": "Battery low.",
+        "offset": 535168,
+        "bytes": 8286,
+        "sha256": "34e622cef16f0a00e4fb1003e6c266b0476d0993cf810679e920e6cfb525b3ad",
+        "startSample": 0,
+        "endSample": 16043
+      },
+      {
+        "id": "mh_power_002",
+        "sourceId": "MH_POWER_002",
+        "text": "Battery critical.",
+        "offset": 543456,
+        "bytes": 9310,
+        "sha256": "aec7908c74ea06365a3642be8fa7f6cd6be0516df33e3829f42e42d896fcb92d",
+        "startSample": 0,
+        "endSample": 17750
+      },
+      {
+        "id": "mh_power_003",
+        "sourceId": "MH_POWER_003",
+        "text": "Charging.",
+        "offset": 552768,
+        "bytes": 7262,
+        "sha256": "1b3aaf924d5e01462ce2e774bb64c9771abd48e2ce61cde2118d98de6917678a",
+        "startSample": 0,
+        "endSample": 13995
+      },
+      {
+        "id": "mh_power_004",
+        "sourceId": "MH_POWER_004",
+        "text": "Charging complete.",
+        "offset": 560032,
+        "bytes": 10334,
+        "sha256": "3d274153a5095cad5972b62d7da8103103c5f3c4af71eee164e4402a2f99e99b",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_power_005",
+        "sourceId": "MH_POWER_005",
+        "text": "Power supply connected.",
+        "offset": 570368,
+        "bytes": 12382,
+        "sha256": "192d39b7afc9972cfefc0e2e8f4695b948d1d9d69af8caa86c14ca66a81b4543",
+        "startSample": 0,
+        "endSample": 23552
+      },
+      {
+        "id": "mh_power_006",
+        "sourceId": "MH_POWER_006",
+        "text": "Power supply disconnected.",
+        "offset": 582752,
+        "bytes": 13406,
+        "sha256": "ba4daf78f9fa1f85d4aa768c59be9849be54069194ca42453814c1c0663223c3",
+        "startSample": 0,
+        "endSample": 25942
+      },
+      {
+        "id": "mh_power_007",
+        "sourceId": "MH_POWER_007",
+        "text": "Power saving mode activated.",
+        "offset": 596160,
+        "bytes": 16478,
+        "sha256": "f7e32500f215a941450f191616d263672bb6f7ad6871cd6df2187dcaa1c52044",
+        "startSample": 0,
+        "endSample": 31062
+      },
+      {
+        "id": "mh_power_008",
+        "sourceId": "MH_POWER_008",
+        "text": "Power saving mode deactivated.",
+        "offset": 612640,
+        "bytes": 17502,
+        "sha256": "e32aeb206c0bd0e84eeeea516a4014abc1611efe2cce62bd0bb8ee256faf6a32",
+        "startSample": 0,
+        "endSample": 32768
+      },
+      {
+        "id": "mh_power_009",
+        "sourceId": "MH_POWER_009",
+        "text": "Please recharge your device.",
+        "offset": 630144,
+        "bytes": 14430,
+        "sha256": "4d287d6b91c052641cfffbaf81ccbef6bf7361ab07771b010eef53b33415c8be",
+        "startSample": 0,
+        "endSample": 26624
+      },
+      {
+        "id": "mh_power_010",
+        "sourceId": "MH_POWER_010",
+        "text": "Battery status unavailable.",
+        "offset": 644576,
+        "bytes": 14430,
+        "sha256": "3a154c18a9e405b3376a4f5b6b14cedbdc36b5a1a4feb1bb0984fa7b271bbcc3",
+        "startSample": 0,
+        "endSample": 27648
+      },
+      {
+        "id": "mh_health_001",
+        "sourceId": "MH_HEALTH_001",
+        "text": "Heart rate monitoring enabled.",
+        "offset": 659008,
+        "bytes": 15454,
+        "sha256": "e8161a0d9ad539a36341e781c6365eb455826c85d91a2bc170c4cc8251d7414e",
+        "startSample": 0,
+        "endSample": 29014
+      },
+      {
+        "id": "mh_health_002",
+        "sourceId": "MH_HEALTH_002",
+        "text": "Heart rate monitoring disabled.",
+        "offset": 674464,
+        "bytes": 16478,
+        "sha256": "55041d60ccec1e0fd55390bd3b4bc8e0b69749ab2a573865de90e3e274cc134d",
+        "startSample": 0,
+        "endSample": 30720
+      },
+      {
+        "id": "mh_health_003",
+        "sourceId": "MH_HEALTH_003",
+        "text": "Heart rate reading unavailable.",
+        "offset": 690944,
+        "bytes": 14430,
+        "sha256": "0b0844bddba7a6e80e847245d13c6cbdf26a618e8f4615d6f85b447937b97596",
+        "startSample": 0,
+        "endSample": 27648
+      },
+      {
+        "id": "mh_health_004",
+        "sourceId": "MH_HEALTH_004",
+        "text": "Biometric sensor connected.",
+        "offset": 705376,
+        "bytes": 15454,
+        "sha256": "9fa161ed06f0f18536da848e57621b101fbb0e3760cbbf55271e2d88388038d8",
+        "startSample": 0,
+        "endSample": 29014
+      },
+      {
+        "id": "mh_health_005",
+        "sourceId": "MH_HEALTH_005",
+        "text": "Biometric sensor disconnected.",
+        "offset": 720832,
+        "bytes": 17502,
+        "sha256": "a7d31707497426ee1001eddf5aac20a162002051021cccb9af5fcbedf44fbcd7",
+        "startSample": 0,
+        "endSample": 33451
+      },
+      {
+        "id": "mh_health_006",
+        "sourceId": "MH_HEALTH_006",
+        "text": "Please remain still.",
+        "offset": 738336,
+        "bytes": 10334,
+        "sha256": "7ee98ecf12917ff3ccb107cc425f37776538dc5b8303f14f9aa7a89d0a24629b",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_health_007",
+        "sourceId": "MH_HEALTH_007",
+        "text": "Adjust the sensor position.",
+        "offset": 748672,
+        "bytes": 13406,
+        "sha256": "57a245ef1aea5fbdf14a94448837764ca98593c0a5da5d7af8a4bd7cd5835bc6",
+        "startSample": 0,
+        "endSample": 25600
+      },
+      {
+        "id": "mh_health_008",
+        "sourceId": "MH_HEALTH_008",
+        "text": "Measurement in progress.",
+        "offset": 762080,
+        "bytes": 12382,
+        "sha256": "e77b06319d5071a5107fe3621d81a540afe6abc531ab34175154a35ce6936244",
+        "startSample": 0,
+        "endSample": 22528
+      },
+      {
+        "id": "mh_health_009",
+        "sourceId": "MH_HEALTH_009",
+        "text": "Measurement complete.",
+        "offset": 774464,
+        "bytes": 10334,
+        "sha256": "76290adcbbacd4beb91be2d958100ce9f90695ffc649ff1ae64f268568c7345b",
+        "startSample": 0,
+        "endSample": 20139
+      },
+      {
+        "id": "mh_health_010",
+        "sourceId": "MH_HEALTH_010",
+        "text": "Breathing rate unavailable.",
+        "offset": 784800,
+        "bytes": 13406,
+        "sha256": "55cbc9fd54dc14e3cd414ce56f04a833e486f96e54047692890d55cdbd19bb19",
+        "startSample": 0,
+        "endSample": 25942
+      },
+      {
+        "id": "mh_health_011",
+        "sourceId": "MH_HEALTH_011",
+        "text": "Temperature reading unavailable.",
+        "offset": 798208,
+        "bytes": 15454,
+        "sha256": "374bd867d7f3006ffe8585c85aff160c506a0118f47f57c9c887a902685ca9b4",
+        "startSample": 0,
+        "endSample": 29355
+      },
+      {
+        "id": "mh_health_012",
+        "sourceId": "MH_HEALTH_012",
+        "text": "Your reading differs from your usual baseline.",
+        "offset": 813664,
+        "bytes": 20574,
+        "sha256": "2b99902235e4a9e8577a48b3ff5229b33c830c0a5bae93bf03e79a3af582127f",
+        "startSample": 0,
+        "endSample": 39936
+      },
+      {
+        "id": "mh_health_013",
+        "sourceId": "MH_HEALTH_013",
+        "text": "Please check your sensor.",
+        "offset": 834240,
+        "bytes": 11358,
+        "sha256": "803c5acea2e96edf3f3d2cd90c14bf43c55b5dae36b2f9b23764dbd3cad65269",
+        "startSample": 0,
+        "endSample": 21846
+      },
+      {
+        "id": "mh_health_014",
+        "sourceId": "MH_HEALTH_014",
+        "text": "Unable to obtain a reliable reading.",
+        "offset": 845600,
+        "bytes": 19550,
+        "sha256": "2f928fa7da1a7b9a82d8441b2ac1a33b657d1019352560db0f757adb1ad4dbc2",
+        "startSample": 0,
+        "endSample": 37206
+      },
+      {
+        "id": "mh_health_015",
+        "sourceId": "MH_HEALTH_015",
+        "text": "This reading is not a medical diagnosis.",
+        "offset": 865152,
+        "bytes": 21598,
+        "sha256": "b61e10a0d1de66692f3eeaad84bb693a411a7d8c3d2cf91baaa7785a77ead71e",
+        "startSample": 0,
+        "endSample": 41984
+      },
+      {
+        "id": "mh_movement_001",
+        "sourceId": "MH_MOVEMENT_001",
+        "text": "Movement detected.",
+        "offset": 886752,
+        "bytes": 10334,
+        "sha256": "89ff9af332e74f52558f521aa60a11d220cca35b194bba3c2d9255703cc69c2f",
+        "startSample": 0,
+        "endSample": 19798
+      },
+      {
+        "id": "mh_movement_002",
+        "sourceId": "MH_MOVEMENT_002",
+        "text": "Posture monitoring enabled.",
+        "offset": 897088,
+        "bytes": 14430,
+        "sha256": "7c31c7471f1191614b57cc60b7e91f5ebd4193d46ce8b90f26429d0f2b23af0e",
+        "startSample": 0,
+        "endSample": 26966
+      },
+      {
+        "id": "mh_movement_003",
+        "sourceId": "MH_MOVEMENT_003",
+        "text": "Posture monitoring disabled.",
+        "offset": 911520,
+        "bytes": 14430,
+        "sha256": "789315e909a8413286dc753e4a18d20d066becd080296bc657c29fea7084de7e",
+        "startSample": 0,
+        "endSample": 28331
+      },
+      {
+        "id": "mh_movement_004",
+        "sourceId": "MH_MOVEMENT_004",
+        "text": "Check your posture.",
+        "offset": 925952,
+        "bytes": 10334,
+        "sha256": "2529b48459f5f580cc5d87ab239812a6fb99e294606324e41069f03b79361b2a",
+        "startSample": 0,
+        "endSample": 18432
+      },
+      {
+        "id": "mh_movement_005",
+        "sourceId": "MH_MOVEMENT_005",
+        "text": "Try straightening your back.",
+        "offset": 936288,
+        "bytes": 11358,
+        "sha256": "dcdba276a062baf0f9e6f1e35e496b25758860c8a5816ba0d6be8c063cc6134e",
+        "startSample": 0,
+        "endSample": 22187
+      },
+      {
+        "id": "mh_movement_006",
+        "sourceId": "MH_MOVEMENT_006",
+        "text": "Movement sensor unavailable.",
+        "offset": 947648,
+        "bytes": 15454,
+        "sha256": "ee4acce9420393aa90c86475bd349c4f80c4228df2b1b88bcce98ef05021873e",
+        "startSample": 0,
+        "endSample": 29355
+      },
+      {
+        "id": "mh_movement_007",
+        "sourceId": "MH_MOVEMENT_007",
+        "text": "Possible fall detected.",
+        "offset": 963104,
+        "bytes": 13406,
+        "sha256": "10d020abdcf8df77abafb690bbed439a0231a8904fbcde8d829a065b86efb5c0",
+        "startSample": 0,
+        "endSample": 24918
+      },
+      {
+        "id": "mh_movement_008",
+        "sourceId": "MH_MOVEMENT_008",
+        "text": "Are you alright?",
+        "offset": 976512,
+        "bytes": 9310,
+        "sha256": "43ae87a3f4dec312eaf44dd906f486fe5b38a7e6664a7847aee795c35aac0e68",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_movement_009",
+        "sourceId": "MH_MOVEMENT_009",
+        "text": "Calibration complete.",
+        "offset": 985824,
+        "bytes": 11358,
+        "sha256": "11ce734d3c7af0a1d245ab54b32db62afed4b193904a9e39648d431be44c7464",
+        "startSample": 0,
+        "endSample": 21846
+      },
+      {
+        "id": "mh_movement_010",
+        "sourceId": "MH_MOVEMENT_010",
+        "text": "Please remain still during calibration.",
+        "offset": 997184,
+        "bytes": 18526,
+        "sha256": "f6bc43e2932e7f8a66a15ed9dc8f9f738b14148bf29811109ffad3a480839df7",
+        "startSample": 0,
+        "endSample": 35499
+      },
+      {
+        "id": "mh_environment_001",
+        "sourceId": "MH_ENVIRONMENT_001",
+        "text": "Environmental monitoring enabled.",
+        "offset": 1015712,
+        "bytes": 18526,
+        "sha256": "47e856a36c4a183fdd3747de30c849541092100a371813843fdd6cd29e6feca4",
+        "startSample": 0,
+        "endSample": 34816
+      },
+      {
+        "id": "mh_environment_002",
+        "sourceId": "MH_ENVIRONMENT_002",
+        "text": "Environmental monitoring disabled.",
+        "offset": 1034240,
+        "bytes": 18526,
+        "sha256": "c4c6c505cb27ef35397701d42118e1ccefdb538a28e261d28f121bed163e078a",
+        "startSample": 0,
+        "endSample": 35499
+      },
+      {
+        "id": "mh_environment_003",
+        "sourceId": "MH_ENVIRONMENT_003",
+        "text": "Presence detected.",
+        "offset": 1052768,
+        "bytes": 10334,
+        "sha256": "d6ad1c8702e6ff39d950f99c05388978671b3909ee29cdfc3ac1c74f53bb9ebe",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_environment_004",
+        "sourceId": "MH_ENVIRONMENT_004",
+        "text": "Possible movement behind you.",
+        "offset": 1063104,
+        "bytes": 13406,
+        "sha256": "4fdcf53f60a4010ba9fcff4d8e61d5af881dad169500b1b665d6ed9b7d121e18",
+        "startSample": 0,
+        "endSample": 26283
+      },
+      {
+        "id": "mh_environment_005",
+        "sourceId": "MH_ENVIRONMENT_005",
+        "text": "Proximity alert.",
+        "offset": 1076512,
+        "bytes": 10334,
+        "sha256": "d3130fd23e95200209468108ea03928ff479b0fde70780d5c9a6b2d974243cbc",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_environment_006",
+        "sourceId": "MH_ENVIRONMENT_006",
+        "text": "Please check your surroundings.",
+        "offset": 1086848,
+        "bytes": 13406,
+        "sha256": "e3f0b4630b039e2d4dc534f144baefb3921ce4ea9561096e3ad57c28604517db",
+        "startSample": 0,
+        "endSample": 24576
+      },
+      {
+        "id": "mh_environment_007",
+        "sourceId": "MH_ENVIRONMENT_007",
+        "text": "Radar sensor unavailable.",
+        "offset": 1100256,
+        "bytes": 15454,
+        "sha256": "40ad3ee29527652be3593e6e313f409c27526a647f41427bfa80df0a1c26b489",
+        "startSample": 0,
+        "endSample": 29696
+      },
+      {
+        "id": "mh_environment_008",
+        "sourceId": "MH_ENVIRONMENT_008",
+        "text": "Environmental sensor connected.",
+        "offset": 1115712,
+        "bytes": 15454,
+        "sha256": "9cd674bf0a96f029c2e3a87d607a223057573cb9431f457260a468c6fce23249",
+        "startSample": 0,
+        "endSample": 30379
+      },
+      {
+        "id": "mh_environment_009",
+        "sourceId": "MH_ENVIRONMENT_009",
+        "text": "Environmental sensor disconnected.",
+        "offset": 1131168,
+        "bytes": 18526,
+        "sha256": "45f7cc7f618db69dd937deb0dfd28b03330ce3196bab7e088ecf427c9b431009",
+        "startSample": 0,
+        "endSample": 35499
+      },
+      {
+        "id": "mh_environment_010",
+        "sourceId": "MH_ENVIRONMENT_010",
+        "text": "Unable to determine direction.",
+        "offset": 1149696,
+        "bytes": 15454,
+        "sha256": "7452440bb29966c42d18d3a4da2f6452cb5c0fb1c3e5063515efc093b20cfba5",
+        "startSample": 0,
+        "endSample": 28672
+      },
+      {
+        "id": "mh_safety_001",
+        "sourceId": "MH_SAFETY_001",
+        "text": "Warning.",
+        "offset": 1165152,
+        "bytes": 6238,
+        "sha256": "13a4d2d30eb527cd7117fe7be5329799c31f6b546169864ebf215cb717a3709f",
+        "startSample": 0,
+        "endSample": 11606
+      },
+      {
+        "id": "mh_safety_002",
+        "sourceId": "MH_SAFETY_002",
+        "text": "Attention.",
+        "offset": 1171392,
+        "bytes": 8286,
+        "sha256": "c118f992853ebda3792b96c642bd86650ce2f656be4b67fb93e9d800a7f4cd75",
+        "startSample": 0,
+        "endSample": 14336
+      },
+      {
+        "id": "mh_safety_003",
+        "sourceId": "MH_SAFETY_003",
+        "text": "Please stop.",
+        "offset": 1179680,
+        "bytes": 8286,
+        "sha256": "2fb6c6c5b06d532a782f2d61192449878e289ee30d4a47a303af194407124b91",
+        "startSample": 0,
+        "endSample": 15702
+      },
+      {
+        "id": "mh_safety_004",
+        "sourceId": "MH_SAFETY_004",
+        "text": "Emergency mode activated.",
+        "offset": 1187968,
+        "bytes": 15454,
+        "sha256": "45740de283ae342fe72503076df10f96afe4686003d160daf483c7166bd8051a",
+        "startSample": 0,
+        "endSample": 30379
+      },
+      {
+        "id": "mh_safety_005",
+        "sourceId": "MH_SAFETY_005",
+        "text": "Emergency mode cancelled.",
+        "offset": 1203424,
+        "bytes": 13406,
+        "sha256": "0647c60bbdb31f3bdb9de7611eb5858bb8f2a56b37cca49c91da6a3855013406",
+        "startSample": 0,
+        "endSample": 26283
+      },
+      {
+        "id": "mh_safety_006",
+        "sourceId": "MH_SAFETY_006",
+        "text": "Emergency request received.",
+        "offset": 1216832,
+        "bytes": 15454,
+        "sha256": "a74cccb4acc54cd41202c3cd161123ef2e9b6a050c02818c47b170cde7dda1a6",
+        "startSample": 0,
+        "endSample": 29355
+      },
+      {
+        "id": "mh_safety_007",
+        "sourceId": "MH_SAFETY_007",
+        "text": "Emergency request failed.",
+        "offset": 1232288,
+        "bytes": 13406,
+        "sha256": "cde6914c6f9a72bf5cc28619997d3665d1d322acf792afacd7ccd0810a90bc47",
+        "startSample": 0,
+        "endSample": 26283
+      },
+      {
+        "id": "mh_safety_008",
+        "sourceId": "MH_SAFETY_008",
+        "text": "Emergency contact unavailable.",
+        "offset": 1245696,
+        "bytes": 16478,
+        "sha256": "8a08e07a346d026a2a52ffaf6426ffca1d8b4162dcda720b5a6e2098bdaa232c",
+        "startSample": 0,
+        "endSample": 32086
+      },
+      {
+        "id": "mh_safety_009",
+        "sourceId": "MH_SAFETY_009",
+        "text": "Access granted.",
+        "offset": 1262176,
+        "bytes": 10334,
+        "sha256": "76782f37457d0036bdfae00389a13f55ecbfbf031ca7223821f162f9d09ba85f",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_safety_010",
+        "sourceId": "MH_SAFETY_010",
+        "text": "Access denied.",
+        "offset": 1272512,
+        "bytes": 9310,
+        "sha256": "22eb7e5942b1cc23f4ca39289b2b595fdd802d04a5751b9a8d8bdadea28242a7",
+        "startSample": 0,
+        "endSample": 18091
+      },
+      {
+        "id": "mh_safety_011",
+        "sourceId": "MH_SAFETY_011",
+        "text": "Permission required.",
+        "offset": 1281824,
+        "bytes": 10334,
+        "sha256": "3597266756332b2994cd9ed2bc0354b2c8711bf423d06e1483f00f648040e3ac",
+        "startSample": 0,
+        "endSample": 19798
+      },
+      {
+        "id": "mh_safety_012",
+        "sourceId": "MH_SAFETY_012",
+        "text": "Confirmation required.",
+        "offset": 1292160,
+        "bytes": 12382,
+        "sha256": "75d625ba5c2208c00b7034b74be678e2094773cb4012fcc3c35a1a773edfd05b",
+        "startSample": 0,
+        "endSample": 23894
+      },
+      {
+        "id": "mh_safety_013",
+        "sourceId": "MH_SAFETY_013",
+        "text": "Control enabled.",
+        "offset": 1304544,
+        "bytes": 10334,
+        "sha256": "e4f51e739e80d303561f7d073a29b93f5a871fb662c1384904bd0418258304a5",
+        "startSample": 0,
+        "endSample": 19115
+      },
+      {
+        "id": "mh_safety_014",
+        "sourceId": "MH_SAFETY_014",
+        "text": "Control disabled.",
+        "offset": 1314880,
+        "bytes": 11358,
+        "sha256": "7a5536e89cebc8a3ceb12773d827234be1086f5d3be3ab9b0433e6183962d7ae",
+        "startSample": 0,
+        "endSample": 21163
+      },
+      {
+        "id": "mh_safety_015",
+        "sourceId": "MH_SAFETY_015",
+        "text": "Please confirm that you are safe.",
+        "offset": 1326240,
+        "bytes": 14430,
+        "sha256": "2c04637248fffd8515bdc3ceccca8d77e087154ee14c7d96919626c182c88aa0",
+        "startSample": 0,
+        "endSample": 27648
+      },
+      {
+        "id": "command_failed",
+        "sourceId": "MH_ERRORS_001",
+        "text": "Operation failed.",
+        "offset": 1340672,
+        "bytes": 11358,
+        "sha256": "5be21dfc2f86c6d1c0a89e51414b1398a2a64c15e0f58e40039916d01ca3c5fd",
+        "startSample": 0,
+        "endSample": 20480
+      },
+      {
+        "id": "mh_errors_002",
+        "sourceId": "MH_ERRORS_002",
+        "text": "Request failed.",
+        "offset": 1352032,
+        "bytes": 9310,
+        "sha256": "88086b1dccfb6046fb6a4691f89f2cd5e0143468ab3c39fe8745deffdd857c81",
+        "startSample": 0,
+        "endSample": 17750
+      },
+      {
+        "id": "mh_errors_003",
+        "sourceId": "MH_ERRORS_003",
+        "text": "Hardware error.",
+        "offset": 1361344,
+        "bytes": 8286,
+        "sha256": "a501e4386c7fff729da8777d999e48e2cc1785b6ba0464c4c5386c6de8e507ef",
+        "startSample": 0,
+        "endSample": 16043
+      },
+      {
+        "id": "mh_errors_004",
+        "sourceId": "MH_ERRORS_004",
+        "text": "Sensor unavailable.",
+        "offset": 1369632,
+        "bytes": 11358,
+        "sha256": "ebffa5b63bd7c7efeeaacb2ad70aede784a3c81b988ce0d097f7018ff4d10d9d",
+        "startSample": 0,
+        "endSample": 21846
+      },
+      {
+        "id": "mh_errors_005",
+        "sourceId": "MH_ERRORS_005",
+        "text": "Command not recognized.",
+        "offset": 1380992,
+        "bytes": 12382,
+        "sha256": "8c82c6e1cc7e971d217d8e07bfdf7aecdf42cc8fbc0e9e7c70c34d4e7bb6929e",
+        "startSample": 0,
+        "endSample": 22870
+      },
+      {
+        "id": "sys_unknown",
+        "sourceId": "MH_ERRORS_006",
+        "text": "I didn't catch that.",
+        "offset": 1393376,
+        "bytes": 10334,
+        "sha256": "b86fe0b3f92eb2ea13ac02c9959b3c61107e031b65c0d8fed5a66338bf73e071",
+        "startSample": 0,
+        "endSample": 19115
+      },
+      {
+        "id": "mh_errors_007",
+        "sourceId": "MH_ERRORS_007",
+        "text": "Say that again.",
+        "offset": 1403712,
+        "bytes": 8286,
+        "sha256": "b75a50f96e8a91b71316009890a01a85a84e78b5c2d7d3c19eb8a5f646fae800",
+        "startSample": 0,
+        "endSample": 15360
+      },
+      {
+        "id": "sys_not_saved",
+        "sourceId": "MH_ERRORS_008",
+        "text": "Unable to complete request.",
+        "offset": 1412000,
+        "bytes": 14430,
+        "sha256": "166c16cd7363deaf7da4ef4fd45f1ecf3798158b1c2a895dcc0761b3d6e6afde",
+        "startSample": 0,
+        "endSample": 27307
+      },
+      {
+        "id": "sys_unavailable",
+        "sourceId": "MH_ERRORS_009",
+        "text": "This function is unavailable.",
+        "offset": 1426432,
+        "bytes": 14430,
+        "sha256": "e6bde615af9b789a0b1bc92c3b42de6570d1c5939505537f0f73b4a078453e0b",
+        "startSample": 0,
+        "endSample": 27307
+      },
+      {
+        "id": "mh_errors_010",
+        "sourceId": "MH_ERRORS_010",
+        "text": "Your phone is required for this operation.",
+        "offset": 1440864,
+        "bytes": 21598,
+        "sha256": "77ab3c9627afbd7b86ff97bc212e592fbd7d52ddc6b5aec23c3f9f2508364cb1",
+        "startSample": 0,
+        "endSample": 40960
+      },
+      {
+        "id": "mh_errors_011",
+        "sourceId": "MH_ERRORS_011",
+        "text": "Internet connection required.",
+        "offset": 1462464,
+        "bytes": 14430,
+        "sha256": "ba9c5ad7289393f5a5f81d7ee9372384c84260d00a707b76ecc319fb0f1990b3",
+        "startSample": 0,
+        "endSample": 26966
+      },
+      {
+        "id": "mh_errors_012",
+        "sourceId": "MH_ERRORS_012",
+        "text": "Insufficient storage.",
+        "offset": 1476896,
+        "bytes": 11358,
+        "sha256": "1eab0de5d9b0ebc426d5843c77ba9dc95fe6eb08f6af399990db0b334aa0d7ee",
+        "startSample": 0,
+        "endSample": 21163
+      },
+      {
+        "id": "mh_errors_013",
+        "sourceId": "MH_ERRORS_013",
+        "text": "Please try again.",
+        "offset": 1488256,
+        "bytes": 10334,
+        "sha256": "cba9ce99a2edb41a0a2fe252673fc15a226080e521284f74d852681c975de8bb",
+        "startSample": 0,
+        "endSample": 18432
+      },
+      {
+        "id": "mh_errors_014",
+        "sourceId": "MH_ERRORS_014",
+        "text": "An unexpected error occurred.",
+        "offset": 1498592,
+        "bytes": 14430,
+        "sha256": "0b09a6efe51c8f55b88251c1e3f558d9cd647b3af4fcb28fb01729d8a7d7729b",
+        "startSample": 0,
+        "endSample": 27990
+      },
+      {
+        "id": "sys_unsupported",
+        "sourceId": "MH_ERRORS_015",
+        "text": "This operation is not supported.",
+        "offset": 1513024,
+        "bytes": 17502,
+        "sha256": "eedfdf408e373091d561a3ee435e3a225e100ef14bc93552255f2204013c3a2e",
+        "startSample": 0,
+        "endSample": 33110
+      },
+      {
+        "id": "mh_processing_001",
+        "sourceId": "MH_PROCESSING_001",
+        "text": "One moment.",
+        "offset": 1530528,
+        "bytes": 8286,
+        "sha256": "3f5dac83aa6d21e8b9f23ab6af4f278c1636ec63fa694dfb0b18ae70186b5b2e",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "mh_processing_002",
+        "sourceId": "MH_PROCESSING_002",
+        "text": "Give me a second.",
+        "offset": 1538816,
+        "bytes": 9310,
+        "sha256": "1c12ce9bda8b66efe694d34de31f8a51cc5d445dd64d1825ea31860211ed65d7",
+        "startSample": 0,
+        "endSample": 17067
+      },
+      {
+        "id": "mh_processing_003",
+        "sourceId": "MH_PROCESSING_003",
+        "text": "Let me check.",
+        "offset": 1548128,
+        "bytes": 8286,
+        "sha256": "4e1f3eeef3df2794e6c6d5086d445706d2f8e170c5d41fac5d6778d05771a004",
+        "startSample": 0,
+        "endSample": 15360
+      },
+      {
+        "id": "mh_processing_004",
+        "sourceId": "MH_PROCESSING_004",
+        "text": "Let me think.",
+        "offset": 1556416,
+        "bytes": 8286,
+        "sha256": "176b28bbb9e68af2c78486377d53b2a0b2ee284e8bfd01892feeaf896ed9f4bd",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "mh_processing_005",
+        "sourceId": "MH_PROCESSING_005",
+        "text": "Working on it.",
+        "offset": 1564704,
+        "bytes": 8286,
+        "sha256": "00c7e30f503b7a8d2dbd19175f6c5e4581ec7cab9bf07803d8d1bc52a1bf0a93",
+        "startSample": 0,
+        "endSample": 15702
+      },
+      {
+        "id": "mh_processing_006",
+        "sourceId": "MH_PROCESSING_006",
+        "text": "Processing your request.",
+        "offset": 1572992,
+        "bytes": 12382,
+        "sha256": "b5bc739adb41cfe27d0654efbe3f811a06ce6931700188fcd09d7e468c792dd8",
+        "startSample": 0,
+        "endSample": 23552
+      },
+      {
+        "id": "mh_processing_007",
+        "sourceId": "MH_PROCESSING_007",
+        "text": "Checking the connection.",
+        "offset": 1585376,
+        "bytes": 10334,
+        "sha256": "2c347f70d8595b22001776f4b2732d5c75049c68d2ad22b54c3f3967c25231f0",
+        "startSample": 0,
+        "endSample": 19798
+      },
+      {
+        "id": "mh_processing_008",
+        "sourceId": "MH_PROCESSING_008",
+        "text": "Please wait.",
+        "offset": 1595712,
+        "bytes": 8286,
+        "sha256": "6478dd4ab03eb1114bb642dfc5c6412412a4bcf3f9766b05f60878f099f0af3c",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "mh_processing_009",
+        "sourceId": "MH_PROCESSING_009",
+        "text": "Almost ready.",
+        "offset": 1604000,
+        "bytes": 9310,
+        "sha256": "80e9da3fb20377dee194af2399aa7c5f02e707519bd37018d28030642ab7f3b3",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_processing_010",
+        "sourceId": "MH_PROCESSING_010",
+        "text": "I'm still working on that.",
+        "offset": 1613312,
+        "bytes": 12382,
+        "sha256": "6acb04f75ef5ed1df1e3e3bd900954c136d1de772a7461adbc98a49cdfbd96cb",
+        "startSample": 0,
+        "endSample": 22528
+      },
+      {
+        "id": "mh_personality_001",
+        "sourceId": "MH_PERSONALITY_001",
+        "text": "Hey, don't worry. I'm right here.",
+        "offset": 1625696,
+        "bytes": 14430,
+        "sha256": "fd0d4163a52db16993152e9a7708d2d4d91762fee524ffab3173a2e756090604",
+        "startSample": 0,
+        "endSample": 27990
+      },
+      {
+        "id": "mh_personality_002",
+        "sourceId": "MH_PERSONALITY_002",
+        "text": "That's interesting.",
+        "offset": 1640128,
+        "bytes": 9310,
+        "sha256": "b4d5c3d87ab74fdffd218d2426b4aafa9712c940e9125fdf6ac2b4d34216274a",
+        "startSample": 0,
+        "endSample": 17067
+      },
+      {
+        "id": "mh_personality_003",
+        "sourceId": "MH_PERSONALITY_003",
+        "text": "Tell me more.",
+        "offset": 1649440,
+        "bytes": 8286,
+        "sha256": "bfa5b45747a3343a18a8772f95e846761c4824808182175803d1352d98ff845f",
+        "startSample": 0,
+        "endSample": 14336
+      },
+      {
+        "id": "mh_personality_004",
+        "sourceId": "MH_PERSONALITY_004",
+        "text": "Oh, come on!",
+        "offset": 1657728,
+        "bytes": 8286,
+        "sha256": "88b23875bdc5fde8b4b331110f2d200feb526733aa94f7442b24c9de3158d0d6",
+        "startSample": 0,
+        "endSample": 15702
+      },
+      {
+        "id": "mh_personality_005",
+        "sourceId": "MH_PERSONALITY_005",
+        "text": "You can't be serious.",
+        "offset": 1666016,
+        "bytes": 10334,
+        "sha256": "04f3221b011c4c589de80eb77b0f07b7f28215bdf173cde98bc1a8b463dc8369",
+        "startSample": 0,
+        "endSample": 18774
+      },
+      {
+        "id": "mh_personality_006",
+        "sourceId": "MH_PERSONALITY_006",
+        "text": "Really?",
+        "offset": 1676352,
+        "bytes": 6238,
+        "sha256": "6baa0bb64e364c5b48e3b7c6f6cba6625bcb360303bd3dda1f2830bdbbc88457",
+        "startSample": 0,
+        "endSample": 11947
+      },
+      {
+        "id": "mh_personality_007",
+        "sourceId": "MH_PERSONALITY_007",
+        "text": "Well, that's unexpected.",
+        "offset": 1682592,
+        "bytes": 12382,
+        "sha256": "81f8e4be62e990a4593a04cbb6d16a041a5dac477f853961c505ca3b4e5eea29",
+        "startSample": 0,
+        "endSample": 22870
+      },
+      {
+        "id": "mh_personality_008",
+        "sourceId": "MH_PERSONALITY_008",
+        "text": "I like that idea.",
+        "offset": 1694976,
+        "bytes": 10334,
+        "sha256": "3b34f331afe45737b76a6e5513a5fe4a6e04c3de08aab26594a44ff8bf327296",
+        "startSample": 0,
+        "endSample": 19798
+      },
+      {
+        "id": "mh_personality_009",
+        "sourceId": "MH_PERSONALITY_009",
+        "text": "Let's figure it out.",
+        "offset": 1705312,
+        "bytes": 10334,
+        "sha256": "1077e8ed0197a7f2174fef72e2b39e1fa864645a26184a2693dcfb54f7b264bd",
+        "startSample": 0,
+        "endSample": 19115
+      },
+      {
+        "id": "mh_personality_010",
+        "sourceId": "MH_PERSONALITY_010",
+        "text": "Take your time.",
+        "offset": 1715648,
+        "bytes": 9310,
+        "sha256": "90b2d7107df01d775324921a747b181282c97017e7002ffcc5a091ce1466d87f",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_personality_011",
+        "sourceId": "MH_PERSONALITY_011",
+        "text": "No rush.",
+        "offset": 1724960,
+        "bytes": 8286,
+        "sha256": "1a4935765fcc2bef6252f23313d59e24b924bb050a74cacd8ec1fed4b19e07a9",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "mh_personality_012",
+        "sourceId": "MH_PERSONALITY_012",
+        "text": "That's a good question.",
+        "offset": 1733248,
+        "bytes": 10334,
+        "sha256": "0c1e1129cfe7ef60a9063c2d06f4c38ea41dced7a0b8a9ba6dcb278fa952b691",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_personality_013",
+        "sourceId": "MH_PERSONALITY_013",
+        "text": "What are you thinking?",
+        "offset": 1743584,
+        "bytes": 9310,
+        "sha256": "f738e2553dff2a30b4f81a007c775c299e48d9bbf6bd1bce41d79602a284094a",
+        "startSample": 0,
+        "endSample": 17750
+      },
+      {
+        "id": "mh_personality_014",
+        "sourceId": "MH_PERSONALITY_014",
+        "text": "I'm not quite sure.",
+        "offset": 1752896,
+        "bytes": 10334,
+        "sha256": "b8dd7a4ecc3323813a1d63c22d5db8ea85c59cc800c35b6b4dc65131ca3df671",
+        "startSample": 0,
+        "endSample": 18432
+      },
+      {
+        "id": "mh_personality_015",
+        "sourceId": "MH_PERSONALITY_015",
+        "text": "That makes sense.",
+        "offset": 1763232,
+        "bytes": 9310,
+        "sha256": "fff72229cf83e912d80ad5ceb1ab80fb5be49375ce5efcacdf1836845cf83ab1",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_personality_016",
+        "sourceId": "MH_PERSONALITY_016",
+        "text": "I see what you mean.",
+        "offset": 1772544,
+        "bytes": 10334,
+        "sha256": "34dafcff6f1340b08cf6f7fa73b52035dcb826bf7f4d349c91a68274d4504bf1",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_personality_017",
+        "sourceId": "MH_PERSONALITY_017",
+        "text": "Nice work!",
+        "offset": 1782880,
+        "bytes": 8286,
+        "sha256": "c9f061214a3934dcfc99ebf0fe3bec07492d04da16f83a15abe05739273c9deb",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "mh_personality_018",
+        "sourceId": "MH_PERSONALITY_018",
+        "text": "Well done.",
+        "offset": 1791168,
+        "bytes": 7262,
+        "sha256": "5cbbb4ff3d48f86bb7e9e8fa8ea2885cd1ec7ef6429f804cbd1e0b5cda430b8d",
+        "startSample": 0,
+        "endSample": 13312
+      },
+      {
+        "id": "mh_personality_019",
+        "sourceId": "MH_PERSONALITY_019",
+        "text": "Anything else?",
+        "offset": 1798432,
+        "bytes": 8286,
+        "sha256": "cef703cdc0b754e5f549e39797ca3c67467fd3e61c7f6ab73e92654f12265635",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "mh_personality_020",
+        "sourceId": "MH_PERSONALITY_020",
+        "text": "What shall we do next?",
+        "offset": 1806720,
+        "bytes": 10334,
+        "sha256": "3f530df44bd0940679415b90b0f61c47dd0ea45dfed46a91a4369ade3d92259b",
+        "startSample": 0,
+        "endSample": 20139
+      },
+      {
+        "id": "mh_greetings_001",
+        "sourceId": "MH_GREETINGS_001",
+        "text": "Good morning.",
+        "offset": 1817056,
+        "bytes": 8286,
+        "sha256": "125724adeaf0f3c2de40524b966b6d032b69a97306ff3f4b26ac23540e236842",
+        "startSample": 0,
+        "endSample": 14336
+      },
+      {
+        "id": "mh_greetings_002",
+        "sourceId": "MH_GREETINGS_002",
+        "text": "Good afternoon.",
+        "offset": 1825344,
+        "bytes": 9310,
+        "sha256": "26d8ffad077caca107e3bf60dd2a57d00a88c796667f2c8129dedd12a15d7d56",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_greetings_003",
+        "sourceId": "MH_GREETINGS_003",
+        "text": "Good evening.",
+        "offset": 1834656,
+        "bytes": 7262,
+        "sha256": "f55b8d7680a829b5913f88e6ad4cef095b443d95a798c530a5a5ec77117d0f01",
+        "startSample": 0,
+        "endSample": 13995
+      },
+      {
+        "id": "mh_greetings_004",
+        "sourceId": "MH_GREETINGS_004",
+        "text": "Good night.",
+        "offset": 1841920,
+        "bytes": 7262,
+        "sha256": "eb6c311d6a30dbc451bf796783fbc2eeba70dc270cd56ae0cd608da1abf9f9b3",
+        "startSample": 0,
+        "endSample": 13995
+      },
+      {
+        "id": "mh_greetings_005",
+        "sourceId": "MH_GREETINGS_005",
+        "text": "Welcome back.",
+        "offset": 1849184,
+        "bytes": 8286,
+        "sha256": "96636f047ace9f8b8c4395ade02dc754215f5ba71995d046bc7630df26a93d51",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "hello",
+        "sourceId": "MH_GREETINGS_006",
+        "text": "Hey there.",
+        "offset": 1857472,
+        "bytes": 7262,
+        "sha256": "88de7d94631047437802ffdce85c19d5749845be7cf011b5800e8ee5699c6316",
+        "startSample": 0,
+        "endSample": 13312
+      },
+      {
+        "id": "mh_greetings_007",
+        "sourceId": "MH_GREETINGS_007",
+        "text": "Nice to hear from you.",
+        "offset": 1864736,
+        "bytes": 11358,
+        "sha256": "ba81f909f52e7fa23bdc1b91c7a9c1100e2f166bfecd6c6ff7656d07bd3bf93a",
+        "startSample": 0,
+        "endSample": 21163
+      },
+      {
+        "id": "mh_greetings_008",
+        "sourceId": "MH_GREETINGS_008",
+        "text": "Have a wonderful day.",
+        "offset": 1876096,
+        "bytes": 11358,
+        "sha256": "5b824809ab414187af0f715194f285a90c777ddb760156c248ea9e334f2f9075",
+        "startSample": 0,
+        "endSample": 20822
+      },
+      {
+        "id": "mh_greetings_009",
+        "sourceId": "MH_GREETINGS_009",
+        "text": "Sleep well.",
+        "offset": 1887456,
+        "bytes": 8286,
+        "sha256": "74a70c02fd5a7551b370eb1eb2fe7b82b1afd9c5d7dc7be7e631177f7401fa28",
+        "startSample": 0,
+        "endSample": 14678
+      },
+      {
+        "id": "goodbye",
+        "sourceId": "MH_GREETINGS_010",
+        "text": "Talk to you later.",
+        "offset": 1895744,
+        "bytes": 9310,
+        "sha256": "8c3ee982ee652d32a6df28024bd8331203a53e202f8e544d4d898c9ab54b92fe",
+        "startSample": 0,
+        "endSample": 16726
+      },
+      {
+        "id": "mh_fillers_001",
+        "sourceId": "MH_FILLERS_001",
+        "text": "Hmm.",
+        "offset": 1905056,
+        "bytes": 5214,
+        "sha256": "3216283d8a868e955bd64233df7e50b024a91cec0a23676c4b09aee2734c8ecc",
+        "startSample": 0,
+        "endSample": 9558
+      },
+      {
+        "id": "mh_fillers_002",
+        "sourceId": "MH_FILLERS_002",
+        "text": "Hm.",
+        "offset": 1910272,
+        "bytes": 7262,
+        "sha256": "8da59117bcdc92ae9f56cbb93cf6cfca4588d405ced3509005c25ee6d15257d3",
+        "startSample": 0,
+        "endSample": 13995
+      },
+      {
+        "id": "mh_fillers_003",
+        "sourceId": "MH_FILLERS_003",
+        "text": "Uh.",
+        "offset": 1917536,
+        "bytes": 5214,
+        "sha256": "5fadc48c18becd247ceefd5ecb2ce4a461dd795e3d61a9159ab0a856494fdb02",
+        "startSample": 0,
+        "endSample": 8534
+      },
+      {
+        "id": "mh_fillers_004",
+        "sourceId": "MH_FILLERS_004",
+        "text": "Um.",
+        "offset": 1922752,
+        "bytes": 5214,
+        "sha256": "6048a6154a68298b3ae828ce81ba4dfb67395b7d5d10bef9d8fb359c047da18f",
+        "startSample": 0,
+        "endSample": 9899
+      },
+      {
+        "id": "mh_fillers_005",
+        "sourceId": "MH_FILLERS_005",
+        "text": "Er.",
+        "offset": 1927968,
+        "bytes": 5214,
+        "sha256": "21b8e5c7dfa3ab5d59516436d622c91541b77df20680e1fc40960651e5bb1e21",
+        "startSample": 0,
+        "endSample": 9899
+      },
+      {
+        "id": "mh_fillers_006",
+        "sourceId": "MH_FILLERS_006",
+        "text": "Ah.",
+        "offset": 1933184,
+        "bytes": 6238,
+        "sha256": "426edabcfbb2ed57086500e3bb002b87485a82673c13481b7aad3d24d5011485",
+        "startSample": 0,
+        "endSample": 10240
+      },
+      {
+        "id": "mh_fillers_007",
+        "sourceId": "MH_FILLERS_007",
+        "text": "Oh.",
+        "offset": 1939424,
+        "bytes": 5214,
+        "sha256": "4fa46090cff530cf6903d2994a098d3daf0e0279e5d964d52244c61e45f39333",
+        "startSample": 0,
+        "endSample": 9558
+      },
+      {
+        "id": "mh_fillers_008",
+        "sourceId": "MH_FILLERS_008",
+        "text": "Mmm.",
+        "offset": 1944640,
+        "bytes": 7262,
+        "sha256": "928cdc2b55b1ea2404ef2bd1d1a003e49f92f8678f461adc06d4f91fd92f270a",
+        "startSample": 0,
+        "endSample": 12971
+      },
+      {
+        "id": "mh_fillers_009",
+        "sourceId": "MH_FILLERS_009",
+        "text": "Aha.",
+        "offset": 1951904,
+        "bytes": 6238,
+        "sha256": "a1ca56526391cc0152f361193cb984355ea14ab9fd78d56b115690aa7c829f7b",
+        "startSample": 0,
+        "endSample": 11606
+      },
+      {
+        "id": "mh_fillers_010",
+        "sourceId": "MH_FILLERS_010",
+        "text": "Huh?",
+        "offset": 1958144,
+        "bytes": 5214,
+        "sha256": "49c54d09faef464b861443080228363c86c7300d3bc407a0b48d70dfef679ab3",
+        "startSample": 0,
+        "endSample": 9558
+      },
+      {
+        "id": "mh_expressions_001",
+        "sourceId": "MH_EXPRESSIONS_001",
+        "text": "Hey, it's okay.",
+        "offset": 1963360,
+        "bytes": 10334,
+        "sha256": "59c4d145a47612a72dd7328fdc77efcaef2f034d8c0fbf784e928839e6735d5d",
+        "startSample": 0,
+        "endSample": 18774
+      },
+      {
+        "id": "mh_expressions_002",
+        "sourceId": "MH_EXPRESSIONS_002",
+        "text": "I'm right here.",
+        "offset": 1973696,
+        "bytes": 9310,
+        "sha256": "fe7d3b8c1be2a241619713e7ff2e3a5c1a5f6be7110d0909126d5ec9dc0756d8",
+        "startSample": 0,
+        "endSample": 16384
+      },
+      {
+        "id": "mh_expressions_003",
+        "sourceId": "MH_EXPRESSIONS_003",
+        "text": "Wait! Really?",
+        "offset": 1983008,
+        "bytes": 8286,
+        "sha256": "5fed93ff1e87cf37bd3645d4d5ae7319dbf8c86d554ce762284d6c52e0c82a73",
+        "startSample": 0,
+        "endSample": 15019
+      },
+      {
+        "id": "mh_expressions_004",
+        "sourceId": "MH_EXPRESSIONS_004",
+        "text": "That's amazing!",
+        "offset": 1991296,
+        "bytes": 8286,
+        "sha256": "fdeb1289538569de76eeeb55179ab41d3ee0064c6644d0327273f0da5d6d60d0",
+        "startSample": 0,
+        "endSample": 15360
+      },
+      {
+        "id": "mh_expressions_005",
+        "sourceId": "MH_EXPRESSIONS_005",
+        "text": "Oh, that's interesting.",
+        "offset": 1999584,
+        "bytes": 11358,
+        "sha256": "44798237cfb6458feb9b048f316b6e4f36d3be9e4176faa032121f0a36b5380e",
+        "startSample": 0,
+        "endSample": 21846
+      },
+      {
+        "id": "mh_expressions_006",
+        "sourceId": "MH_EXPRESSIONS_006",
+        "text": "Well, of course.",
+        "offset": 2010944,
+        "bytes": 9310,
+        "sha256": "714bee25b58972008b1b7aef552395ee3f11af5027de8943df5fe52fc1cf0a76",
+        "startSample": 0,
+        "endSample": 17067
+      },
+      {
+        "id": "mh_expressions_007",
+        "sourceId": "MH_EXPRESSIONS_007",
+        "text": "Good morning.",
+        "offset": 2020256,
+        "bytes": 9310,
+        "sha256": "7a518571e9622e03af80b719bd12b5c1efa6487bd06bbeecd09743c592138b2d",
+        "startSample": 0,
+        "endSample": 17067
+      },
+      {
+        "id": "mh_expressions_008",
+        "sourceId": "MH_EXPRESSIONS_008",
+        "text": "Just a little longer.",
+        "offset": 2029568,
+        "bytes": 12382,
+        "sha256": "65870379e002a7ab85aec8060a0bce0c1575ca9888a939b930e8675c3ba50bcf",
+        "startSample": 0,
+        "endSample": 23211
+      },
+      {
+        "id": "mh_expressions_009",
+        "sourceId": "MH_EXPRESSIONS_009",
+        "text": "Listen carefully.",
+        "offset": 2041952,
+        "bytes": 9310,
+        "sha256": "35170eb6d887b74b7b0175fe2768d3dccbaea4d390437e301437919a7c8a27d9",
+        "startSample": 0,
+        "endSample": 18091
+      },
+      {
+        "id": "mh_expressions_010",
+        "sourceId": "MH_EXPRESSIONS_010",
+        "text": "This is important.",
+        "offset": 2051264,
+        "bytes": 10334,
+        "sha256": "623365d3a81bc0df4b0eebe4d250195955e90197d8190c70d0c3440e64eb829c",
+        "startSample": 0,
+        "endSample": 19456
+      },
+      {
+        "id": "mh_expressions_011",
+        "sourceId": "MH_EXPRESSIONS_011",
+        "text": "Tell me more about that.",
+        "offset": 2061600,
+        "bytes": 10334,
+        "sha256": "d9790dc6956abdaf9938bea12b6a12c0b4e33ecebbc08eb69fdcf8640bae52a7",
+        "startSample": 0,
+        "endSample": 20139
+      },
+      {
+        "id": "mh_expressions_012",
+        "sourceId": "MH_EXPRESSIONS_012",
+        "text": "Oh, really?",
+        "offset": 2071936,
+        "bytes": 8286,
+        "sha256": "dea31476c9d3360f3eedff2ff55704f98692d0bb48000fe67711aa6844e88afc",
+        "startSample": 0,
+        "endSample": 14336
+      },
+      {
+        "id": "mh_expressions_013",
+        "sourceId": "MH_EXPRESSIONS_013",
+        "text": "That's unfortunate.",
+        "offset": 2080224,
+        "bytes": 11358,
+        "sha256": "62521128c903f599b8217c24c0be53dde2b589bb1a1e93ee5ee3ea5fb6780660",
+        "startSample": 0,
+        "endSample": 21163
+      },
+      {
+        "id": "mh_expressions_014",
+        "sourceId": "MH_EXPRESSIONS_014",
+        "text": "Please stop immediately.",
+        "offset": 2091584,
+        "bytes": 11358,
+        "sha256": "17e8f26d4ead6091194fd5749dec36c7caa21cd74d9147462b83dc439ab5e73d",
+        "startSample": 0,
+        "endSample": 21163
+      },
+      {
+        "id": "mh_expressions_015",
+        "sourceId": "MH_EXPRESSIONS_015",
+        "text": "Attention. Action required.",
+        "offset": 2102944,
+        "bytes": 15454,
+        "sha256": "c87a3168999b75e5602da927722d6c73a04c0d5ffd77414799b8011edbac205b",
+        "startSample": 0,
+        "endSample": 29355
+      },
+      {
+        "id": "n_0",
+        "sourceId": "MH_NUM_NUMBERS_0",
+        "text": "Zero",
+        "offset": 2118400,
+        "bytes": 5214,
+        "sha256": "703a4414e37a1b952c6bdb70c21c960ba039057c2fd8025dd9aaf7c183fc8031",
+        "startSample": 52,
+        "endSample": 8255
+      },
+      {
+        "id": "n_1",
+        "sourceId": "MH_NUM_NUMBERS_1",
+        "text": "One",
+        "offset": 2123616,
+        "bytes": 4190,
+        "sha256": "71d8415b9c7044a911dab76e9a9b574f140372c9c0fa45c8fb616239f034881d",
+        "startSample": 51,
+        "endSample": 6544
+      },
+      {
+        "id": "n_2",
+        "sourceId": "MH_NUM_NUMBERS_2",
+        "text": "Two",
+        "offset": 2127808,
+        "bytes": 4190,
+        "sha256": "bf633360966f905406b5156f2267c170b021642f01a98cc260a982f61a10524b",
+        "startSample": 67,
+        "endSample": 6949
+      },
+      {
+        "id": "n_3",
+        "sourceId": "MH_NUM_NUMBERS_3",
+        "text": "Three",
+        "offset": 2132000,
+        "bytes": 4190,
+        "sha256": "1db81c5e80ef97f02020987638dd27544b420c531eb5302a29ee48adf9cee7d2",
+        "startSample": 90,
+        "endSample": 7615
+      },
+      {
+        "id": "n_4",
+        "sourceId": "MH_NUM_NUMBERS_4",
+        "text": "Four",
+        "offset": 2136192,
+        "bytes": 4190,
+        "sha256": "9cb5bae6b0425aeb839ff81e6129ebab3b1098de7ee8529a693632b74cab6890",
+        "startSample": 70,
+        "endSample": 7074
+      },
+      {
+        "id": "n_5",
+        "sourceId": "MH_NUM_NUMBERS_5",
+        "text": "Five",
+        "offset": 2140384,
+        "bytes": 4190,
+        "sha256": "279e7a5128baee240505b1a9c7908961c2471987e458ff9afaebad2d833fb645",
+        "startSample": 84,
+        "endSample": 7660
+      },
+      {
+        "id": "n_6",
+        "sourceId": "MH_NUM_NUMBERS_6",
+        "text": "Six",
+        "offset": 2144576,
+        "bytes": 4190,
+        "sha256": "10bcc740be528335d43c901cf79151751b5ee9098bad4b84630a9f9ac0f37856",
+        "startSample": 59,
+        "endSample": 7298
+      },
+      {
+        "id": "n_7",
+        "sourceId": "MH_NUM_NUMBERS_7",
+        "text": "Seven",
+        "offset": 2148768,
+        "bytes": 4190,
+        "sha256": "4fafb580399c3c0feb4810fa7c3c830f6022a76cda8149083f95d51f67796f04",
+        "startSample": 56,
+        "endSample": 8075
+      },
+      {
+        "id": "n_8",
+        "sourceId": "MH_NUM_NUMBERS_8",
+        "text": "Eight",
+        "offset": 2152960,
+        "bytes": 4190,
+        "sha256": "f225c0a5db844962a7e74c541585fae003f42201524cb67c494b7df764af4821",
+        "startSample": 61,
+        "endSample": 6606
+      },
+      {
+        "id": "n_9",
+        "sourceId": "MH_NUM_NUMBERS_9",
+        "text": "Nine",
+        "offset": 2157152,
+        "bytes": 4190,
+        "sha256": "49b346f3195b0ca75c8788cee51b670d599bb34addc6d9dff913639cf00dfec5",
+        "startSample": 49,
+        "endSample": 7482
+      },
+      {
+        "id": "n_10",
+        "sourceId": "MH_NUM_NUMBERS_10",
+        "text": "Ten",
+        "offset": 2161344,
+        "bytes": 4190,
+        "sha256": "bcf30a4a1bbde548ff61400835c50062f4ea4aefdba5dc2921de2644b51ee36c",
+        "startSample": 71,
+        "endSample": 7024
+      },
+      {
+        "id": "n_11",
+        "sourceId": "MH_NUM_NUMBERS_11",
+        "text": "Eleven",
+        "offset": 2165536,
+        "bytes": 5214,
+        "sha256": "4081d4b0de1b6e48178b9dc44f8a5cacd834e1d32636638cce37fa498e6c2d36",
+        "startSample": 49,
+        "endSample": 8366
+      },
+      {
+        "id": "n_12",
+        "sourceId": "MH_NUM_NUMBERS_12",
+        "text": "Twelve",
+        "offset": 2170752,
+        "bytes": 4190,
+        "sha256": "7cd7aabc4d3f823eabf45e4ec271ed0cea55a875dd2fdaa6b79a89fdd961afe7",
+        "startSample": 69,
+        "endSample": 7456
+      },
+      {
+        "id": "n_13",
+        "sourceId": "MH_NUM_NUMBERS_13",
+        "text": "Thirteen",
+        "offset": 2174944,
+        "bytes": 5214,
+        "sha256": "b0a2597ef3f449382f476ad02ff95ffebada9c2fbfee57b11063232798423782",
+        "startSample": 70,
+        "endSample": 9922
+      },
+      {
+        "id": "n_14",
+        "sourceId": "MH_NUM_NUMBERS_14",
+        "text": "Fourteen",
+        "offset": 2180160,
+        "bytes": 5214,
+        "sha256": "12d864f99476d4297f29c2a6f6b4d4a5b9901985de0b8288a43098180441555b",
+        "startSample": 68,
+        "endSample": 10057
+      },
+      {
+        "id": "n_15",
+        "sourceId": "MH_NUM_NUMBERS_15",
+        "text": "Fifteen",
+        "offset": 2185376,
+        "bytes": 5214,
+        "sha256": "c4251133b13172061cdc7839729b596dadea6a800ee112b969ae6f5b4c937ae1",
+        "startSample": 84,
+        "endSample": 9988
+      },
+      {
+        "id": "n_16",
+        "sourceId": "MH_NUM_NUMBERS_16",
+        "text": "Sixteen",
+        "offset": 2190592,
+        "bytes": 6238,
+        "sha256": "d7f2ec530c66c7bd1f19fe76a181b6dbe5504404b27767e594268ecd0ac1e284",
+        "startSample": 51,
+        "endSample": 10397
+      },
+      {
+        "id": "n_17",
+        "sourceId": "MH_NUM_NUMBERS_17",
+        "text": "Seventeen",
+        "offset": 2196832,
+        "bytes": 6238,
+        "sha256": "aaba7d63f7c02aea81e0cb289fe95ceb9d7ae2073ca9348d43439b04f450cc5f",
+        "startSample": 54,
+        "endSample": 11139
+      },
+      {
+        "id": "n_18",
+        "sourceId": "MH_NUM_NUMBERS_18",
+        "text": "Eighteen",
+        "offset": 2203072,
+        "bytes": 5214,
+        "sha256": "63e96bb42bd1908e795ce085d2780907c6056b3543f8c88b685db15f3eb78766",
+        "startSample": 50,
+        "endSample": 8513
+      },
+      {
+        "id": "n_19",
+        "sourceId": "MH_NUM_NUMBERS_19",
+        "text": "Nineteen",
+        "offset": 2208288,
+        "bytes": 6238,
+        "sha256": "574245e9d8480b945f3d3b3f816dcd5a17b010c7a7ae057c0fea57d2a45d1d2a",
+        "startSample": 64,
+        "endSample": 10224
+      },
+      {
+        "id": "n_20",
+        "sourceId": "MH_NUM_NUMBERS_20",
+        "text": "Twenty",
+        "offset": 2214528,
+        "bytes": 5214,
+        "sha256": "9afaa86399c52735bbc9bb00d0bcf0b2265e79beeb64cadecb26adaf8076f633",
+        "startSample": 48,
+        "endSample": 9522
+      },
+      {
+        "id": "n_30",
+        "sourceId": "MH_NUM_NUMBERS_30",
+        "text": "Thirty",
+        "offset": 2219744,
+        "bytes": 5214,
+        "sha256": "241865a03274c13cb90d1da9e27ac14648bef40ef76925c91ff773d6455f261a",
+        "startSample": 48,
+        "endSample": 8181
+      },
+      {
+        "id": "n_40",
+        "sourceId": "MH_NUM_NUMBERS_40",
+        "text": "Forty",
+        "offset": 2224960,
+        "bytes": 5214,
+        "sha256": "9d0d2d3cf37f755d2999c7fc54f2c1686a4262d04f718ed4f11a1fc856724b58",
+        "startSample": 63,
+        "endSample": 8680
+      },
+      {
+        "id": "n_50",
+        "sourceId": "MH_NUM_NUMBERS_50",
+        "text": "Fifty",
+        "offset": 2230176,
+        "bytes": 5214,
+        "sha256": "eb29790f1ad142dc898c2a54f5d9db0a8214eb872e2c2473a8d1ea20a23d116e",
+        "startSample": 60,
+        "endSample": 9408
+      },
+      {
+        "id": "n_60",
+        "sourceId": "MH_NUM_NUMBERS_60",
+        "text": "Sixty",
+        "offset": 2235392,
+        "bytes": 5214,
+        "sha256": "b4da7db10a6dacbe7315a1a4d5f65b22f5aff55217b6eec443f8b366a5ebf42f",
+        "startSample": 89,
+        "endSample": 9594
+      },
+      {
+        "id": "n_70",
+        "sourceId": "MH_NUM_NUMBERS_70",
+        "text": "Seventy",
+        "offset": 2240608,
+        "bytes": 6238,
+        "sha256": "c6f8e27c62439583481c4afdd98701a65e9f12995ae6c822d411029cc8d65717",
+        "startSample": 69,
+        "endSample": 10406
+      },
+      {
+        "id": "n_80",
+        "sourceId": "MH_NUM_NUMBERS_80",
+        "text": "Eighty",
+        "offset": 2246848,
+        "bytes": 4190,
+        "sha256": "4e1b6eb0474597294de94940eb83255965181e73373a66f77aa9ea08c71c4770",
+        "startSample": 49,
+        "endSample": 7261
+      },
+      {
+        "id": "n_90",
+        "sourceId": "MH_NUM_NUMBERS_90",
+        "text": "Ninety",
+        "offset": 2251040,
+        "bytes": 5214,
+        "sha256": "ca9c9383a8f064aef695ec61e839929a2a6eddeba116edfe3283e68106b29631",
+        "startSample": 49,
+        "endSample": 9613
+      },
+      {
+        "id": "n_100",
+        "sourceId": "MH_NUM_MULTIPLIERS_HUNDRED",
+        "text": "Hundred",
+        "offset": 2256256,
+        "bytes": 5214,
+        "sha256": "f80f35849229db8f43f80d08b02ac862f4f7d4017c5898ad6dce4df5b464c58c",
+        "startSample": 53,
+        "endSample": 8764
+      },
+      {
+        "id": "n_1000",
+        "sourceId": "MH_NUM_MULTIPLIERS_THOUSAND",
+        "text": "Thousand",
+        "offset": 2261472,
+        "bytes": 5214,
+        "sha256": "7b00ce502841dcfba7773d56d18882caf3abe8bb5c2fb44e5c8e2f85e6e8ffba",
+        "startSample": 65,
+        "endSample": 9699
+      },
+      {
+        "id": "n_1000000",
+        "sourceId": "MH_NUM_MULTIPLIERS_MILLION",
+        "text": "Million",
+        "offset": 2266688,
+        "bytes": 5214,
+        "sha256": "d7fa8e9daec9b30ad9382a79399061ee64e031f1610f906a94b4a6656081d615",
+        "startSample": 60,
+        "endSample": 8538
+      },
+      {
+        "id": "num_point",
+        "sourceId": "MH_NUM_OPERATORS_POINT",
+        "text": "Point",
+        "offset": 2271904,
+        "bytes": 4190,
+        "sha256": "b472c9810bb73db968cb5b166a083b5852ca06f403791b9fd978992919ff79e2",
+        "startSample": 80,
+        "endSample": 7708
+      },
+      {
+        "id": "num_minus",
+        "sourceId": "MH_NUM_OPERATORS_MINUS",
+        "text": "Minus",
+        "offset": 2276096,
+        "bytes": 5214,
+        "sha256": "bbb138c2f365a8929f0b5bb27b75a75c784cfba534e51e6a9b7340f3c0da320b",
+        "startSample": 52,
+        "endSample": 9163
+      },
+      {
+        "id": "num_plus",
+        "sourceId": "MH_NUM_OPERATORS_PLUS",
+        "text": "Plus",
+        "offset": 2281312,
+        "bytes": 4190,
+        "sha256": "0ce88fc524f0c7b23d3e0c8c807ad4cdae3e74b8bad0a79b7eaa59bc212cb71e",
+        "startSample": 82,
+        "endSample": 7459
+      },
+      {
+        "id": "unit_bpm",
+        "sourceId": "MH_NUM_UNITS_BPM",
+        "text": "Beats per minute",
+        "offset": 2285504,
+        "bytes": 7262,
+        "sha256": "3e674a81f9d83d34eeaf2957a3717f4f7835789d24dfd9229eeecfa5637bfcd1",
+        "startSample": 49,
+        "endSample": 13866
+      },
+      {
+        "id": "unit_brpm",
+        "sourceId": "MH_NUM_UNITS_BRPM",
+        "text": "Breaths per minute",
+        "offset": 2292768,
+        "bytes": 7262,
+        "sha256": "85e936d89f731db202d29a8433ded5d21bf90aefaa3fc669cbcf97bbbcfdfe62",
+        "startSample": 49,
+        "endSample": 13541
+      },
+      {
+        "id": "unit_ms",
+        "sourceId": "MH_NUM_UNITS_MS",
+        "text": "Milliseconds",
+        "offset": 2300032,
+        "bytes": 7262,
+        "sha256": "54e1ee23d3556985f3fda14975e06913968aa4ec80524d1eb2f545fd6b493d2f",
+        "startSample": 53,
+        "endSample": 13412
+      },
+      {
+        "id": "unit_celsius",
+        "sourceId": "MH_NUM_UNITS_CELSIUS",
+        "text": "Degrees Celsius",
+        "offset": 2307296,
+        "bytes": 8286,
+        "sha256": "e2fe8b7e40a46fd93ca79987ef84e43841ea81d10419e53b3b9bea9274d2d820",
+        "startSample": 49,
+        "endSample": 15950
+      },
+      {
+        "id": "unit_fahrenheit",
+        "sourceId": "MH_NUM_UNITS_FAHRENHEIT",
+        "text": "Degrees Fahrenheit",
+        "offset": 2315584,
+        "bytes": 9310,
+        "sha256": "b353d911a48bf8a0c06ae19419a26fecae83da80c50d33dd1f2024bcde178b9d",
+        "startSample": 48,
+        "endSample": 17170
+      },
+      {
+        "id": "unit_percent",
+        "sourceId": "MH_NUM_UNITS_PERCENT",
+        "text": "Percent",
+        "offset": 2324896,
+        "bytes": 5214,
+        "sha256": "12a2574dfb7bb31a1280a046b84fea5b42c2cd549e0004c20ad25ce87afb8d59",
+        "startSample": 50,
+        "endSample": 8617
+      },
+      {
+        "id": "unit_metres",
+        "sourceId": "MH_NUM_UNITS_METRES",
+        "text": "Metres",
+        "offset": 2330112,
+        "bytes": 5214,
+        "sha256": "589c1504b4f2f88b4ef864b4550cbf3c3312b62e84cf8ab1b275dacb5f3a353f",
+        "startSample": 62,
+        "endSample": 8944
+      },
+      {
+        "id": "unit_centimetres",
+        "sourceId": "MH_NUM_UNITS_CENTIMETRES",
+        "text": "Centimetres",
+        "offset": 2335328,
+        "bytes": 7262,
+        "sha256": "5011440872f9875879017464cdbc8f7abd8ff6cf83a99755728b9175ba00d836",
+        "startSample": 62,
+        "endSample": 12396
+      },
+      {
+        "id": "unit_millimetres",
+        "sourceId": "MH_NUM_UNITS_MILLIMETRES",
+        "text": "Millimetres",
+        "offset": 2342592,
+        "bytes": 6238,
+        "sha256": "bb9c2a8a2c134dd95dd8c5ef04592512edb3decd2c56dc0b03ec80ab98a90896",
+        "startSample": 49,
+        "endSample": 12048
+      },
+      {
+        "id": "unit_kilometres",
+        "sourceId": "MH_NUM_UNITS_KILOMETRES",
+        "text": "Kilometres",
+        "offset": 2348832,
+        "bytes": 6238,
+        "sha256": "f64195bf462fed3ecc4f8315ca3d68d99b2b4113ce55a323928594a2b97df455",
+        "startSample": 52,
+        "endSample": 11530
+      },
+      {
+        "id": "unit_seconds",
+        "sourceId": "MH_NUM_UNITS_SECONDS",
+        "text": "Seconds",
+        "offset": 2355072,
+        "bytes": 5214,
+        "sha256": "f7e74e0b75d1084e2b1228577a3bb029a921f507178ea4fb1869a9be5283ba73",
+        "startSample": 54,
+        "endSample": 9028
+      },
+      {
+        "id": "unit_minutes",
+        "sourceId": "MH_NUM_UNITS_MINUTES",
+        "text": "Minutes",
+        "offset": 2360288,
+        "bytes": 5214,
+        "sha256": "f9d04947117df761b4f18ed802ceb8371c25c3d14d515615818c8e239a464be5",
+        "startSample": 49,
+        "endSample": 8524
+      },
+      {
+        "id": "unit_hours",
+        "sourceId": "MH_NUM_UNITS_HOURS",
+        "text": "Hours",
+        "offset": 2365504,
+        "bytes": 5214,
+        "sha256": "ec5edfa99734b80dfb318dd64b029100ca701f1a192245532ddb7ef21ed6c78b",
+        "startSample": 48,
+        "endSample": 8610
+      },
+      {
+        "id": "unit_degrees",
+        "sourceId": "MH_NUM_UNITS_DEGREES",
+        "text": "Degrees",
+        "offset": 2370720,
+        "bytes": 5214,
+        "sha256": "ab659cf49345493ef9c7151a47f40002b746c374c954f9e4cb849dfd3da25ddf",
+        "startSample": 62,
+        "endSample": 9622
+      },
+      {
+        "id": "unit_volts",
+        "sourceId": "MH_NUM_UNITS_VOLTS",
+        "text": "Volts",
+        "offset": 2375936,
+        "bytes": 5214,
+        "sha256": "26b0e956b1137c0ed207b3f971b6d5c71bf82052a4aa89019b52acd9e6c027c1",
+        "startSample": 55,
+        "endSample": 8714
+      },
+      {
+        "id": "intro_heart_rate",
+        "sourceId": "MH_NUM_INTRODUCTIONS_HEART_RATE",
+        "text": "Your heart rate is",
+        "offset": 2381152,
+        "bytes": 8286,
+        "sha256": "5f08984fc14953e4a5a5421ecd8f881b52d037f427ec7616e215808d570d88fe",
+        "startSample": 100,
+        "endSample": 16083
+      },
+      {
+        "id": "intro_hrv",
+        "sourceId": "MH_NUM_INTRODUCTIONS_HRV",
+        "text": "Your heart rate variability is",
+        "offset": 2389440,
+        "bytes": 14430,
+        "sha256": "9e9e15ab68fbc387f0d2217811a28716eabb970964714cd990867c23d08ddb38",
+        "startSample": 74,
+        "endSample": 26629
+      },
+      {
+        "id": "intro_breathing_rate",
+        "sourceId": "MH_NUM_INTRODUCTIONS_BREATHING_RATE",
+        "text": "Your breathing rate is",
+        "offset": 2403872,
+        "bytes": 10334,
+        "sha256": "fef0b05f84ae78ccc72ddc23acd40e0d75b6fb257ce957062e7570c8d2bbe351",
+        "startSample": 119,
+        "endSample": 19538
+      },
+      {
+        "id": "intro_temperature",
+        "sourceId": "MH_NUM_INTRODUCTIONS_TEMPERATURE",
+        "text": "Your temperature reading is",
+        "offset": 2414208,
+        "bytes": 11358,
+        "sha256": "15cc42ab9ec6a1226d0c45ae3e228f0374e067092de53c871ab53618ffc1061d",
+        "startSample": 52,
+        "endSample": 21902
+      },
+      {
+        "id": "intro_battery",
+        "sourceId": "MH_NUM_INTRODUCTIONS_BATTERY",
+        "text": "Your battery level is",
+        "offset": 2425568,
+        "bytes": 10334,
+        "sha256": "f897c888312d82e92f2f508f50d65384649a3c8d159e6dccca61ea9f84fc68aa",
+        "startSample": 64,
+        "endSample": 18493
+      },
+      {
+        "id": "intro_distance",
+        "sourceId": "MH_NUM_INTRODUCTIONS_DISTANCE",
+        "text": "The estimated distance is",
+        "offset": 2435904,
+        "bytes": 12382,
+        "sha256": "6472d77eea85037a097720bd96571bdb86c98dccb00ccbf383e26bbcaefc78ab",
+        "startSample": 72,
+        "endSample": 23924
+      },
+      {
+        "id": "intro_result",
+        "sourceId": "MH_NUM_INTRODUCTIONS_RESULT",
+        "text": "The result is",
+        "offset": 2448288,
+        "bytes": 7262,
+        "sha256": "3e50f462151239a02da5c4918aee7362bf076910e1decc54d150301d7b41fbfa",
+        "startSample": 53,
+        "endSample": 12718
+      },
+      {
+        "id": "intro_time_remaining",
+        "sourceId": "MH_NUM_INTRODUCTIONS_TIME_REMAINING",
+        "text": "Time remaining",
+        "offset": 2455552,
+        "bytes": 7262,
+        "sha256": "5e638c57bdb9302fdff2be4cf75674b7b7d23f8907df08b0b5fad41a5f873979",
+        "startSample": 63,
+        "endSample": 13561
+      },
+      {
+        "id": "intro_current_time",
+        "sourceId": "MH_NUM_INTRODUCTIONS_CURRENT_TIME",
+        "text": "The current time is",
+        "offset": 2462816,
+        "bytes": 9310,
+        "sha256": "9544c8c32e3757299de22882de773033b3913a6bf7f1b9ce81d60b59f72900c3",
+        "startSample": 48,
+        "endSample": 16446
+      },
+      {
+        "id": "intro_posture_angle",
+        "sourceId": "MH_NUM_INTRODUCTIONS_POSTURE_ANGLE",
+        "text": "Your posture angle is",
+        "offset": 2472128,
+        "bytes": 10334,
+        "sha256": "b84590091349dec1dec770d684a91f314cf4ec867498ee1705cb8b01e3a7efd4",
+        "startSample": 53,
+        "endSample": 19917
+      }
+    ]
+  }
+}

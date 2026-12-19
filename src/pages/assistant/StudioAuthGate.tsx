@@ -28,7 +28,8 @@ export default function StudioAuthGate({ children }: { children?: ReactNode }) {
       }
       if (active) { setState('allowed'); setBackendState('connecting'); setBackendError(''); setAccountId(user.uid); }
       try {
-        const result = await checkSupabaseConnection() as { account?: { account_status?: string } };
+        const result = await checkSupabaseConnection() as { account?: { account_status?: string; firebase_uid?: string } };
+        if (result.account?.firebase_uid !== user.uid) throw Error('The backend could not confirm the signed-in account.');
         if (active && currentEvent === authEvent) setBackendState(result.account?.account_status === 'active' ? 'ready' : 'restricted');
       } catch (reason) {
         if (!active || currentEvent !== authEvent) return;

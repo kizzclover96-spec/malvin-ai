@@ -1,3 +1,4 @@
+import { studioEvidence } from '../../../studio/capabilities';
 import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { FlaskConical, Mic, Play, Send, Volume2 } from 'lucide-react';
 import { playSequence } from '../../../studio/audio';
@@ -114,7 +115,7 @@ export default function TestPanel({ config, clips, accountId }: PanelProps) {
       if (output.engineOutput?.matched) lastIntent.current = output.engineOutput.matched;
       const usage = output.cloudUsage;
       const replySource = usage ? `Cloud · ${usage.model ?? 'AI'} · ${usage.vins} Cloud Vins used · ${usage.remaining} remaining`
-        : output.engineOutput?.matched ? 'Local engine' : `Local · ${output.code ?? output.layer}`;
+        : output.engineOutput?.matched ? 'Browser commands' : output.layer === 'local_reasoning' ? 'Desktop reasoning' : `Browser · ${output.code ?? output.layer}`;
       setLines(current => [...current, { id: nextId.current++, role: 'assistant', text: output.reply, source: replySource, engine: output.engineOutput }]);
       if (autoSpeak) speak(output.reply, output.engineOutput);
     } finally { setBusy(false); }
@@ -157,7 +158,7 @@ export default function TestPanel({ config, clips, accountId }: PanelProps) {
 
   return (
     <>
-      <Card title="Test your assistant" icon={<FlaskConical size={18} />} subtitle="Try a conversation. Offline speech requires an installed compatible engine; selected recordings accompany transfers.">
+      <Card title="Test your assistant" icon={<FlaskConical size={18} />} subtitle={studioEvidence.preview}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#F5F8FC] px-4 py-3">
           <div>
             <div className="text-[0.88rem] font-semibold">Spoken replies</div>

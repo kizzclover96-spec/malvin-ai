@@ -1,4 +1,5 @@
 import { authenticatedUser, callRpc } from '../_shared/rpc.ts';
+import { validNeuralFrame } from '../_shared/neuralframe.ts';
 import { corsHeaders, fail, requirePost } from '../_shared/http.ts';
 import { validIntelligenceManifest } from '../_shared/intelligence-manifest.ts';
 
@@ -18,7 +19,7 @@ type Resource = Obj & { offset: number; size: number; sha256: string };
 type ExportManifest = Obj & {
   assistantId: string;
   resources: Resource[];
-  voiceManifest: { responses: Obj[] };
+  voiceManifest: { responses: Obj[]; external?:unknown };
   optional: { audioOut: boolean };
 };
 function validResource(r: unknown): r is Resource {
@@ -38,12 +39,19 @@ function validManifest(m: unknown, modeId: string): m is ExportManifest {
   if (!exact(m, ['format','formatVersion','packageVersion','createdAt','assistantId','aleXIdentity','requires','optional','voiceManifest','assistant','extensions','resources','resourceAudit'])) return false;
   if (m.format !== 'anthony-package' || m.formatVersion !== 1 || !uuid(m.assistantId) || typeof m.packageVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(m.packageVersion) || typeof m.createdAt !== 'string' || !Number.isFinite(Date.parse(m.createdAt))) return false;
   const identity = m.aleXIdentity; const assistant = m.assistant; const requires = m.requires; const optional = m.optional; const voice = m.voiceManifest; const ext = m.extensions;
+  const externalVoice = isObj(voice) ? voice.external : undefined;
   if (!exact(identity,['aleXId','ownerAccount','neuralSpine','smartphoneAuthorizationStatus','configurationVersion','packageSchemaVersion','createdAt','lastConfigurationUpdateAt','installationStatus','installedAt','lifecycleStatus']) || identity.aleXId !== m.assistantId) return false;
   if (!exact(identity.ownerAccount,['id','environment','associationStatus']) || typeof identity.ownerAccount.id !== 'string' || !/^dev-[0-9a-f-]{36}$/i.test(identity.ownerAccount.id) || identity.ownerAccount.environment !== 'development' || identity.ownerAccount.associationStatus !== 'development_unverified') return false;
   if (!exact(identity.neuralSpine,['deviceId','associationStatus']) || !(identity.neuralSpine.deviceId === null || uuid(identity.neuralSpine.deviceId)) || (identity.neuralSpine.deviceId !== null && identity.neuralSpine.associationStatus !== 'associated')) return false;
   if (!exact(requires,['protocol','minFirmware','hardware','capabilities']) || requires.protocol !== 1 || typeof requires.minFirmware !== 'string' || !/^\d+\.\d+\.\d+$/.test(requires.minFirmware) || !isArray(requires.hardware) || requires.hardware.length !== 1 || requires.hardware[0] !== 'neuralspine-s3-n16r8' || !isArray(requires.capabilities) || requires.capabilities.some((v) => typeof v !== 'string')) return false;
   if (!exact(optional,['audioOut']) || typeof optional.audioOut !== 'boolean') return false;
-  if (!exact(voice,['version','responses']) || !Number.isInteger(voice.version) || !isArray(voice.responses)) return false;
+  if (!(exact(voice,['version','responses'])||exact(voice,['version','responses','external'])) || !Number.isInteger(voice.version) || !isArray(voice.responses)) return false;
+  if(externalVoice!==undefined){
+    const ref=externalVoice;
+    if(!exact(ref,['id','version','sha256','bytes'])||!isObj(assistant)||!isObj(assistant.voice)||ref.id!==assistant.voice.packId||ref.version!==assistant.voice.packVersion||
+      typeof ref.sha256!=='string'||!/^[a-f0-9]{64}$/.test(ref.sha256)||!Number.isSafeInteger(ref.bytes)||Number(ref.bytes)<48||Number(ref.bytes)>6*1024*1024||
+      !isArray(m.resources)||m.resources.length||voice.responses.length)return false;
+  }
   if (!exact(assistant,['name','wakeWord','personality','style','speed','voice','language','owner','role','intelligence','intelligenceModeId','intelligenceModeVersion','capabilities','intents','rules','connected'])) return false;
   if (assistant.intelligenceModeId !== modeId || assistant.intelligence !== modeEngine[modeId] || typeof assistant.intelligenceModeVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(assistant.intelligenceModeVersion) || typeof assistant.name !== 'string' || !assistant.name.trim() || assistant.name.length > 24 || typeof assistant.wakeWord !== 'string' || !assistant.wakeWord.trim() || typeof assistant.language !== 'string' || typeof assistant.personality !== 'string' || typeof assistant.style !== 'string' || !Number.isFinite(assistant.speed)) return false;
   if (!exact(assistant.voice,['gender','type','packId','packVersion']) || typeof assistant.voice.packId !== 'string' || !assistant.voice.packId || typeof assistant.voice.packVersion !== 'string' || !/^\d+\.\d+\.\d+$/.test(assistant.voice.packVersion)) return false;
@@ -54,8 +62,9 @@ function validManifest(m: unknown, modeId: string): m is ExportManifest {
   if (!['basic','advanced','connected'].includes(String(assistant.intelligence)) || !isArray(assistant.capabilities) || !isArray(assistant.intents) || !isArray(assistant.rules)) return false;
   if (assistant.intents.some((x) => !isObj(x) || !['id','group','label','enabled','phrases','responses'].every((k) => k in x) || Object.keys(x).some((k) => !['id','group','label','enabled','phrases','responses','requires','unavailable','action','capability','locked'].includes(k)) || typeof x.id !== 'string' || typeof x.group !== 'string' || typeof x.label !== 'string' || typeof x.enabled !== 'boolean' || !isArray(x.phrases) || x.phrases.some((v) => typeof v !== 'string') || !isArray(x.responses) || x.responses.some((v) => typeof v !== 'string') || ('requires' in x && (!isArray(x.requires) || x.requires.some((v) => typeof v !== 'string'))) || ('action' in x && !exact(x.action,['type']) && !exact(x.action,['type','value'])) || ('action' in x && isObj(x.action) && (!['haptics','led','status','sensors'].includes(String(x.action.type)) || ('value' in x.action && !['on','off'].includes(String(x.action.value))))))) return false;
   if (assistant.rules.some((x) => !exact(x,['id','name','enabled','sensor','op','value','action','param','cooldownSec']))) return false;
-  const legacyExtensionKeys = ['configurationVersion','vinPolicyVersion','vinAccounting','deviceControl','requiredVoiceResponseIds','privacy','memoryActivation','operationalPolicy','configurationSync','emergency'];
+  const legacyExtensionKeys = ['configurationVersion','vinPolicyVersion','vinAccounting','deviceControl','requiredVoiceResponseIds','privacy','memoryActivation','operationalPolicy','configurationSync','emergency',...(isObj(ext)&&Object.hasOwn(ext,'neuralFrame')?['neuralFrame']:[])];
   if (!isObj(ext) || !(exact(ext, legacyExtensionKeys) || exact(ext, [...legacyExtensionKeys, 'intelligenceManifest'])) || !noMssFields(m)) return false;
+  if(Object.hasOwn(ext,'neuralFrame')&&!validNeuralFrame(ext.neuralFrame))return false;
   if ('intelligenceManifest' in ext && !validIntelligenceManifest(ext.intelligenceManifest, modeId)) return false;
   if (ext.configurationVersion !== 2 || !Number.isSafeInteger(ext.vinPolicyVersion) || !exact(ext.operationalPolicy,['version','storageDestinations','informationRetrieval','processingDestinations','connectionRules','modeRouting','modeIndependentSmartphoneServices','privacy','fallback','memory','operationEnvelope','smartphoneResources','operations']) || !exact(ext.configurationSync,['version','transport','direction','encryptedAuthenticatedChannelRequired','bondingAloneProvesOwnership','ownershipProof','configurationFields','compatibility','interruption','updateBehavior','ownershipChange','identityLifecycle','emergencyAssignments']) || !exact(ext.emergency,['schemaVersion','enabled','vinExempt','modeIndependent','connectivityPolicy','logicalDestinations','executionDestination','readinessStates','statusValues','operationTypes','operationPermissions','operationEnvelope','safeguards','operationStatuses','verbalActivationExamples','phraseRecognitionGuaranteed','localFallback'])) return false;
   if (!exact(ext.vinAccounting,['policyVersion','modeId','localBenchmarkVins','localEnforcement','localOperationVins','cloudAllowanceIncluded']) || ext.vinAccounting.modeId !== modeId || ext.vinAccounting.cloudAllowanceIncluded !== false) return false;
@@ -63,10 +72,10 @@ function validManifest(m: unknown, modeId: string): m is ExportManifest {
   if (!exact(ext.privacy,['analyticsConsent']) || !['unset','granted','denied'].includes(String(ext.privacy.analyticsConsent))) return false;
   if (!exact(ext.memoryActivation,['conversationMemoryIncluded','state','requiredGates']) || !isArray(ext.memoryActivation.requiredGates)) return false;
   if (!isArray(ext.requiredVoiceResponseIds) || !isObj(ext.operationalPolicy) || !isObj(ext.configurationSync) || !isObj(ext.emergency)) return false;
-  if (!isArray(m.resources) || !isArray(m.resourceAudit) || m.resources.length > 256 || m.resourceAudit.length > 256) return false;
+  if (!isArray(m.resources) || !isArray(m.resourceAudit) || m.resources.length > 512 || m.resourceAudit.length > 512) return false;
   if (!m.resources.every(validResource)) return false;
   const responses = voice.responses;
-  if (!responses.every((r): r is Obj => exact(r,['id','file','format']) && typeof r.id === 'string' && typeof r.file === 'string' && (r.format === 'mp3' || r.format === 'pcm_s16le') && r.file === `${r.id}.${r.format === 'mp3' ? 'mp3' : 'pcm'}`)) return false;
+  if (!responses.every((r): r is Obj => exact(r,['id','file','format']) && typeof r.id === 'string' && typeof r.file === 'string' && (r.format === 'mp3' || r.format === 'pcm_s16le' || r.format === 'adpcm_ima_wav') && r.file === `${r.id}.${r.format === 'mp3' ? 'mp3' : r.format === 'adpcm_ima_wav' ? 'wav' : 'pcm'}`)) return false;
   if (!m.resourceAudit.every((r): r is Obj => exact(r,['id','destination','status','container','sizeBytes','detail']) && typeof r.id === 'string' && typeof r.detail === 'string')) return false;
   if (new Set(m.resourceAudit.map((r) => r.id)).size !== m.resourceAudit.length || m.resourceAudit.some((r) => !['NeuralSpine','Smartphone app','Malvin backend','None'].includes(String(r.destination)) || !['included','partial','missing','planned','gated','excluded'].includes(String(r.status)) || !['ANTP manifest','ANTP audio data','app-provided resource','none'].includes(String(r.container)) || !(r.sizeBytes === null || (Number.isSafeInteger(r.sizeBytes) && Number(r.sizeBytes) >= 0)))) return false;
   if (assistant.connected !== null || identity.smartphoneAuthorizationStatus !== 'not_authorized' || typeof identity.configurationVersion !== 'number' || identity.packageSchemaVersion !== 1) return false;
@@ -80,7 +89,7 @@ function validManifest(m: unknown, modeId: string): m is ExportManifest {
   const responseIds = new Set(responses.map((r) => r.id)); const resourceIds = new Set(resources.map((r) => r.id));
   if (responseIds.size !== responses.length || resourceIds.size !== resources.length || responses.length !== resources.length || responses.some((r) => !resourceIds.has(r.id))) return false;
   if (resources.some((r) => r.voicePackId !== packId || !Number.isInteger(r.rate) || Number(r.rate) < 8000 || Number(r.rate) > 48000 || r.channels !== 1 || r.bits !== 16 || !responseIds.has(r.id))) return false;
-  if (!isArray(ext.requiredVoiceResponseIds) || new Set(ext.requiredVoiceResponseIds).size !== ext.requiredVoiceResponseIds.length || ext.requiredVoiceResponseIds.some((id) => typeof id !== 'string' || !responseIds.has(id))) return false;
+  if (!isArray(ext.requiredVoiceResponseIds) || new Set(ext.requiredVoiceResponseIds).size !== ext.requiredVoiceResponseIds.length || ext.requiredVoiceResponseIds.some((id) => typeof id !== 'string' || (!externalVoice&&!responseIds.has(id)))) return false;
   if (resources.some((r) => { const response = responses.find((item) => item.id === r.id); return !response || response.format !== r.format; })) return false;
   return true;
 }
@@ -136,7 +145,7 @@ Deno.serve(async (request) => {
       if (actualResourceHash !== range.resource.sha256) throw Object.assign(new Error('A packaged voice resource failed integrity validation.'), { status: 400, code: 'RESOURCE_INTEGRITY_FAILED' });
       cursor = pad4(range.end);
     }
-    if (cursor !== dataLength || resources.length !== manifest.voiceManifest.responses.length || manifest.optional.audioOut !== (resources.length > 0)) throw Object.assign(new Error('Package resources do not match the declared manifest.'), { status: 400, code: 'RESOURCE_MANIFEST_MISMATCH' });
+    if (cursor !== dataLength || resources.length !== manifest.voiceManifest.responses.length || manifest.optional.audioOut !== (resources.length > 0||!!manifest.voiceManifest.external)) throw Object.assign(new Error('Package resources do not match the declared manifest.'), { status: 400, code: 'RESOURCE_MANIFEST_MISMATCH' });
 
     const session = await callRpc(request, 'mss_resolve_session') as { sessionId: string };
     const modeAuthorization = await callRpc(request, 'mss_authorize_mode', { p_mode_id: modeId, p_session_id: session.sessionId, p_scope: 'export' });

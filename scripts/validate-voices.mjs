@@ -1,6 +1,8 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { decodePack } from '../src/voice-scripts/pcmPack.ts';
+import { decodeAdpcmPack } from '../src/voice-scripts/adpcmPack.ts';
 
 const root = new URL('../src/voices/', import.meta.url);
 const rootPath = fileURLToPath(root);
@@ -18,6 +20,7 @@ for (const response of manifest.responses) {
 const entries = await readdir(rootPath, { withFileTypes: true });
 const folders = entries.filter((entry) => entry.isDirectory() && entry.name.endsWith('-Voice'));
 let complete = 0;
+const production = process.env.MALVIN_VOICE_VALIDATION === 'production';
 
 function mp3Header(buffer) {
   for (let i = 0; i + 4 <= buffer.length; i++) {
@@ -49,6 +52,35 @@ for (const folder of folders) {
   if (metadata && ['language', 'accent', 'description'].some((key) => typeof metadata[key] !== 'string' || !metadata[key].trim())) issues.push('language, accent, and description must be non-empty strings');
 
   const names = await readdir(dir);
+
+  if (production && (metadata?.developmentOnly || metadata?.adpcm || metadata?.pcm)) {
+    if (
+      issues.length ||
+      metadata.developmentOnly !== true ||
+      metadata.commercialRedistribution !== false ||
+      names.some(name => /\.mp3$/i.test(name))
+    ) {
+      throw new Error('Invalid excluded development voice pack: ' + folder.name);
+    }
+
+    console.log(folder.name + ': excluded from production');
+    continue;
+  }
+  if(metadata?.adpcm){
+    if(issues.length||metadata.developmentOnly!==true||metadata.commercialRedistribution!==false||names.some(n=>/\.mp3$/i.test(n)))throw Error('Invalid development ADPCM pack');
+    const raw=await readFile(join(dir,'audio.adpcm'));
+    const clips=await decodeAdpcmPack(metadata.adpcm,requiredResponses.map(r=>r.id),Uint8Array.from(raw).buffer);
+    console.log(folder.name+': '+clips.length+' verified compressed local clips');complete++;continue;
+  }
+  if (metadata?.pcm) {
+    if (issues.length || metadata.developmentOnly !== true || metadata.commercialRedistribution !== false ||
+        names.some(n=>/\.mp3$/i.test(n))) throw Error('Invalid development PCM pack '+folder.name);
+    const raw = await readFile(join(dir,'audio.pcm'));
+    const clips = await decodePack(metadata.pcm,requiredResponses.map(r=>r.id),Uint8Array.from(raw).buffer);
+    console.log(folder.name+': '+clips.length+' verified local-only PCM clips');
+    complete++;
+    continue;
+  }
   const expectedFiles = new Set(manifest.responses.map((response) => response.file.toLowerCase()));
   const extras = names.filter((name) => name.toLowerCase().endsWith('.mp3') && !expectedFiles.has(name.toLowerCase()));
   const invalidExtras = extras.filter((name) => !extraId.test(name));
@@ -86,3 +118,5 @@ for (const folder of folders) {
   else { complete++; console.log(`${folder.name}: valid (${metadata.version})`); }
 }
 console.log(`${complete} complete voice pack(s) available.`);
+// Supplemental references/models are independent of functional-pack completeness.
+await import('./validate-voice-assets.mjs');

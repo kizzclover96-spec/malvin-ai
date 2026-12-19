@@ -353,7 +353,9 @@
   },
   "voices": {
     "source": "src/voices/*-Voice",
-    "folders": [],
+    "folders": [
+      "sophie-Voice"
+    ],
     "completenessAuthority": "scripts/validate-voices.mjs",
     "unifiedDynamicIdentityApproved": false
   },

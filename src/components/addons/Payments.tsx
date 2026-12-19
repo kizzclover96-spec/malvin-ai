@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import { auth, db } from "../../firebase";
 import { ref, onValue } from "firebase/database";
 
-const pointsVariantId = import.meta.env.VITE_LEMONSQUEEZY_POINTS_VARIANT_ID;
 
 const Payments = ({ userBrand }: { userBrand: any }) => {
     const [balance, setBalance] = useState(0.00);
@@ -52,19 +51,7 @@ const Payments = ({ userBrand }: { userBrand: any }) => {
     }, [userId]);
 
     // Clean checkout pipeline routing
-    const handleDirectFunding = () => {
-        if (!userId) return;
-        if (!pointsVariantId) {
-            console.error("Missing VITE_LEMONSQUEEZY_POINTS_VARIANT_ID config.");
-            return;
-        }
-
-        // Dynamic metadata parsing configuration
-        const checkoutUrl = `https://malvin.lemonsqueezy.com/checkout/buy/${pointsVariantId}?embed=0&checkout[custom][user_id]=${userId}`;
-        
-        // Using isolated target routing instead of window.location.href
-        window.open(checkoutUrl, "_blank", "noopener,noreferrer");
-    };
+    const handleDirectFunding = () => { window.alert('Purchases are temporarily unavailable during beta.'); };
 
     if (!userId) {
         return (

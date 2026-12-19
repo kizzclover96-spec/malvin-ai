@@ -89,7 +89,13 @@ export function useFaceScan(onPhase: (phase: FaceScanPhase) => void, evaluationE
     notify('camera_initialization'); setMhvMessage('Requesting camera permission…');
     try {
       if (!navigator.mediaDevices?.getUserMedia) throw new Error('Camera access requires HTTPS or localhost and a supported browser.');
-      if (document.permissionsPolicy && !document.permissionsPolicy.allowsFeature('camera')) throw new Error('This page or embedding frame blocks camera access. Open Studio directly on localhost or HTTPS.');
+      if ('permissionsPolicy' in document) {
+        const policy = document.permissionsPolicy;
+        if (policy && typeof policy === 'object' && 'allowsFeature' in policy &&
+            typeof policy.allowsFeature === 'function' && !policy.allowsFeature('camera')) {
+          throw new Error('This page or embedding frame blocks camera access. Open Studio directly on localhost or HTTPS.');
+        }
+      }
       const capture = navigator.mediaDevices.getUserMedia({ audio: false, video: true });
       // A late permission result after cancel/timeout must never leave a track live.
       void capture.then(stream => { if (cameraRun !== cameraRunRef.current) stream.getTracks().forEach(track => track.stop()); }, () => {});

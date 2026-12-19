@@ -1,3 +1,4 @@
+import { studioEvidence } from '../../../studio/capabilities';
 import { useState } from 'react';
 import { Plus, ShieldCheck, Trash2, User } from 'lucide-react';
 import { defaultProfile, newId } from '../../../studio/defaults';
@@ -79,10 +80,11 @@ export default function ProfilePanel({ config, update, resetAll }: PanelProps) {
         </div>
       </Card>
 
-      <Card title="How Ale-X uses your profile" icon={<ShieldCheck size={18} />} subtitle="Saved details are available to Ale-X in both offline and connected modes.">
+      <Card title="How Ale-X uses your profile" icon={<ShieldCheck size={18} />} subtitle="Your profile and your conversation memory are separate.">
         <div className="space-y-4">
           <p className="text-[0.82rem] leading-relaxed text-[rgba(11,18,32,0.6)]">
-            Profile details are stored in this browser, copied into the device package for offline use, and sent to the configured assistant service when you use Connected mode.
+            Your browser stores these details. Saved fields support offline lookups in the NeuralSpine package. The phone’s AIM projection excludes your profile. Authorized Spindle 0.3 cloud replies can use shared fields. Account preference sync excludes the profile.
+            <br />Private conversation memory stays on your phone. Required checks · {studioEvidence.memory}.
           </p>
           <div className="flex flex-wrap gap-3 border-t border-[rgba(11,18,32,0.07)] pt-4">
             <Button variant="danger" onClick={() => update((c) => ({ ...c, profile: defaultProfile() }))}>Clear my profile</Button>

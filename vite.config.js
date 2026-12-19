@@ -41,7 +41,16 @@ function recognitionAssets() {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), recognitionAssets()],
+  plugins: [react(), tailwindcss(), recognitionAssets(), {
+    name: 'studio-local-edge-only',
+    apply: 'serve',
+    configResolved(config) {
+      // The local router validates the Firebase token. This marker is not a credential.
+      config.env.VITE_SUPABASE_URL = 'http://127.0.0.1:3101'
+      config.env.VITE_SUPABASE_PUBLISHABLE_KEY = 'local-browser-routing'
+      delete config.env.VITE_SUPABASE_ANON_KEY
+    },
+  }],
   resolve: {
     alias: {
       react: path.resolve('./node_modules/react'),
@@ -52,10 +61,9 @@ export default defineConfig({
     },
   },
   server: {
-    proxy: {
-      // Anthony assistant backend (see assistant-server/). Dev only.
-      '/api/assistant': { target: 'http://localhost:3002', changeOrigin: true },
-    },
+    host: 'localhost',
+    port: 5173,
+    strictPort: true,
   },
   build: {
     commonjsOptions: {

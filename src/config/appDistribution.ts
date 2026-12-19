@@ -10,7 +10,7 @@
 // Once the Play Store listing is live: flip MODE to 'play-store' below.
 // Every place that imports ANDROID_INSTALL_URL switches over automatically —
 // no need to hunt through components.
-export const MODE: 'direct-apk' | 'play-store' = 'direct-apk';
+export const MODE = 'unavailable' as 'direct-apk' | 'play-store' | 'unavailable';
 
 export const ANDROID_PACKAGE_ID = 'com.malvinaibeta.agent';
 
@@ -23,7 +23,7 @@ export const ANDROID_APK_URL = '/downloads/Malvin-Beta.apk';
 export const ANDROID_PLAY_STORE_URL = `https://play.google.com/store/apps/details?id=${ANDROID_PACKAGE_ID}`;
 
 export const ANDROID_INSTALL_URL =
-  MODE === 'direct-apk' ? ANDROID_APK_URL : ANDROID_PLAY_STORE_URL;
+  MODE === 'unavailable' ? '' : MODE === 'direct-apk' ? ANDROID_APK_URL : ANDROID_PLAY_STORE_URL;
 
 // TODO: replace with the real App Store numeric id once MalvinAI ships on iOS.
 export const IOS_STORE_URL = 'https://apps.apple.com/app/id0000000000';

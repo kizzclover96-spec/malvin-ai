@@ -139,6 +139,9 @@ const ProductCard: React.FC<{
         duration: 0.25,
       }}
       onClick={onClick}
+      role={onClick ? 'button' : undefined}
+      tabIndex={onClick ? 0 : undefined}
+      onKeyDown={event => { if (onClick && ['Enter', ' '].includes(event.key)) { event.preventDefault(); onClick(); } }}
       style={{
         position: 'relative',
         background: '#fff',
@@ -266,8 +269,7 @@ const ProductCard: React.FC<{
             fontWeight: 700,
           }}
         >
-          Explore
-          <ArrowRight size={14} />
+          {onClick && <>Explore <ArrowRight size={14} /></>}
         </div>
       </div>
     </motion.div>
@@ -458,14 +460,14 @@ const SystemVisual: React.FC = () => {
 
       {[
         {
-          name: 'RELOOP',
+          name: 'ALE-X',
           label: 'PRODUCT',
           x: '20%',
           y: '22%',
           color: T.blue,
         },
         {
-          name: 'FUTURE',
+          name: 'MVE',
           label: 'PRODUCT',
           x: '80%',
           y: '22%',
@@ -645,20 +647,20 @@ const About: React.FC<AboutProps> = ({
 
   const products = [
     {
-      name: 'Reloop',
-      type: 'CONSUMER PRODUCT',
+      name: 'Ale-X',
+      type: 'DISTRIBUTED AI',
       description:
-        'A simple marketplace experience designed around making buying and selling pre-owned items easier, more accessible, and more social.',
-      status: 'LIVE',
+        'Ale-X coordinates local reasoning, speech and knowledge across compatible devices. Advanced modes are restricted.',
+      status: 'BASIC SETUP',
       icon: Globe2,
       accent: T.blue,
     },
     {
-      name: 'More to come',
+      name: 'NeuralSpine',
       type: 'MALVIN LABS',
       description:
-        'Malvin is building a growing family of products across different problems, audiences, and experiences.',
-      status: 'BUILDING',
+        'An external wearable designed to sense movement and deliver haptic and light feedback. Physical validation is pending.',
+      status: 'PROTOTYPE',
       icon: Sparkles,
       accent: T.cyan,
     },
@@ -906,7 +908,7 @@ const About: React.FC<AboutProps> = ({
                 <br />
 
                 <WordReveal
-                  text="the products."
+                  text="connected intelligence."
                   delay={0.35}
                   style={{
                     color: T.blue,
@@ -924,11 +926,7 @@ const About: React.FC<AboutProps> = ({
                   marginBottom: 0,
                 }}
               >
-                Malvin is a technology enterprise building
-                and powering digital products. Each product
-                has its own purpose, audience, and identity —
-                while sharing the technology and thinking
-                behind it.
+                Malvin is the parent technology company developing Ale-X, NeuralSpine and Malvin Visual Embodiment. Our goal is a personal AI system that can work across devices and remain useful offline.
               </p>
 
               <div
@@ -1091,9 +1089,7 @@ const About: React.FC<AboutProps> = ({
             >
               <ProductCard
                 {...product}
-                onClick={() =>
-                  onExploreProduct?.(product.name)
-                }
+                onClick={onExploreProduct && (() => onExploreProduct(product.name))}
               />
             </Reveal>
           ))}
@@ -1448,9 +1444,7 @@ const About: React.FC<AboutProps> = ({
                 fontSize: '0.95rem',
               }}
             >
-              Malvin is designed to grow with every product
-              we create. Reloop is one beginning. The
-              ecosystem will continue to evolve.
+              We’re developing Ale-X Live as an experimental way to interact with Ale-X. Its visual service is still under development.
             </p>
           </div>
         </section>

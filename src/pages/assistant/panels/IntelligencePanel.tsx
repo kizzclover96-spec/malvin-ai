@@ -8,7 +8,9 @@ import { INTELLIGENCE_MODES, INTELLIGENCE_MODE_VERSION, legacyModeFor, VIN_POLIC
 import { buildAnalyticsReport, summarizeLocalUsage, type UsageSummary } from '../../../studio/usage';
 import { acceptMssAgreement, authorizeMssMode, beginMssTotpSetup, cancelMavVerification, getMavStatus, getMavVerificationStatus, getMssPolicyDocument, getMyVinUsage, mssAction, requestMssEligibilityReview, startMavVerification, submitProductAnalytics, SUPABASE_CONFIGURED, updateAnalyticsConsent, verifyMssTotp, type MavSessionResult, type MavStatus, type MssClearance, type MssPolicyDocument, type MssRequirement } from '../../../studio/supabase';
 import { auth } from '../../../studio/firebase-auth';
-import { checkSupabaseConnection } from '../../../studio/supabase';
+import { modeEvidence, studioEvidence } from '../../../studio/capabilities';
+import { canReport } from '../../../studio/accountPreferences';
+import { checkCloudConfiguration } from '../../../studio/supabase';
 import { getMssPresentationPolicy, getMssRequirementStatus, MSS_PRESENTATION_POLICY_VERSION, type MssRequirementStatus } from '../../../studio/security/mss-presentation-policy';
 import MhvWorkflow from './MhvWorkflow';
 import { getMpcAgreement } from '../../../studio/security/mpc';
@@ -25,7 +27,7 @@ const statusLabel: Record<MssRequirementStatus, string> = {
 const localVinsForMode = (summary: UsageSummary, id: typeof INTELLIGENCE_MODES[number]['id']) =>
   id === 'spindle_0_3' ? summary.localVins : summary.localByMode[id] ?? 0;
 
-export default function IntelligencePanel({ config, update, accountId }: PanelProps) {
+export default function IntelligencePanel({ config, update, accountId, backendReady, confirmedConsent, setConfirmedConsent, retrySync }: PanelProps) {
   const popupRequests = useRef(new AbortController());
   const clearanceRequest = useRef<Promise<void> | null>(null);
   const [health, setHealth] = useState<string | null>(null);
@@ -60,6 +62,8 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
   const [mpcAccepted, setMpcAccepted] = useState(false);
   const [mpcBusy, setMpcBusy] = useState(false);
   const activeMode = INTELLIGENCE_MODES.find((mode) => mode.id === config.intelligenceModeId) ?? INTELLIGENCE_MODES[0];
+  const [comparison, setComparison] = useState('');
+  const inspected = INTELLIGENCE_MODES.find(mode => mode.id === comparison) ?? activeMode;
 
   const setRule = (id: string, patch: Partial<Rule>) =>
     update((c) => ({ ...c, rules: c.rules.map((r) => (r.id === id ? { ...r, ...patch } : r)) }));
@@ -68,8 +72,7 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
     setChecking(true);
     setHealth(null);
     try {
-      await checkSupabaseConnection();
-      setHealth('The authenticated Supabase cloud service is reachable.');
+      setHealth(await checkCloudConfiguration(accountId));
     } catch (error) {
       setHealth(error instanceof Error ? error.message : 'The authenticated cloud service could not be reached.');
     } finally {
@@ -81,17 +84,20 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
     const refresh = () => setUsage(summarizeLocalUsage(undefined, accountId));
     refresh();
     window.addEventListener('alex:usage-updated', refresh);
-    if (config.intelligenceModeId === 'spindle_0_3' && SUPABASE_CONFIGURED) {
+    let active = true;
+    if (backendReady && SUPABASE_CONFIGURED) {
       void getMyVinUsage().then((result) => {
+        if (!active) return;
         setServerUsage({ cloudVins: result.usage.cloudVins, cloudAllowance: result.usage.cloudAllowance, cloudRemaining: result.usage.cloudRemaining, syncStatus: result.syncStatus });
         setUsageStatus(result.syncStatus);
       }).catch((error: unknown) => {
+        if (!active) return;
         setServerUsage(null);
         setUsageStatus(error instanceof Error ? error.message : 'Cloud usage is not available until the account service is connected.');
       });
     }
-    return () => window.removeEventListener('alex:usage-updated', refresh);
-  }, [config.intelligenceModeId]);
+    return () => { active = false; window.removeEventListener('alex:usage-updated', refresh); };
+  }, [config.intelligenceModeId, backendReady, accountId]);
 
   const selectMode = (id: typeof config.intelligenceModeId) => {
     update((c) => ({ ...c, intelligenceModeId: id, intelligenceModeVersion: INTELLIGENCE_MODE_VERSION, intelligence: legacyModeFor(id), vinPolicyVersion: VIN_POLICY_VERSION }));
@@ -126,6 +132,7 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
       if (item.action === 'email') {
         const user = auth.currentUser;
         if (!user || user.isAnonymous || !user.email) throw new Error('Sign in with an email account before verifying your address.');
+        if (user.emailVerified) { await refreshEmailStatus(); return; }
         const { sendEmailVerification } = await import('firebase/auth');
         await sendEmailVerification(user); setEmailSent(true); return;
       }
@@ -230,7 +237,11 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
     const updatedAt = new Date().toISOString();
     update((c) => ({ ...c, analyticsConsent: { status, updatedAt } }));
     try {
-      if (SUPABASE_CONFIGURED) await updateAnalyticsConsent(status);
+      setConfirmedConsent(null);
+      if (!backendReady) throw Error('Account offline.');
+      const receipt = await updateAnalyticsConsent(status, accountId);
+      if (receipt.status !== status) throw Error('Missing consent confirmation.');
+      setConfirmedConsent(status);
       setUsageStatus(status === 'granted' ? 'Analytics consent saved. Only aggregate usage metrics can be uploaded.' : 'Analytics sharing is off. Local functionality and private memory are unchanged.');
     } catch (error) {
       setUsageStatus(error instanceof Error ? `${error.message} Your local choice is saved; nothing will upload until the server confirms consent.` : 'Your local choice is saved; server consent could not be confirmed.');
@@ -238,10 +249,10 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
   };
 
   const syncAnalytics = async () => {
-    if (config.analyticsConsent.status !== 'granted') return;
+    if (!backendReady || !canReport(config.analyticsConsent.status, confirmedConsent)) return;
     setConsentBusy(true);
     try {
-      await submitProductAnalytics(buildAnalyticsReport(usage, `local-${usage.period}-v${config.vinPolicyVersion}`));
+      await submitProductAnalytics(accountId, buildAnalyticsReport(usage, `local-${usage.period}-v${config.vinPolicyVersion}`));
       setUsageStatus('Aggregate usage report synced.');
     } catch (error) {
       setUsageStatus(error instanceof Error ? error.message : 'Analytics sync did not complete. It can be retried later.');
@@ -286,12 +297,35 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
               <p className="mt-2 text-[0.76rem] font-medium text-[#2459B8]">{m.connectivity}</p>
               {m.localBenchmark > 0 && <p className="mt-2 text-[0.78rem] font-semibold">{m.localBenchmark.toLocaleString()} Local Vin monthly benchmark · analytics only</p>}
               {m.cloudAllowance > 0 && <p className="mt-2 text-[0.78rem] font-semibold">{m.cloudAllowance.toLocaleString()} Cloud Vins initial monthly allowance</p>}
-              <div className="mt-3 space-y-1.5"><p className="text-[0.76rem] font-semibold">Available in this website build</p>{m.available.map((item) => <p key={item} className="text-[0.75rem] text-[rgba(11,18,32,0.62)]">✓ {item}</p>)}{m.planned.length > 0 && <p className="pt-1 text-[0.74rem] text-[rgba(11,18,32,0.48)]">Planned integrations: {m.planned.join(' · ')}</p>}</div>
+              <span className="mt-3 block text-[0.76rem] font-semibold">{m.id === 'basic' ? 'Standalone commands' : 'Extended phone intelligence'}</span>
+              <span className="mt-1 block text-xs text-[#52637A]">{m.id === 'spindle_0_3' ? 'Cloud authorization required' : 'No cloud inference'}</span>
             </button>
           ))}
         </div>
+        <div className="mt-5 border-t border-slate-200 pt-4">
+          <label className="flex flex-wrap items-center gap-3 text-sm font-bold">
+            Compare capabilities · AISDK {studioEvidence.sdk}
+            <select className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-800" aria-label="View capabilities"
+              value={comparison} onChange={event => setComparison(event.target.value)}>
+              <option value="">Current mode · {activeMode.title}</option>
+              {INTELLIGENCE_MODES.filter(mode => mode.id !== activeMode.id).map(mode =>
+                <option key={mode.id} value={mode.id}>{mode.title}</option>)}
+            </select>
+          </label>
+          {inspected !== activeMode && <p className="mt-2 text-xs font-semibold">Viewing {inspected.title}. Your mode remains {activeMode.title}.</p>}
+          <p className="mt-1 text-xs text-slate-600">Account {backendReady ? 'connected' : 'offline'} · Phone resources and physical authorization unverified</p>
+          <div className="mt-3 grid gap-2 sm:grid-cols-2">
+            {modeEvidence(inspected.id, backendReady).map(row => <div key={row.id} className="rounded-xl bg-[#F5F8FC] px-3 py-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2 text-[0.82rem]"><strong>{row.label}</strong><Badge tone="info">{row.state}</Badge></div>
+              <p className="mt-1 text-xs leading-relaxed text-[#52637A]">{row.detail}</p>
+            </div>)}
+          </div>
+          <details className="mt-3 text-xs text-slate-600"><summary className="cursor-pointer">Essential services across all modes</summary>
+            <p className="mt-1">{studioEvidence.phone.join(' · ')}. Each needs its own permissions and compatible hardware.</p>
+          </details>
+        </div>
         {config.intelligenceModeId === 'spindle_0_3' && <div className="mt-4 flex flex-wrap items-center gap-3 rounded-xl bg-[#F5F8FC] p-4">
-          <Button small onClick={check} disabled={checking}>{checking ? 'Checking…' : 'Check secure cloud service'}</Button>
+          <Button small onClick={check} disabled={checking || !backendReady}>{checking ? 'Checking…' : 'Check provider configuration'}</Button>
           {health && <span role="status" className="text-[0.82rem] text-[rgba(11,18,32,0.7)]">{health}</span>}
         </div>}
       </Card>
@@ -301,7 +335,7 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
           {[
             { label: 'Reporting period', value: usage.period === 'unassigned' ? 'Unassigned' : usage.period, detail: usage.reportingStatus === 'estimated_local_clock' ? 'Website clock estimate' : 'Waiting for reliable time' },
             { label: 'Local Vins', value: localVinsForMode(usage, activeMode.id).toLocaleString(), detail: activeMode.localBenchmark ? `${activeMode.localBenchmark.toLocaleString()} benchmark · no limit` : 'Recorded separately from Cloud Vins' },
-            { label: 'Cloud Vins', value: serverUsage ? serverUsage.cloudVins.toLocaleString() : 'Not verified', detail: serverUsage ? `${serverUsage.cloudRemaining.toLocaleString()} remaining of ${serverUsage.cloudAllowance.toLocaleString()}` : 'Cloud usage comes only from the server ledger' },
+            { label: 'Cloud Vins', value: serverUsage ? serverUsage.cloudVins.toLocaleString() : 'Not verified', detail: !activeMode.cloudAllowance ? 'Account usage only. Cloud calls disabled in this mode.' : serverUsage ? `${serverUsage.cloudRemaining.toLocaleString()} remaining of ${serverUsage.cloudAllowance.toLocaleString()}` : 'Cloud usage comes only from the server ledger' },
             { label: 'Combined', value: serverUsage ? (localVinsForMode(usage, activeMode.id) + serverUsage.cloudVins).toLocaleString() : 'Incomplete', detail: serverUsage ? 'Local plus verified Cloud Vins' : 'Waiting for a signed-in account and Supabase sync' },
           ].map((item) => <div key={item.label} className="rounded-xl bg-[#F5F8FC] p-4">
             <p className="text-[0.74rem] font-semibold uppercase tracking-wide text-[rgba(11,18,32,0.52)]">{item.label}</p>
@@ -320,9 +354,11 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
       <Card title="Optional product analytics" icon={<ShieldCheck size={18} />} subtitle="Local usage counters support your own monthly view. This separate choice controls whether aggregate reports are sent to Malvin.">
         <p className="text-[0.83rem] leading-relaxed text-[rgba(11,18,32,0.65)]">Analytics excludes transcripts, microphone audio, personal memories, biometric readings, business records, keystrokes, clipboard data, screenshots, search text, documents and credentials. Withdrawing consent stops future uploads; it does not disable offline features or erase your local usage display.</p>
         <div className="mt-4 flex flex-wrap items-center gap-2">
-          <Badge tone={config.analyticsConsent.status === 'granted' ? 'ok' : config.analyticsConsent.status === 'denied' ? 'neutral' : 'warn'}>Consent: {config.analyticsConsent.status}</Badge>
-          {config.analyticsConsent.status !== 'granted' ? <Button onClick={() => void changeConsent('granted')} disabled={consentBusy}>Allow aggregate analytics</Button> : <Button variant="danger" onClick={() => void changeConsent('denied')} disabled={consentBusy}>Withdraw consent</Button>}
-          {config.analyticsConsent.status === 'granted' && <Button onClick={() => void syncAnalytics()} disabled={consentBusy || !SUPABASE_CONFIGURED}><RefreshCw size={14} />{consentBusy ? 'Syncing…' : 'Sync report'}</Button>}
+          <Badge tone={canReport(config.analyticsConsent.status, confirmedConsent) ? 'ok' : 'neutral'}>Browser · {config.analyticsConsent.status}</Badge>
+          <Badge tone={confirmedConsent === config.analyticsConsent.status ? 'info' : 'warn'}>Account · {confirmedConsent ?? 'unconfirmed'}</Badge>
+          {!canReport(config.analyticsConsent.status, confirmedConsent) && <Button onClick={() => void changeConsent('granted')} disabled={consentBusy}>Allow aggregate analytics</Button>}
+          {(config.analyticsConsent.status !== 'denied' || confirmedConsent !== 'denied') && <Button variant="danger" onClick={() => void changeConsent('denied')} disabled={consentBusy}>{config.analyticsConsent.status === 'denied' ? 'Retry withdrawal' : 'Decline or withdraw'}</Button>}
+          {canReport(config.analyticsConsent.status, confirmedConsent) && <Button onClick={() => void syncAnalytics()} disabled={consentBusy || !backendReady}><RefreshCw size={14} />Sync report</Button>}
         </div>
       </Card>
 
@@ -416,7 +452,7 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
                   <div className="flex items-start justify-between gap-3"><div><h3 className="font-semibold text-[#172A45]">{item.action === 'captcha' ? 'MHV human verification' : item.label}</h3><p className="mt-1 text-[0.76rem] text-[#687B93]">{base?.description ?? 'Additional backend requirement. Its policy details are authoritative.'}</p></div><Badge tone={tone}>{statusLabel[status]}</Badge></div>
                   <Button small className="mt-3" onClick={() => { setActiveRequirementId(null); setMavOpen(false); setMpcDocument(null); }}>Back to security requirements</Button>
                   {item.id === 'captcha' && <MhvWorkflow key={clearanceMode} purpose={`mode:${clearanceMode}`} faceEnabled={localRecognitionDemoEnabled} onReturn={() => { setActiveRequirementId(null); void refreshClearance(clearanceMode); }} />}
-                  {item.id === 'email' && <div className="mt-4 space-y-3"><p className="text-[0.78rem] text-[#52637A]">{emailSent ? 'Verification email sent. Verify it, then refresh authoritative status.' : 'A verified email address is required by Malvin.'}</p><div className="flex flex-wrap gap-2"><Button small variant="primary" onClick={() => void requirementAction(item)}>{emailSent ? 'Resend verification email' : 'Send verification email'}</Button>{emailSent && <Button small onClick={() => void refreshEmailStatus()}>I verified my email</Button>}</div></div>}
+                  {item.id === 'email' && <div className="mt-4 space-y-3"><p className="text-[0.78rem] text-[#52637A]">{emailSent ? 'Verification email sent. Verify it, then refresh authoritative status.' : 'A verified email address is required by Malvin.'}</p><div className="flex flex-wrap gap-2"><Button small variant="primary" onClick={() => void requirementAction(item)}>{emailSent ? 'Resend verification email' : 'Send verification email'}</Button><Button small onClick={() => void refreshEmailStatus()}>I verified my email</Button></div></div>}
                   {item.id === 'eligibility' && <div className="mt-4 space-y-3"><p className="text-[0.78rem] text-[#52637A]">Authoritative account status: <strong>{item.status ?? (clearanceConnection === 'connected' ? 'not reported' : 'unverified')}</strong>. A review request does not itself make an account eligible.</p><Button small disabled={clearanceConnection !== 'connected' || clearanceBusy} onClick={() => void requirementAction(item)}>{item.status === 'pending' ? 'Refresh review status' : 'Request eligibility review'}</Button></div>}
                   {item.id === 'age' && <p className="mt-4 rounded-lg bg-[#F5F8FC] p-3 text-[0.78rem] text-[#43556D]">An approved backend method must verify age {item.minimumAge ?? base?.minimumAge}+ and match the registered legal owner name. The local demonstration remains separate.</p>}
                   {item.id === 'totp' && <div className="mt-4 space-y-2">{clearanceConnection !== 'connected' && <p className="text-[0.78rem] text-[#7A500F]">Authenticator setup and verification require the Malvin backend.</p>}{clearanceConnection === 'connected' && !item.complete && !totpSetup && !item.enrolled && <Button small variant="primary" disabled={clearanceBusy} onClick={() => void requirementAction(item)}>Set up authenticator</Button>}{!item.complete && (totpSetup || item.enrolled) && <div className="flex flex-wrap items-end gap-2">{totpSetup && <div className="w-full rounded-lg bg-[#F5F8FC] p-3"><p className="text-[0.78rem]">{totpSetup.instructions}</p><p className="mt-2 break-all font-mono text-[0.9rem] font-semibold">{totpSetup.secret}</p></div>}<Field label="Six-digit authenticator code"><TextInput inputMode="text" autoComplete="one-time-code" maxLength={24} value={totpCode} onChange={(e) => setTotpCode(e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, '').slice(0, 24))} /></Field><Button small variant="primary" disabled={clearanceConnection !== 'connected' || clearanceBusy || (totpSetup ? !/^\d{6}$/.test(totpCode) : totpCode.length !== 6)} onClick={() => void submitTotp(!item.enrolled || !!totpSetup)}>Verify TOTP</Button>{item.enrolled && !totpSetup && <><Button small disabled={clearanceConnection !== 'connected' || clearanceBusy || totpCode.length !== 6} onClick={() => void beginTotpFactorChange(false)}>Replace factor</Button><Button small disabled={clearanceConnection !== 'connected' || clearanceBusy || totpCode.length < 20} onClick={() => void beginTotpFactorChange(true)}>Recover with code</Button></>}</div>}{recoveryCodes && <div role="status" className="mt-3 rounded-lg border border-[#E8D59A] bg-[#FFF9E8] p-3"><p className="font-semibold text-[#674B11]">Save these one-time recovery codes now. Malvin will not show them again.</p><div className="mt-2 grid grid-cols-2 gap-1 font-mono text-[0.8rem]">{recoveryCodes.map((code) => <span key={code}>{code}</span>)}</div><Button small className="mt-2" onClick={() => setRecoveryCodes(null)}>I saved these codes</Button></div>}</div>}
@@ -427,7 +463,7 @@ export default function IntelligencePanel({ config, update, accountId }: PanelPr
             })}
             {activeRequirementId && <p className="text-[0.72rem] text-[#718096]">Presentation policy {MSS_PRESENTATION_POLICY_VERSION}. Demonstration results never change backend verification state.</p>}
           </div>
-          {!activeRequirementId && <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><p className="text-[0.76rem] text-[#718096]">Presentation policy {MSS_PRESENTATION_POLICY_VERSION} · backend policy {clearance?.policyVersion ?? 'unverified'}.</p><div className="flex gap-2"><Button small onClick={() => void refreshClearance(clearanceMode)} disabled={clearanceBusy}>Refresh checks</Button>{clearance?.authorized && clearanceConnection === 'connected' && <Button small variant="primary" onClick={() => { selectMode(clearanceMode); setClearanceMode(null); }}>Use this mode</Button>}</div></div>}
+          {!activeRequirementId && <div className="mt-5 flex flex-wrap items-center justify-between gap-3"><p className="text-[0.76rem] text-[#718096]">Presentation policy {MSS_PRESENTATION_POLICY_VERSION} · backend policy {clearance?.policyVersion ?? 'unverified'}.</p><div className="flex gap-2"><Button small onClick={() => void refreshClearance(clearanceMode)} disabled={clearanceBusy}>Refresh checks</Button>{clearance?.authorized && clearanceConnection === 'connected' && <Button small variant="primary" onClick={() => { selectMode(clearanceMode); retrySync(); setClearanceMode(null); }}>Use this mode</Button>}</div></div>}
         </section>
       </div>}
       {mpcDocument && <div className="fixed inset-0 z-[95] flex items-center justify-center bg-[#0B1220]/70 p-3 sm:p-6">

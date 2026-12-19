@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { WorkspaceEntry } from '../../alex-workspace/Workspace';
 import { Link, useNavigate } from 'react-router-dom';
 import { signOut as firebaseSignOut } from 'firebase/auth';
 import {
-  Bot, Cpu, FlaskConical, LayoutDashboard, LogOut, Mic, Rocket, Sparkles, User,
+  Bot, Cpu, FlaskConical, LayoutDashboard, Link2, LogOut, Mic, Rocket, Sparkles, User,
 } from 'lucide-react';
 import { defaultConfig } from '../../studio/defaults';
 import {
@@ -17,10 +18,12 @@ import HardwarePanel from './panels/HardwarePanel';
 import VoicePanel from './panels/VoicePanel';
 import TestPanel from './panels/TestPanel';
 import DeployPanel from './panels/DeployPanel';
+import ConnectPanel from './panels/ConnectPanel';
 import type { PanelProps, TabId } from './panels/types';
 import { loadBundledVoiceClips } from '../../voice-scripts/registry';
 import { auth } from '../../studio/firebase-auth';
-import { saveAccountConfiguration, authorizeMssMode } from '../../studio/supabase';
+import { preferenceKey, preferencesFor, applyPreferences, type SavedPreferences } from '../../studio/accountPreferences';
+import { saveAccountConfiguration, authorizeMssMode, loadAccountPreferences } from '../../studio/supabase';
 import { clearLocalUsage } from '../../studio/usage';
 
 const TABS: { id: TabId; label: string; description: string; icon: typeof User }[] = [
@@ -32,6 +35,7 @@ const TABS: { id: TabId; label: string; description: string; icon: typeof User }
   { id: 'voice', label: 'Voice & speech', description: 'Choose and preview a developer voice pack.', icon: Mic },
   { id: 'test', label: 'Preview & test', description: 'Try commands and hear sample responses.', icon: FlaskConical },
   { id: 'deploy', label: 'Transfer centre', description: 'Review and send Ale-X to your NeuralSpine.', icon: Rocket },
+  { id: 'connect', label: 'Malvin Connect', description: 'Connect this Ale-X identity to supported Malvin applications.', icon: Link2 },
 ];
 
 export default function AssistantStudio({ accountId = 'local-demo', developmentPreview = false, backendState, backendError = '' }: { accountId?: string; developmentPreview?: boolean; backendState?: 'connecting' | 'ready' | 'error' | 'restricted'; backendError?: string }) {
@@ -49,40 +53,97 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
     return () => clearTimeout(timer);
   }, [config, accountId]);
 
-  // Check clearance once per mode or explicit retry. Edits alone cannot retry a denial.
+  const backendReady = !developmentPreview && backendState === 'ready';
+  const [confirmedConsent, setConfirmedConsent] = useState<AssistantConfig['analyticsConsent']['status'] | null>(null);
+  const [conflict, setConflict] = useState<SavedPreferences | null>(null);
+  const [loaded, setLoaded] = useState(false);
+  const [persisted, setPersisted] = useState('');
+  const [reload, setReload] = useState(0);
   const [clearedMode, setClearedMode] = useState<string | null>(null);
+  const draftKey = preferenceKey(preferencesFor(config));
+  const retrySync = useCallback(() => {
+    if (loaded) setSyncAttempt(n => n + 1);
+    else setReload(n => n + 1);
+  }, [loaded]);
+
+  // Read before writing. A different browser may have a newer account preference.
+  useEffect(() => {
+    setLoaded(false);
+    setConfirmedConsent(null);
+    setConflict(null);
+    if (!backendReady) {
+      setSyncStatus('Local draft. Account sync is offline.');
+      return;
+    }
+    const controller = new AbortController();
+    setSyncStatus('Checking saved account preferences…');
+    void loadAccountPreferences(accountId, controller.signal).then(({ preferences, decision }) => {
+      if (controller.signal.aborted) return;
+      setConfirmedConsent(decision);
+      setPersisted(preferences ? preferenceKey(preferences) : '');
+      setConflict(preferences);
+      setLoaded(true);
+    }).catch(error => {
+      if (!controller.signal.aborted) setSyncStatus('Local draft. ' + error.message);
+    });
+    return () => controller.abort();
+  }, [accountId, backendReady, reload]);
+
+  const hasConflict = !!conflict && draftKey !== persisted;
+  useEffect(() => {
+    if (conflict && !hasConflict) setConflict(null);
+  }, [conflict, hasConflict]);
+
+  // A grant belongs to one mode. Recheck on an explicit retry, never for every edit.
   useEffect(() => {
     const controller = new AbortController();
     setClearedMode(null);
+    if (!backendReady || !loaded) return;
+    if (hasConflict) { setSyncStatus('Account preferences differ from this draft. Choose which to keep.'); return; }
     setSyncStatus('Local draft. Checking security clearance.');
-    if (!developmentPreview && backendState === 'ready') {
-      void authorizeMssMode(config.intelligenceModeId, controller.signal).then(result => {
-        if (controller.signal.aborted) return;
-        if (result.authorized) setClearedMode(config.intelligenceModeId);
-        else setSyncStatus('Local draft. Complete the selected mode security requirements, then retry sync.');
-      }).catch(error => {
-        if (!controller.signal.aborted) setSyncStatus('Local draft. ' + (error instanceof Error ? error.message : 'Backend unavailable.'));
-      });
-    } else setSyncStatus('Local draft. Account backend is unavailable.');
+    void authorizeMssMode(config.intelligenceModeId, controller.signal).then(result => {
+      if (controller.signal.aborted) return;
+      if (result.authorized && result.modeId === config.intelligenceModeId) setClearedMode(result.modeId);
+      else setSyncStatus('Local draft. Complete security clearance in AI mode, then retry sync.');
+    }).catch(error => {
+      if (!controller.signal.aborted) setSyncStatus('Local draft. ' + error.message);
+    });
     return () => controller.abort();
-  }, [config.intelligenceModeId, developmentPreview, backendState, syncAttempt]);
+  }, [config.intelligenceModeId, backendReady, loaded, hasConflict, syncAttempt]);
 
   useEffect(() => {
-    let current = true;
-    if (clearedMode !== config.intelligenceModeId) return;
+    if (!loaded || !backendReady || hasConflict || clearedMode !== config.intelligenceModeId) return;
+    if (draftKey === persisted) {
+      setSyncStatus('Account preferences match. Personal details remain in this browser.');
+      return;
+    }
+    const controller = new AbortController();
     setSyncStatus('Local draft. Backend save pending.');
     const timer = setTimeout(() => {
-      void saveAccountConfiguration(config).then(() => {
-        if (current) setSyncStatus('Configuration preferences synced. Personal profile and memory stay local.');
+      void saveAccountConfiguration(config, accountId, controller.signal).then(() => {
+        if (!controller.signal.aborted) setPersisted(draftKey);
       }).catch(error => {
-        if (!current) return;
+        if (controller.signal.aborted) return;
         setClearedMode(null);
-        setSyncStatus('Local draft. ' + (error instanceof Error ? error.message : 'Backend save failed.') + ' Retry sync when ready.');
+        setSyncStatus('Local draft. ' + error.message + ' Retry sync when ready.');
       });
     }, 900);
-    return () => { current = false; clearTimeout(timer); };
-  }, [config, clearedMode]);
+    return () => { controller.abort(); clearTimeout(timer); };
+  }, [config, accountId, clearedMode, draftKey, persisted, loaded, backendReady, hasConflict]);
 
+  const restoreAccount = async () => {
+    if (!conflict) return;
+    setSyncStatus('Checking permission for saved preferences…');
+    try {
+      const result = await authorizeMssMode(conflict.intelligenceModeId);
+      if (!result.authorized || result.modeId !== conflict.intelligenceModeId) {
+        setSyncStatus('Complete security clearance for the saved mode first.');
+        return;
+      }
+      setConfig(current => reviseConfig(current, c => applyPreferences(c, conflict)));
+      setConflict(null);
+    } catch { setSyncStatus('Unable to verify the saved mode. Draft preserved.'); }
+  };
 
   useEffect(() => {
     let cancelled = false;
@@ -112,9 +173,10 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
     setDevice(null);
   }, [accountId]);
 
+  const modeCleared = backendReady && loaded && !hasConflict && clearedMode === config.intelligenceModeId;
   const props: PanelProps = useMemo(
-    () => ({ accountId, config, update, markInstalled, clips, setClips, device, setDevice, go: setTab, resetAll }),
-    [accountId, config, update, markInstalled, clips, setClips, device, resetAll],
+    () => ({ accountId, backendReady, modeCleared, confirmedConsent, setConfirmedConsent, retrySync, config, update, markInstalled, clips, setClips, device, setDevice, go: setTab, resetAll }),
+    [accountId, backendReady, modeCleared, confirmedConsent, retrySync, config, update, markInstalled, clips, setClips, device, resetAll],
   );
 
   const signOut = async () => {
@@ -166,10 +228,11 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
       {!developmentPreview && backendState === 'restricted' && <div className="mx-auto max-w-[1280px] px-4 pt-4 sm:px-6"><p role="alert" className="rounded-xl border border-[#E9C9C9] bg-[#FFF4F4] px-4 py-3 text-sm text-[#823838]">This Malvin account is restricted. Local Studio remains available; protected cloud, MSS and administration requests will be denied.</p></div>}
 
       <div className="mx-auto grid max-w-[1440px] gap-5 px-4 py-6 sm:px-6 lg:grid-cols-[252px_minmax(0,1fr)] lg:gap-7">
-        <nav aria-label="Studio sections" className="rounded-[26px] border border-[#E1E9F3] bg-white/90 p-3 shadow-[0_10px_30px_rgba(27,52,87,0.06)] backdrop-blur lg:sticky lg:top-[76px] lg:self-start">
+        <div className="min-w-0 lg:sticky lg:top-[76px] lg:self-start">
+        <nav aria-label="Studio sections" className="rounded-[26px] border border-[#E1E9F3] bg-white/90 p-3 shadow-[0_10px_30px_rgba(27,52,87,0.06)] backdrop-blur">
           <div className="mb-3 hidden rounded-2xl bg-[#F5F8FC] px-3.5 py-3 lg:block">
               <p className="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-[#6D7E95]">Creation centre</p>
-            <p className="mt-1 text-[0.82rem] font-semibold text-[#163B70]">8 setup sections</p>
+            <p className="mt-1 text-[0.82rem] font-semibold text-[#163B70]">{TABS.length} setup sections</p>
           </div>
           <ul className="flex gap-2.5 overflow-x-auto pb-1 lg:flex-col lg:gap-2 lg:overflow-visible lg:pb-0">
             {TABS.map(({ id, label, icon: Icon }, index) => (
@@ -194,12 +257,21 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
             ))}
           </ul>
         </nav>
+          <WorkspaceEntry key={accountId} scope={developmentPreview ? 'preview' : 'account:' + accountId} />
+        </div>
 
         <main className="min-w-0 rounded-[28px] border border-[#E0E9F4] bg-gradient-to-br from-[#F9FBFE] via-[#F1F6FC] to-[#EAF1F9] p-3 shadow-[0_14px_36px_rgba(27,52,87,0.06)] sm:p-5 lg:p-6">
-          <div className="mb-3 text-sm" role="status">{syncStatus} <button type="button" className="underline" onClick={() => setSyncAttempt(value => value + 1)}>Retry sync</button></div>
+          <div className="mb-3 text-sm" role="status">{syncStatus} <button type="button" className="underline" onClick={retrySync}>Retry sync</button></div>
+          {hasConflict && conflict && <div className="mb-4 rounded-xl border border-blue-200 bg-blue-50 p-4 text-sm">
+            Saved mode, role and device preferences differ. This choice never grants device access or changes personal information.
+            <div className="mt-2 flex gap-4 font-semibold text-blue-800">
+              <button onClick={() => void restoreAccount()}>Use saved preferences</button>
+              <button onClick={() => setConflict(null)}>Keep and sync this draft</button>
+            </div>
+          </div>}
           <header className="mb-5 flex items-center justify-between gap-4 rounded-[22px] border border-white/80 bg-white/85 px-4 py-4 shadow-[0_5px_18px_rgba(27,52,87,0.05)] sm:px-6 sm:py-5">
             <div className="min-w-0">
-              <p className="text-[0.68rem] font-bold uppercase tracking-[0.15em] text-[#68809D]">Ale-X creation centre <span className="mx-1.5 text-[#B8C6D7]">/</span> Section {sectionNumber} of 08</p>
+              <p className="text-[0.68rem] font-bold uppercase tracking-[0.15em] text-[#68809D]">Ale-X creation centre <span className="mx-1.5 text-[#B8C6D7]">/</span> Section {sectionNumber} of {String(TABS.length).padStart(2, '0')}</p>
               <h1 className="malvin-display mt-1 text-[1.4rem] font-bold tracking-[-0.025em] text-[#112C50] sm:text-[1.7rem]">{activeSection.label}</h1>
               <p className="mt-1 text-[0.84rem] leading-relaxed text-[#61738A]">{activeSection.description}</p>
             </div>
@@ -216,6 +288,7 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
             {tab === 'voice' && <VoicePanel {...props} />}
             {tab === 'test' && <TestPanel {...props} />}
             {tab === 'deploy' && <DeployPanel {...props} />}
+            {tab === 'connect' && <ConnectPanel {...props} />}
           </div>
         </main>
       </div>

@@ -210,6 +210,7 @@ export interface VoiceClip {
   pcm: ArrayBuffer;
   /** Original compressed mono MP3, retained for the Spine package. */
   mp3?: ArrayBuffer;
+  adpcm?: ArrayBuffer;
 }
 
 export interface ResourceEntry {
@@ -222,7 +223,7 @@ export interface ResourceEntry {
   rate: number;
   channels: 1;
   bits: 16;
-  format: 'pcm_s16le' | 'mp3';
+  format: 'pcm_s16le' | 'mp3' | 'adpcm_ima_wav';
 }
 
 export interface PackageManifest {
@@ -251,7 +252,7 @@ export interface PackageManifest {
     capabilities: CapabilityId[];
   };
   optional: { audioOut: boolean };
-  voiceManifest: { version: number; responses: { id: string; file: string; format: 'mp3' | 'pcm_s16le' }[] };
+  voiceManifest: { version: number; external?: import('../voice-scripts/sharedVoice').VoiceReference; responses: { id: string; file: string; format: 'mp3' | 'pcm_s16le' | 'adpcm_ima_wav' }[] };
   assistant: DeviceAssistant;
   /** Versioned website-to-device contract; current firmware may ignore newer fields. */
   extensions?: {
@@ -266,6 +267,7 @@ export interface PackageManifest {
       cloudAllowanceIncluded: false;
     };
     deviceControl: DeviceControlConfig;
+    neuralFrame?:import('../../supabase/functions/_shared/neuralframe').NeuralFramePreferences;
     requiredVoiceResponseIds: string[];
     privacy: { analyticsConsent: 'unset' | 'granted' | 'denied' };
     memoryActivation: {
@@ -278,6 +280,7 @@ export interface PackageManifest {
     emergency: EmergencyOperationalContract;
     /** Optional for existing ANTP v1 installations; required to request new phone intelligence. */
     intelligenceManifest?: import('../../supabase/functions/_shared/intelligence-manifest').AleXIntelligenceManifest;
+    neuralFrame?:import('../../supabase/functions/_shared/neuralframe').NeuralFramePreferences;
   };
   resources: ResourceEntry[];
   /** Destination catalogue. App resources are referenced, never embedded in ANTP. */

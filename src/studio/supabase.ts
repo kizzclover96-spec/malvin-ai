@@ -2,6 +2,7 @@ import type { AssistantConfig } from './types';
 import type { ChatTurn, ConnectedReply } from './api';
 import type { UsageSummary } from './usage';
 import { rolePack } from '../roles/registry';
+import { preferencesFor, readSnapshot } from './accountPreferences';
 import { parseCloudReply } from './cloudReply';
 
 const supabaseUrl = (import.meta.env?.VITE_SUPABASE_URL as string | undefined)?.replace(/\/+$/, '') ?? '';
@@ -17,7 +18,7 @@ export class SupabaseStudioError extends Error {
   }
 }
 
-async function firebaseToken(required: boolean): Promise<string | null> {
+async function firebaseToken(required: boolean, owner?: string): Promise<string | null> {
   const { auth } = await import('./firebase-auth');
   await auth.authStateReady();
   const user = auth.currentUser;
@@ -25,16 +26,18 @@ async function firebaseToken(required: boolean): Promise<string | null> {
     if (required) throw new SupabaseStudioError(401, 'Sign in to Malvin with a real account to use cloud intelligence and account-synced usage.', 'AUTH_REQUIRED');
     return null;
   }
+  if (owner && owner !== user.uid) throw new SupabaseStudioError(401, 'Account changed. Reopen Studio.', 'AUTH_CHANGED');
   if (user.isAnonymous) throw new SupabaseStudioError(401, 'Sign in to Malvin with a real account to use protected Studio services.', 'AUTH_REQUIRED');
   // Firebase refreshes an expired or near-expiry ID token automatically when
   // getIdToken(false) is called; the current user's token is never cached here.
   const token = await user.getIdToken(false);
+  if (auth.currentUser !== user) throw new SupabaseStudioError(401, 'Session changed.', 'AUTH_CHANGED');
   return token;
 }
 
-async function request(path: string, init: RequestInit = {}, requireUser = true) {
+async function request(path: string, init: RequestInit = {}, requireUser = true, owner?: string) {
   if (!SUPABASE_CONFIGURED) throw new SupabaseStudioError(0, 'Supabase is not configured in this deployment. Local Ale-X features remain available.', 'SUPABASE_NOT_CONFIGURED');
-  const token = await firebaseToken(requireUser);
+  const token = await firebaseToken(requireUser, owner);
   const response = await fetch(`${supabaseUrl}/${path.replace(/^\/+/, '')}`, {
     ...init,
     signal: init.signal ? AbortSignal.any([init.signal, AbortSignal.timeout(20_000)]) : AbortSignal.timeout(20_000),
@@ -50,6 +53,20 @@ async function request(path: string, init: RequestInit = {}, requireUser = true)
     throw new SupabaseStudioError(response.status, typeof payload.message === 'string' ? payload.message : typeof payload.error === 'string' ? payload.error : `Supabase request failed (${response.status}).`, String(payload.code ?? 'SUPABASE_ERROR'));
   }
   return payload;
+}
+
+export async function loadAccountPreferences(accountId: string, signal: AbortSignal) {
+  const data = await request('functions/v1/alex-account-status?view=preferences', { method:'POST', body:'{}', signal }, true, accountId);
+  return readSnapshot(data, accountId, id => rolePack(id)?.manifest.version);
+}
+
+export async function checkCloudConfiguration(accountId: string) {
+  const info = await request('functions/v1/alex-cloud-chat', {
+    method:'POST', body:JSON.stringify({ action:'configuration' }),
+  }, true, accountId);
+  if (info.providerConfigured !== true) return 'Cloud provider unavailable. No inference was requested.';
+  if (info.policyConfigured !== true) return 'No active cloud Vin policy for this provider.';
+  return 'Provider settings and Vin policy present. Inference and eligibility are untested. No Vins spent.';
 }
 
 export async function checkSupabaseConnection() {
@@ -143,25 +160,15 @@ export async function getMyVinUsage(): Promise<{ usage: UsageSummary & { cloudAl
   return await request('functions/v1/alex-vin-usage', { method: 'POST', body: JSON.stringify({}) }, true) as { usage: UsageSummary & { cloudAllowance: number; cloudRemaining: number }; syncStatus: string };
 }
 
-export async function submitProductAnalytics(report: Record<string, unknown>) {
-  return request('functions/v1/alex-submit-analytics', { method: 'POST', body: JSON.stringify(report) }, true);
+export async function submitProductAnalytics(accountId: string, report: Record<string, unknown>) {
+  return request('functions/v1/alex-submit-analytics', { method: 'POST', body: JSON.stringify(report) }, true, accountId);
 }
 
-export async function saveAccountConfiguration(config: AssistantConfig) {
-  // Only service preferences required for account continuity are synced. No profile, memory, voice clips or cloud credentials.
+export async function saveAccountConfiguration(config: AssistantConfig, accountId: string, signal: AbortSignal) {
   return request('functions/v1/alex-save-config', {
-    method: 'POST',
-    body: JSON.stringify({
-      intelligenceModeId: config.intelligenceModeId,
-      intelligenceModeVersion: config.intelligenceModeVersion,
-      assistantId: config.id,
-      roleId: config.role.id,
-      roleVersion: config.role.version,
-      vinPolicyVersion: config.vinPolicyVersion,
-      deviceControl: config.deviceControl,
-      analyticsConsent: config.analyticsConsent.status,
-    }),
-  }, true);
+    method: 'POST', signal,
+    body: JSON.stringify({ ...preferencesFor(config), assistantId: config.id }),
+  }, true, accountId);
 }
 
 export async function chatWithCloud(config: AssistantConfig, messages: ChatTurn[], _sensors: { heart_rate: number | null; spo2: number | null }, signal?: AbortSignal): Promise<ConnectedReply & { usage: { cloudVins: number; remaining: number; policyVersion: number; providerUsage: { model: string; inputTokens: number; outputTokens: number; estimatedCostUsd: number | null } } }> {
@@ -199,6 +206,128 @@ export async function updateAdminVinPolicy(policy: { policyVersion: number; oper
   return request('functions/v1/alex-admin-update-policy', { method: 'POST', body: JSON.stringify(policy) }, true);
 }
 
-export async function updateAnalyticsConsent(status: 'granted' | 'denied') {
-  return request('functions/v1/alex-set-analytics-consent', { method: 'POST', body: JSON.stringify({ status }) }, true);
+export async function updateAnalyticsConsent(status: 'granted' | 'denied', accountId: string) {
+  return request('functions/v1/alex-set-analytics-consent', { method: 'POST', body: JSON.stringify({ status }) }, true, accountId);
+}
+
+export type MalvinApplication = {
+  applicationId: string;
+  displayName: string;
+  logoReference: string;
+  description: string;
+  approvedOrigins: string[];
+  clientRequirements: Record<string, unknown>;
+  supportedRuntimeVersions: string[];
+  policies: Array<{
+    policyVersion: string;
+    approvedCapabilities: Array<{ id: string; name: string; operational: boolean }>;
+    requiredPermissions: string[];
+    supportedIntelligenceModes: string[];
+    offlineCapabilities: Record<string, unknown>;
+    executionRestrictions: Record<string, unknown>;
+    sensitiveConfirmationRequirements: Record<string, unknown>;
+    integrationPolicyDocument: Record<string, unknown>;
+  }>;
+};
+
+export type MalvinConnection = {
+  connectionId: string;
+  referenceId: string;
+  referenceLink: string;
+  connectionName: string;
+  applicationId: string;
+  applicationName: string;
+  logoReference: string;
+  status: string;
+  installationStatus: string;
+  creationDate: string;
+  lastActivity: string | null;
+  expiresAt: string | null;
+  policyVersion: string;
+  grantedPermissions: string[];
+  optionalPermissions: string[];
+  packageGenerationStatus: string;
+  installedPackageVersion: string | null;
+  packageVersion: string | null;
+  packageGeneratedAt: string | null;
+  installedAt: string | null;
+  selectedVoice: string | null;
+  installationLifecycle: string;
+};
+
+export async function getMalvinConnectRegistry(accountId: string) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'registry' }),
+  }, true, accountId) as { applications: MalvinApplication[] };
+}
+
+export async function listMalvinConnections(accountId: string) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'list' }),
+  }, true, accountId) as { connections: MalvinConnection[] };
+}
+
+export async function createMalvinConnection(accountId: string, values: {
+  connectionName: string;
+  applicationId: string;
+  alexId: string;
+  policyVersion: string;
+}) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'create', ...values }),
+  }, true, accountId) as {
+    connectionId: string;
+    referenceLink: string;
+    apiKey: string;
+    apiKeyDisplayOnce: boolean;
+    expiresAt: string;
+  };
+}
+
+export async function rotateMalvinConnection(accountId: string, connectionId: string) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'rotate', connectionId }),
+  }, true, accountId) as {
+    apiKey: string;
+    apiKeyDisplayOnce: boolean;
+    expiresAt: string;
+    referenceLink: string;
+  };
+}
+
+export async function updateMalvinConnection(accountId: string, connectionId: string, action: 'suspend' | 'resume' | 'revoke') {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action, connectionId }),
+  }, true, accountId) as Record<string, unknown>;
+}
+
+export async function updateMalvinConnectionPermission(
+  accountId: string,
+  connectionId: string,
+  permission: string,
+  enabled: boolean,
+) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'permission', connectionId, permission, enabled }),
+  }, true, accountId) as { connectionId: string; permission: string; enabled: boolean };
+}
+
+export async function generateMalvinAbp(accountId: string, connectionId: string, packageDraft: object) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST',
+    body: JSON.stringify({ action: 'generate-package', connectionId, packageDraft }),
+  }, true, accountId) as {
+    package: Record<string, unknown>;
+    packageSha256: string;
+    packageVersion: string;
+    configurationVersion: number;
+    generatedAt: string;
+    speechRuntimeStatus: 'not_included';
+  };
 }

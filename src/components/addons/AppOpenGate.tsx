@@ -144,7 +144,7 @@ export const AppOpenGate: React.FC<AppOpenGateProps> = ({ kind, uid, skipGate })
         // Still here 1.2s later — the OS never intercepted the scheme, so
         // Malvin isn't installed. Straight to the install toast — no
         // separate "log in to continue" interstitial in front of it.
-        setState('installPrompt');
+        setState(isAndroid && ANDROID_DISTRIBUTION_MODE === 'unavailable' ? 'idle' : 'installPrompt');
       }, 1200);
     })();
 
@@ -165,7 +165,7 @@ export const AppOpenGate: React.FC<AppOpenGateProps> = ({ kind, uid, skipGate })
     // meaningful (and safe to append) only against a real Play Store URL.
     // The direct-APK beta download has no such mechanism, so skip it there
     // rather than tack a dead query param onto a plain file URL.
-    window.location.href = ANDROID_DISTRIBUTION_MODE === 'play-store'
+    if (!ANDROID_INSTALL_URL) return; window.location.href = ANDROID_DISTRIBUTION_MODE === 'play-store'
       ? `${ANDROID_INSTALL_URL}&referrer=${encodeURIComponent(`kind=${kind}&uid=${uid}`)}`
       : ANDROID_INSTALL_URL;
   };

@@ -51,6 +51,7 @@ export class MockDevice implements Transport {
   private dropped = false;
   private corrupted = false;
   private silent = false;
+  private interrupted = false;
   rejectedFrames = 0;
 
   constructor(public info: DeviceInfo = simulatedInfo(), public faults: Faults = {}) {}
@@ -58,7 +59,7 @@ export class MockDevice implements Transport {
   setReceiver(cb: (b: Uint8Array) => void) {
     this.rx = cb;
   }
-  async open() {}
+  async open() { this.silent=false; }
   async close() {}
 
   async write(bytes: Uint8Array) {
@@ -120,7 +121,8 @@ export class MockDevice implements Transport {
           s.buf.set(chunk, offset);
           s.next += chunk.length;
         }
-        if (this.faults.stopAfterBytes !== undefined && s.next >= this.faults.stopAfterBytes) {
+        if (!this.interrupted && this.faults.stopAfterBytes !== undefined && s.next >= this.faults.stopAfterBytes) {
+          this.interrupted=true;
           this.silent = true;
           return;
         }

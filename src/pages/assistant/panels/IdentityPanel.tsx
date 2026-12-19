@@ -1,3 +1,5 @@
+import CommandsPanel from './CommandsPanel';
+import { studioEvidence } from '../../../studio/capabilities';
 import { Bot, ShieldCheck } from 'lucide-react';
 import type { AssistantIdentity } from '../../../studio/types';
 import { ROLE_PACKS, rolePack } from '../../../roles/registry';
@@ -65,7 +67,7 @@ export default function IdentityPanel({ config, update }: PanelProps) {
           </Field>
         </div>
       </Card>
-      <Card title="Identity and ownership" icon={<ShieldCheck size={18} />} subtitle="This browser uses a development identity. It is not a verified production account or device owner record.">
+      <Card title="Identity and ownership" icon={<ShieldCheck size={18} />} subtitle={studioEvidence.ownership}>
         <div className="grid gap-3 sm:grid-cols-2">
           <div className="rounded-xl bg-[#F5F8FC] p-3"><p className="text-[0.74rem] text-[rgba(11,18,32,0.55)]">Permanent Ale-X ID</p><p className="mt-1 break-all font-mono text-[0.82rem]">{config.id}</p></div>
           <div className="rounded-xl bg-[#F5F8FC] p-3"><p className="text-[0.74rem] text-[rgba(11,18,32,0.55)]">Development owner ID</p><p className="mt-1 break-all font-mono text-[0.82rem]">{config.ownership.ownerAccountId}</p></div>
@@ -115,8 +117,9 @@ export default function IdentityPanel({ config, update }: PanelProps) {
           </>}
         </div>
       </Card>
+      <CommandsPanel config={config} update={update} />
       <p className="px-1 text-[0.82rem] leading-relaxed text-[rgba(11,18,32,0.55)]">
-        Personality and style shape the online assistant’s answers. Offline answers use your command responses exactly as written.
+        Personality shapes local behavior and expressive phone speech. Role selection prioritizes relevant knowledge. Adaptive preferences require permission and initialized memory.
         Offline speech uses the selected developer-recorded voice pack. Voice type and speed settings do not alter prerecorded clips.
       </p>
     </>

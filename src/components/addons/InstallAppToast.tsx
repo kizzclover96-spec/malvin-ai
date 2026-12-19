@@ -95,7 +95,7 @@ export const InstallAppToast: React.FC = () => {
 
     const onBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
-      if (cancelled || dismissedRecently()) return;
+      if (cancelled || dismissedRecently() || (ANDROID_DISTRIBUTION_MODE === 'unavailable' && /Android/i.test(navigator.userAgent))) return;
       deferredPromptRef.current = e as BeforeInstallPromptEvent;
       setPlatform((current) => current ?? 'chrome-installable');
     };
@@ -114,7 +114,7 @@ export const InstallAppToast: React.FC = () => {
       if (isAlreadyInstalled()) return;
       if (dismissedRecently()) return;
 
-      const mobile = detectMobilePlatform();
+      const mobile = detectMobilePlatform(); if (mobile === 'android' && ANDROID_DISTRIBUTION_MODE === 'unavailable') return;
       if (mobile) {
         setPlatform(mobile);
       } else if (isDesktopSafari()) {
@@ -153,7 +153,7 @@ export const InstallAppToast: React.FC = () => {
       return;
     }
     if (platform === 'android') {
-      window.location.href = ANDROID_INSTALL_URL;
+      if (!ANDROID_INSTALL_URL) return; window.location.href = ANDROID_INSTALL_URL;
       // Direct-APK beta downloads happen as a background navigation/download
       // rather than a full page leave, so the toast should walk into the
       // "what to do next" state instead of just vanishing — leaving someone

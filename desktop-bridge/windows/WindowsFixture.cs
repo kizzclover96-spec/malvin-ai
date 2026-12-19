@@ -1,0 +1,29 @@
+using System;using System.Collections.Generic;using System.Diagnostics;using System.Drawing;using System.IO;using System.Runtime.InteropServices;using System.Windows.Forms;
+// Original local Windows adapter. No shell, clipboard reads, arbitrary target HWND or remote privilege flag.
+internal sealed class OwnedWindowsInput {
+ [StructLayout(LayoutKind.Sequential)]struct INPUT{public uint type;public UNION u;}
+ [StructLayout(LayoutKind.Explicit)]struct UNION{[FieldOffset(0)]public MOUSE mouse;[FieldOffset(0)]public KEY key;}
+ [StructLayout(LayoutKind.Sequential)]struct MOUSE{public int dx,dy;public uint data,flags,time;public IntPtr extra;}
+ [StructLayout(LayoutKind.Sequential)]struct KEY{public ushort vk,scan;public uint flags,time;public IntPtr extra;}
+ [DllImport("user32.dll",SetLastError=true)]static extern uint SendInput(uint count,INPUT[] values,int size);
+ [DllImport("user32.dll")]static extern IntPtr GetForegroundWindow();
+ [DllImport("user32.dll")]static extern uint GetWindowThreadProcessId(IntPtr window,out uint process);
+ readonly Form target;readonly HashSet<ushort> pressed=new HashSet<ushort>();bool left,right;public int Held{get{return pressed.Count+(left?1:0)+(right?1:0);}}
+ public OwnedWindowsInput(Form owned){uint pid;GetWindowThreadProcessId(owned.Handle,out pid);if(pid!=(uint)Process.GetCurrentProcess().Id)throw new InvalidOperationException("OWNED_FIXTURE_REQUIRED");target=owned;}
+ void Guard(){uint pid;GetWindowThreadProcessId(target.Handle,out pid);if(target.IsDisposed||GetForegroundWindow()!=target.Handle||pid!=(uint)Process.GetCurrentProcess().Id)throw new InvalidOperationException("TARGET_FOCUS_CHANGED");}
+ static void Send(INPUT[] values){if(SendInput((uint)values.Length,values,Marshal.SizeOf(typeof(INPUT)))!=values.Length)throw new InvalidOperationException("WINDOWS_INPUT_UNCONFIRMED");}
+ static INPUT Key(ushort vk,ushort scan,uint flags){return new INPUT{type=1,u=new UNION{key=new KEY{vk=vk,scan=scan,flags=flags}}};}
+ public void Text(string text){Guard();if(text==null||text.Length>500)throw new InvalidOperationException("TEXT_LIMIT");foreach(char c in text){Guard();try{Send(new INPUT[]{Key(0,c,4)});}finally{Send(new INPUT[]{Key(0,c,6)});}}}
+ public void SelectAll(){Guard();pressed.Add(0x11);try{Send(new INPUT[]{Key(0x11,0,0),Key(0x41,0,0),Key(0x41,0,2)});}finally{Send(new INPUT[]{Key(0x41,0,2),Key(0x11,0,2)});pressed.Remove(0x11);}}
+ public void Click(Point screenPoint){Guard();if(!target.RectangleToScreen(target.ClientRectangle).Contains(screenPoint))throw new InvalidOperationException("TARGET_BOUNDS_DENIED");Rectangle desktop=SystemInformation.VirtualScreen;int x=(int)((screenPoint.X-desktop.Left)*65535.0/Math.Max(1,desktop.Width-1)),y=(int)((screenPoint.Y-desktop.Top)*65535.0/Math.Max(1,desktop.Height-1));left=true;try{Send(new INPUT[]{new INPUT{type=0,u=new UNION{mouse=new MOUSE{dx=x,dy=y,flags=0xc001}}},new INPUT{type=0,u=new UNION{mouse=new MOUSE{flags=2}}},new INPUT{type=0,u=new UNION{mouse=new MOUSE{flags=4}}}});}finally{try{Send(new INPUT[]{new INPUT{type=0,u=new UNION{mouse=new MOUSE{flags=4}}}});}finally{left=false;}}}
+ public void Release(){foreach(ushort key in pressed)Send(new INPUT[]{Key(key,0,2)});pressed.Clear();if(left)Send(new INPUT[]{new INPUT{type=0,u=new UNION{mouse=new MOUSE{flags=4}}}});if(right)Send(new INPUT[]{new INPUT{type=0,u=new UNION{mouse=new MOUSE{flags=16}}}});left=right=false;}
+}
+internal sealed class Fixture:Form {
+ readonly TextBox input=new TextBox();readonly Button start=new Button(),click=new Button(),stop=new Button();readonly Label status=new Label();readonly Timer timer=new Timer();OwnedWindowsInput native;int stage,clicks;bool running;
+ public Fixture(){Text="Malvin Phase 8 Controlled Fixture";Width=620;Height=330;StartPosition=FormStartPosition.CenterScreen;input.Name="Fixture input";input.AccessibleName="Fixture input";input.SetBounds(20,25,550,32);start.Text="Run local input test";start.SetBounds(20,85,200,40);click.Text="Owned click target";click.SetBounds(240,85,180,40);stop.Text="Stop";stop.SetBounds(440,85,100,40);status.SetBounds(20,145,550,110);status.Text="Owned synthetic fixture only. No desktop session or network control is authorized.";Controls.AddRange(new Control[]{input,start,click,stop,status});
+  Shown+=delegate{native=new OwnedWindowsInput(this);};click.Click+=delegate{clicks++;};start.Click+=delegate{if(running)return;running=true;stage=0;clicks=0;input.Clear();input.Focus();timer.Start();};stop.Click+=delegate{Cancel();};FormClosing+=delegate{Cancel();};timer.Interval=180;timer.Tick+=Tick;
+ }
+ void Cancel(){timer.Stop();running=false;if(native!=null)native.Release();status.Text="Stopped; owned keys and mouse buttons released.";}
+ void Tick(object sender,EventArgs args){try{if(stage==0){native.Text("Ale-X Phase 8 local fixture");stage++;return;}if(stage==1){if(input.Text!="Ale-X Phase 8 local fixture")throw new Exception("TEXT_NOT_OBSERVED");Point p=click.PointToScreen(new Point(click.Width/2,click.Height/2));native.Click(p);stage++;return;}if(stage==2){if(clicks!=1)throw new Exception("CLICK_NOT_OBSERVED");input.Focus();native.SelectAll();stage++;return;}if(stage==3){if(input.SelectionLength!=input.TextLength)throw new Exception("SHORTCUT_NOT_OBSERVED");native.Release();if(native.Held!=0)throw new Exception("INPUT_NOT_RELEASED");timer.Stop();running=false;status.Text="PASS: native Unicode keyboard input, bounded mouse move/click, Ctrl+A, release. No Phase 1 or remote control activated.";File.WriteAllText(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"windows-native-result.json"),"{\"passed\":true,\"keyboard\":true,\"mouse\":true,\"shortcut\":true,\"heldInputs\":0,\"ownedFixture\":true,\"remoteControl\":false}");}}catch(Exception e){timer.Stop();running=false;native.Release();status.Text="FAIL: "+e.Message;}}
+ [STAThread]public static void Main(){Application.EnableVisualStyles();Application.Run(new Fixture());}
+}

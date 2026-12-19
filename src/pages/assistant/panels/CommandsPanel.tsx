@@ -1,17 +1,9 @@
 import { useState } from 'react';
-import { FlaskConical, Lock, Plus, RotateCcw, Trash2 } from 'lucide-react';
-import { defaultIntents, newId, VARIABLES } from '../../../studio/defaults';
-import type { Intent, IntentGroup } from '../../../studio/types';
+import { Lock, Plus, Trash2 } from 'lucide-react';
+import { newId, VARIABLES } from '../../../studio/defaults';
+import type { Intent } from '../../../studio/types';
 import { Badge, Button, Card, Field, Pill, TextArea, TextInput } from '../ui';
 import type { PanelProps } from './types';
-
-const GROUPS: { id: IntentGroup; title: string; blurb: string }[] = [
-  { id: 'conversation', title: 'Conversation', blurb: 'Greetings and small talk.' },
-  { id: 'profile', title: 'Personal information', blurb: 'Answers from your saved profile.' },
-  { id: 'biometric', title: 'Biometrics', blurb: 'Only ever answered from real sensor readings.' },
-  { id: 'hardware', title: 'Hardware', blurb: 'Control and check the device.' },
-  { id: 'custom', title: 'Your own commands', blurb: 'Add simple question and answer pairs.' },
-];
 
 const lines = (s: string) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
@@ -29,7 +21,6 @@ function IntentEditor({ intent, onChange, onDelete }: { intent: Intent; onChange
           {intent.locked && <Badge tone="warn"><Lock size={11} className="mr-1" /> Honest answer only</Badge>}
           {intent.action && <Badge tone="info">Action</Badge>}
         </button>
-        <input type="checkbox" aria-label={`Enable ${intent.label}`} checked={intent.enabled} onChange={(e) => onChange({ enabled: e.target.checked })} />
       </div>
 
       {open && (
@@ -39,6 +30,9 @@ function IntentEditor({ intent, onChange, onDelete }: { intent: Intent; onChange
               {intent.locked} Until one is built and validated, this command can only explain that it cannot calculate the value.
             </p>
           )}
+          <Field label="Command name">
+            <TextInput value={intent.label} onChange={event => onChange({ label: event.target.value })} />
+          </Field>
           <Field label="Things you might say" hint="One per line. The engine matches what you say against these.">
             <TextArea rows={4} value={phrases} onChange={(e) => setPhrases(e.target.value)} onBlur={() => onChange({ phrases: lines(phrases) })} />
           </Field>
@@ -62,7 +56,7 @@ function IntentEditor({ intent, onChange, onDelete }: { intent: Intent; onChange
   );
 }
 
-export default function CommandsPanel({ config, update }: PanelProps) {
+export default function CommandsPanel({ config, update }: Pick<PanelProps, 'config' | 'update'>) {
   const patch = (id: string, p: Partial<Intent>) =>
     update((c) => ({ ...c, intents: c.intents.map((i) => (i.id === id ? { ...i, ...p } : i)) }));
 
@@ -72,46 +66,14 @@ export default function CommandsPanel({ config, update }: PanelProps) {
       intents: [...c.intents, { id: `custom.${newId().slice(0, 8)}`, group: 'custom', label: 'New command', enabled: true, phrases: ['example phrase'], responses: ['Example response.'] }],
     }));
 
+  const custom = config.intents.filter(item => item.group === 'custom' && item.id.startsWith('custom.') && !item.locked && !item.action);
   return (
-    <>
-      <Card
-        title="Offline commands"
-        icon={<FlaskConical size={18} />}
-        subtitle="What Ale-X understands and says with no phone and no internet."
-        action={
-          <Button small variant="danger" onClick={() => { if (window.confirm('Reset every command to the defaults? Your edits will be lost.')) update((c) => ({ ...c, intents: defaultIntents() })); }}>
-            <RotateCcw size={14} /> Reset
-          </Button>
-        }
-      >
-        <p className="text-[0.85rem] leading-relaxed text-[rgba(11,18,32,0.6)]">
-          Biometric answers use real sensor readings only. If the sensor has no reading, Ale-X says so instead of guessing.
-          Stamina and wellness scores stay disabled until a validated algorithm exists.
-        </p>
-      </Card>
-
-      {GROUPS.map((g) => {
-        const items = config.intents.filter((i) => i.group === g.id);
-        if (g.id !== 'custom' && items.length === 0) return null;
-        return (
-          <Card
-            key={g.id} title={g.title} subtitle={g.blurb}
-            action={g.id === 'custom' ? <Button small onClick={addCustom}><Plus size={14} /> Add command</Button> : undefined}
-          >
-            <div className="space-y-2.5">
-              {items.length === 0 && <p className="text-[0.88rem] text-[rgba(11,18,32,0.55)]">None yet.</p>}
-              {items.map((i) => (
-                <IntentEditor
-                  key={i.id}
-                  intent={i}
-                  onChange={(p) => patch(i.id, p)}
-                  onDelete={g.id === 'custom' ? () => update((c) => ({ ...c, intents: c.intents.filter((x) => x.id !== i.id) })) : undefined}
-                />
-              ))}
-            </div>
-          </Card>
-        );
-      })}
-    </>
+    <Card title="Your custom commands" subtitle="Add personal phrases and text replies. Built-in commands stay protected."
+      action={<Button small onClick={addCustom}><Plus size={14} /> Add command</Button>}>
+      <div className="space-y-2.5">
+        {custom.map(i => <IntentEditor key={i.id} intent={i} onChange={p => patch(i.id, p)}
+          onDelete={() => update(c => ({ ...c, intents: c.intents.filter(x => x.id !== i.id) }))} />)}
+      </div>
+    </Card>
   );
 }

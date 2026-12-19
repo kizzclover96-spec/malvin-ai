@@ -163,7 +163,7 @@ export function clearLocalUsage(ownerId = 'local-demo'): void {
   try { localStorage.removeItem(scopedUsageKey(ownerId)); } catch { /* ignore */ }
 }
 
-export function buildAnalyticsReport(summary: UsageSummary, reportId = uuid()) {
+export function buildAnalyticsReport(summary: UsageSummary, reportId: string = uuid()) {
   // Explicit whitelist: no transcript, personal setting, sensor value, device name or timestamp.
   return {
     reportId,

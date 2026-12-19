@@ -1,4 +1,5 @@
 import React from 'react';
+import SophieAttribution from '../../voices/sophie-Voice/SophieAttribution';
 
 const AiTransparencyNotice = () => {
   return (
@@ -17,6 +18,7 @@ const AiTransparencyNotice = () => {
       <h1>MALVINAI AI USE & TRANSPARENCY NOTICE</h1>
       <p>Version 1.0</p>
       <p>Last Updated: July 22, 2026</p>
+      <SophieAttribution />
 
       <h3>1. Introduction</h3>
       <p>

@@ -1,4 +1,4 @@
-import { CATEGORIES, type AmiCommand, type Assertion, type Category, type MemoryItem, type MemoryPolicy, type WritePayload } from './types.ts';
+import { CATEGORIES, type AmiCommand, type Assertion, type MemoryItem, type MemoryPolicy, type WritePayload } from './types.ts';
 export class AmiError extends Error { readonly code:string;constructor(code:string){super(code);this.code=code;} }
 export const fail = (code: string): never => { throw new AmiError(code); };
 export const isObject = (v: unknown): v is Record<string, unknown> => v !== null && typeof v === 'object' && !Array.isArray(v);

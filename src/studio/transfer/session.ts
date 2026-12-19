@@ -26,6 +26,8 @@ export interface InstallOptions {
   signal?: AbortSignal;
   ackTimeoutMs?: number;
   verifyTimeoutMs?: number;
+  /** Link interruption may retain device staging. Explicit cancellation still aborts it. */
+  preserveInterruptedStaging?:boolean;
 }
 
 /** One connection to a device: handshake, compatibility check, atomic install. */
@@ -129,6 +131,13 @@ export class DeviceSession {
       throw new DeployError('INVALID_PACKAGE', 'The package failed its local integrity check and was not sent.', packageCheck.errors);
     }
 
+    if(pkg.manifest.voiceManifest.external){
+      if(!pkg.sharedVoice||JSON.stringify(pkg.sharedVoice.reference)!==JSON.stringify(pkg.manifest.voiceManifest.external))
+        throw new DeployError('VOICE_MISSING','The referenced voice library must be loaded before installation.');
+      await this.ensureVoice(pkg.sharedVoice,opts);
+    }
+
+    this.t.requireTarget?.(pkg.sha256, total);
     report('check', 0, 'Checking compatibility…');
     const compat = this.checkPackage(pkg);
     if (!compat.ok) {
@@ -145,7 +154,9 @@ export class DeviceSession {
       if (!begin.ok) throw new DeployError(begin.code ?? 'REJECTED', begin.message ?? 'The device refused the package.');
       begun = true;
 
-      let acked = Math.min(Math.max(begin.resumeOffset ?? 0, 0), total);
+      const resume=begin.resumeOffset??0;
+      if(!Number.isSafeInteger(resume)||resume<0||resume>total)throw new DeployError('INVALID_RESUME','The device returned an invalid resume position.');
+      let acked = resume;
       let sent = acked;
       let dups = 0;
       let stalls = 0;
@@ -170,8 +181,10 @@ export class DeviceSession {
           continue;
         }
         if (f.type === MSG.ERROR) this.fail(f);
+        if(f.payload.length!==4)throw new DeployError('INVALID_ACK','Malformed device acknowledgement.');
         const n = readU32(f.payload);
-        if (n > acked && n <= total) {
+        if(n>sent)throw new DeployError('INVALID_ACK','The device acknowledged bytes that were not sent.');
+        if (n > acked && n <= sent) {
           acked = n;
           dups = 0;
           stalls = 0;
@@ -204,14 +217,14 @@ export class DeviceSession {
       const status = await this.expectJson<{ installed: DeviceInfo['installed'] }>(
         MSG.STATUS, MSG.STATUS_ACK, undefined, 5000, 'the status check',
       );
-      if (!status.installed || status.installed.sha256 !== pkg.sha256) {
+      if (!status.installed || status.installed.sha256 !== pkg.sha256||status.installed.assistantId!==pkg.manifest.assistantId||status.installed.packageVersion!==pkg.manifest.packageVersion) {
         throw new DeployError('NOT_CONFIRMED', 'The device did not report the new assistant after install. Your previous assistant may still be active.');
       }
       this.info.installed = status.installed;
       report('done', total, 'Installed and verified.');
       return status.installed;
     } catch (err) {
-      if (begun) {
+      if (begun&&(!opts.preserveInterruptedStaging||signal?.aborted||!(err instanceof DeployError)||err.code!=='TIMEOUT')) {
         // Best effort: throw away the staged copy. The active assistant is untouched.
         try { await this.send(MSG.ABORT); await this.next([MSG.ABORT_ACK], 1000); } catch { /* ignore */ }
       }
@@ -221,6 +234,53 @@ export class DeviceSession {
 
   async close() {
     await this.t.close();
+  }
+
+  async ensureVoice(library:import('../../voice-scripts/sharedVoice').VoiceLibrary,opts:InstallOptions={}){
+    opts.signal?.throwIfAborted();
+    if(!this.info.audio.codecs?.includes('shared_voice_v1'))throw new DeployError('VOICE_PROTOCOL','This firmware cannot install independent voice libraries.');
+    const {verifyVoiceLibrary}=await import('../../voice-scripts/sharedVoice');
+    await verifyVoiceLibrary(library.bytes,library.reference);
+    this.t.requireTarget?.(library.sha256,library.bytes.length);
+    const begin=await this.expectJson<{ok:boolean;already?:boolean;resumeOffset?:number}>(MSG.BEGIN,MSG.BEGIN_ACK,
+      jsonBytes({kind:'voice',size:library.bytes.length,sha256:library.sha256}),3000,'voice BEGIN');
+    if(!begin.ok)throw new DeployError('VOICE_STORAGE','Voice staging failed. Existing files are retained.');
+    try { if(!begin.already){
+      let offset=begin.resumeOffset??0;
+      if(!Number.isInteger(offset)||offset<0||offset>library.bytes.length)throw new DeployError('VOICE_ACK','Invalid voice resume offset.');
+      while(offset<library.bytes.length){
+        opts.signal?.throwIfAborted();
+        const end=Math.min(offset+768,library.bytes.length);
+        await this.send(MSG.DATA,dataPayload(offset,library.bytes.subarray(offset,end)));
+        const ack=await this.next([MSG.ACK],3000);
+        if(!ack)throw new DeployError('TIMEOUT','Voice transfer interrupted. Retry to resume.');
+        if(ack.type===MSG.ERROR)this.fail(ack);
+        if(ack.payload.length!==4||readU32(ack.payload)!==end)throw new DeployError('VOICE_ACK','Invalid voice acknowledgement.');
+        offset=end;
+        opts.onProgress?.({stage:'send',sent:offset,total:library.bytes.length,message:'Installing selected voice library…'});
+      }
+      const verified=await this.expectJson<{ok:boolean}>(MSG.END,MSG.VERIFY,undefined,30000,'voice verification',0);
+      if(!verified.ok)throw new DeployError('VOICE_VERIFY','The device rejected the voice library.');
+      const commit=await this.expectJson<{ok:boolean;sha256:string;bytes:number}>(MSG.COMMIT,MSG.COMMIT_ACK,undefined,10000,'voice commit',0);
+      if(!commit.ok||commit.sha256!==library.sha256||commit.bytes!==library.bytes.length)
+        throw new DeployError('VOICE_COMMIT','Voice installation was not confirmed. Retry checks the installed hash.');
+    }
+    this.info=await this.expectJson<DeviceInfo>(MSG.HELLO,MSG.HELLO_ACK,jsonBytes({proto:1,host:'malvin-studio'}),3000,'storage refresh');
+    }catch(error){
+      if(opts.signal?.aborted){
+        try{await this.send(MSG.ABORT);await this.next([MSG.ABORT_ACK],1000);}catch{/* Session loss retains an uncommitted partial file only. */}
+      }
+      throw error;
+    }
+  }
+  async removeVoice(reference:import('../../voice-scripts/sharedVoice').VoiceReference){
+    const {validVoiceReference}=await import('../../voice-scripts/sharedVoice');
+    if(!validVoiceReference(reference)||!this.info.audio.codecs?.includes('shared_voice_v1'))
+      throw new DeployError('VOICE_PROTOCOL','Independent voice management is unavailable.');
+    this.t.requireTarget?.(reference.sha256,reference.bytes);
+    const result=await this.expectJson<{ok:boolean}>(MSG.BEGIN,MSG.BEGIN_ACK,
+      jsonBytes({kind:'voice-remove',size:reference.bytes,sha256:reference.sha256}),10000,'voice removal',0);
+    if(!result.ok)throw new DeployError('VOICE_IN_USE','Voice removal refused. Active and recoverable installations retain their voice resources.');
   }
 }
 

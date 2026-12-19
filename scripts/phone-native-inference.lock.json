@@ -1,0 +1,16 @@
+{
+  "runtime": "llama.cpp",
+  "tag": "b12977",
+  "commit": "1579b02545274244eb159d204218d8dfab37baf0",
+  "sourceArchiveSha256": "67a9a937ba5b4545e480368cdd0a700cecdc61cd043b3d35ccdaf9aede3922af",
+  "ndk": "30.0.16248370",
+  "cmake": "3.22.1",
+  "androidMinimumApi": 28,
+  "model": {
+    "id": "qwen2.5-1.5b-instruct-q4-k-m",
+    "bytes": 1117320736,
+    "sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "license": "Apache-2.0"
+  },
+  "liveOwnerActivation": false
+}

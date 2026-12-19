@@ -1,0 +1,33 @@
+{
+  "format": "Malvin.AleX.SharedSpeechAssetManifest",
+  "version": "1.0.0",
+  "runtime": {
+    "id": "malvin.speech",
+    "version": "1.0.0",
+    "browserCompatible": true
+  },
+  "recognition": {
+    "status": "not_implemented",
+    "engine": null
+  },
+  "synthesis": {
+    "status": "not_implemented",
+    "engine": null
+  },
+  "voices": [
+    {
+      "id": "sophie",
+      "version": "1.0.0",
+      "reference": "sophie-Voice@1.0.0",
+      "licensingStatus": "pending_review",
+      "distributionAllowed": false
+    }
+  ],
+  "assets": [],
+  "downloadPolicy": {
+    "immutableVersionedReferences": true,
+    "requireSha256": true,
+    "cachePolicy": "immutable-after-license-clearance",
+    "duplicateAssetsInsidePersonalisedPackages": false
+  }
+}

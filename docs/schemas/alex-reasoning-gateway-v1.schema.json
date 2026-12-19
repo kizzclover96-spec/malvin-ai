@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://malvinai.com/schemas/alex-reasoning-gateway-v1.schema.json",
+  "title": "Ale-X reasoning gateway contract v1",
+  "description": "Configuration and action envelopes are verified by the installed trusted runtime. The application cannot select its identity, mode, permissions, policy or private system instructions.",
+  "$defs": {
+    "request": {
+      "type": "object",
+      "required": ["schemaVersion", "requestId", "installationId", "interaction", "applicationContext"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "requestId": { "type": "string", "format": "uuid" },
+        "installationId": { "type": "string", "format": "uuid" },
+        "conversationId": { "type": "string", "format": "uuid" },
+        "interaction": {
+          "type": "object",
+          "required": ["kind", "text"],
+          "properties": {
+            "kind": { "enum": ["text", "transcribed_speech"] },
+            "text": { "type": "string", "minLength": 1, "maxLength": 12000 }
+          },
+          "additionalProperties": false
+        },
+        "applicationContext": {
+          "type": "object",
+          "maxProperties": 32,
+          "description": "Only backend-policy allowlisted, bounded JSON context is accepted. Identity, mode, permission, action, prompt and conversation-history fields are forbidden."
+        }
+      },
+      "additionalProperties": false
+    },
+    "signedAction": {
+      "type": "object",
+      "required": ["schemaVersion", "actionId", "capability", "parameters", "applicationId", "connectionId", "installationId", "conversationId", "confirmationRequired", "status", "expiresAt", "keyId", "signature"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "actionId": { "type": "string", "format": "uuid" },
+        "capability": { "type": "string", "pattern": "^[a-z][a-z0-9_.-]{1,95}$" },
+        "parameters": { "type": "object", "maxProperties": 32 },
+        "applicationId": { "type": "string" },
+        "connectionId": { "type": "string", "format": "uuid" },
+        "installationId": { "type": "string", "format": "uuid" },
+        "conversationId": { "type": "string", "format": "uuid" },
+        "confirmationRequired": { "type": "boolean" },
+        "status": { "enum": ["proposed", "awaiting_confirmation"] },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "keyId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{8,128}$" },
+        "signature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      },
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "required": ["schemaVersion", "requestId", "conversationId", "status", "response", "actions", "executionStatus", "usage", "error"],
+      "properties": {
+        "schemaVersion": { "const": 1 },
+        "requestId": { "type": "string", "format": "uuid" },
+        "conversationId": { "type": "string", "format": "uuid" },
+        "status": { "const": "succeeded" },
+        "response": {
+          "type": "object",
+          "required": ["displayText", "speakableText"],
+          "properties": {
+            "displayText": { "type": "string", "maxLength": 6000 },
+            "speakableText": { "type": "string", "maxLength": 6000 }
+          },
+          "additionalProperties": false
+        },
+        "actions": { "type": "array", "maxItems": 4, "items": { "$ref": "#/$defs/signedAction" } },
+        "executionStatus": { "enum": ["none", "action_pending"] },
+        "usage": {
+          "type": "object",
+          "required": ["intelligenceModeId", "cloudVins", "remainingCloudVins", "policyVersion", "providerModel", "inputTokens", "outputTokens"],
+          "properties": {
+            "intelligenceModeId": { "type": "string" },
+            "cloudVins": { "type": "integer", "minimum": 0 },
+            "remainingCloudVins": { "type": "integer", "minimum": 0 },
+            "policyVersion": { "type": "integer", "minimum": 1 },
+            "providerModel": { "type": "string" },
+            "inputTokens": { "type": "integer", "minimum": 0 },
+            "outputTokens": { "type": "integer", "minimum": 0 }
+          },
+          "additionalProperties": false
+        },
+        "error": { "type": "null" }
+      },
+      "additionalProperties": false
+    },
+    "errorResponse": {
+      "type": "object",
+      "required": ["error", "code"],
+      "properties": {
+        "error": { "type": "string", "maxLength": 200 },
+        "code": { "type": "string", "maxLength": 80 }
+      },
+      "additionalProperties": false
+    },
+    "actionConfirmation": {
+      "type": "object",
+      "required": ["action", "installationId", "actionId", "requestId", "sentAt", "confirmed", "installationSignature"],
+      "properties": {
+        "action": { "const": "action-confirm" },
+        "installationId": { "type": "string", "format": "uuid" },
+        "actionId": { "type": "string", "format": "uuid" },
+        "requestId": { "type": "string", "format": "uuid" },
+        "sentAt": { "type": "integer" },
+        "confirmed": { "type": "boolean" },
+        "installationSignature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      },
+      "additionalProperties": false
+    },
+    "actionTransition": {
+      "type": "object",
+      "required": ["action", "installationId", "actionId", "requestId", "sentAt", "installationSignature"],
+      "properties": {
+        "action": { "enum": ["action-start", "action-cancel"] },
+        "installationId": { "type": "string", "format": "uuid" },
+        "actionId": { "type": "string", "format": "uuid" },
+        "requestId": { "type": "string", "format": "uuid" },
+        "sentAt": { "type": "integer" },
+        "installationSignature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      },
+      "additionalProperties": false
+    },
+    "actionResult": {
+      "type": "object",
+      "required": ["action", "installationId", "actionId", "requestId", "sentAt", "status", "result", "installationSignature"],
+      "properties": {
+        "action": { "const": "action-result" },
+        "installationId": { "type": "string", "format": "uuid" },
+        "actionId": { "type": "string", "format": "uuid" },
+        "requestId": { "type": "string", "format": "uuid" },
+        "sentAt": { "type": "integer" },
+        "status": { "enum": ["completed", "failed", "cancelled"] },
+        "result": { "type": "object", "maxProperties": 32 },
+        "errorCode": { "type": "string", "maxLength": 80 },
+        "installationSignature": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      },
+      "additionalProperties": false
+    },
+    "conversationDelete": {
+      "type": "object",
+      "required": ["action", "installationId", "conversationId"],
+      "properties": {
+        "action": { "const": "conversation-delete" },
+        "installationId": { "type": "string", "format": "uuid" },
+        "conversationId": { "type": "string", "format": "uuid" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "not": {
+    "anyOf": [
+      { "required": ["systemPrompt"] },
+      { "required": ["privateSystemPrompt"] },
+      { "required": ["privateSystemInstructions"] },
+      { "required": ["geminiApiKey"] },
+      { "required": ["permissions"] },
+      { "required": ["intelligenceModeId"] }
+    ]
+  }
+}

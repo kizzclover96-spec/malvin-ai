@@ -1,17 +1,11 @@
-import * as admin from 'firebase-admin';
+import { getApps, initializeApp, cert } from 'firebase-admin/app';
+import { getDatabase } from 'firebase-admin/database';
+import { getAuth } from 'firebase-admin/auth';
 
-if (!admin.apps.length) {
-  try {
-    const serviceAccount = JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}');
+const app = getApps().find(app => app.name === '[DEFAULT]') ?? initializeApp({
+  credential: cert(JSON.parse(process.env.FIREBASE_SERVICE_ACCOUNT || '{}')),
+  databaseURL: 'https://malvin-df21d-default-rtdb.firebaseio.com'
+});
 
-    admin.initializeApp({
-      credential: admin.credential.cert(serviceAccount),
-      databaseURL: "https://malvin-df21d-default-rtdb.firebaseio.com" // Get this from your Firebase Realtime DB tab
-    });
-  } catch (error) {
-    console.error('Firebase admin initialization error', error);
-  }
-}
-
-export const adminDb = admin.database();
-export const adminAuth = admin.auth();
+export const adminDb = getDatabase(app);
+export const adminAuth = getAuth(app);

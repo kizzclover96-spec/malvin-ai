@@ -12,32 +12,24 @@ export interface IntelligenceModeDefinition {
   cloudAllowance: number;
   connectivity: string;
   summary: string;
-  available: string[];
-  planned: string[];
 }
 
-/** Website defaults; the Supabase catalog can supersede these without a build. */
+/** Mode identities and display benchmarks. The account ledger supplies actual usage. */
 export const INTELLIGENCE_MODES: IntelligenceModeDefinition[] = [
   {
     id: 'basic', title: 'Basic', legacyEngine: 'basic', localBenchmark: 20_000, cloudAllowance: 0,
     connectivity: 'Standalone NeuralSpine; no phone or internet required for implemented commands.',
     summary: 'Deterministic local commands and supported device functions.',
-    available: ['Configured offline intents', 'Bounded calculations', 'Packaged voice clips', 'Supported sensor and hardware responses'],
-    planned: ['Local timers and routines', 'Native USB keyboard and mouse control'],
   },
   {
     id: 'spindle_0_2', title: 'Spindle 0.02', legacyEngine: 'advanced', localBenchmark: 40_000, cloudAllowance: 0,
     connectivity: 'Smartphone local services and resources are required for phone-based features.',
-    summary: 'Basic plus the local intelligence services actually available to the connected phone.',
-    available: ['Basic offline capabilities', 'Configured follow-ups and sensor rules', 'Saved profile and role lookups'],
-    planned: ['Offline dictionary and local language model', 'Smartphone speech recognition and synthesis', 'Advanced routines and phone-to-Spine bridge'],
+    summary: 'Local reasoning, knowledge, memory and speech on a compatible phone.',
   },
   {
     id: 'spindle_0_3', title: 'Spindle 0.3', legacyEngine: 'connected', localBenchmark: 0, cloudAllowance: INITIAL_CLOUD_ALLOWANCE,
     connectivity: 'Cloud features require internet, a signed-in Malvin account and the secured Supabase cloud service.',
-    summary: 'Spindle 0.02 plus authenticated cloud intelligence; offline features remain available when cloud is unavailable.',
-    available: ['All implemented local capabilities', 'Cloud AI in the Creation Centre when Supabase is configured'],
-    planned: ['Online research integrations', 'Cloud-powered computer workflows', 'Ale-X Desktop Bridge'],
+    summary: 'Extends local features with optional, authorized cloud reasoning.',
   },
 ];
 

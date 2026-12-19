@@ -48,3 +48,26 @@ firebase-admin-*.json
 .local/speech-eval/
 .local/behavior-eval/
 .local/system-eval/
+.local/p1prep/
+
+# Local development and deployment metadata
+.local/
+.vercel/
+supabase/.temp/
+
+# Local archives and database backups
+/*.zip
+*.dump
+*.bak
+*.sql.gz
+
+# Sophie development-only recordings pending licensing clearance
+/src/voices/sophie-Voice/audio.adpcm
+
+# Legacy Android APK withheld from public distribution
+/public/downloads/Malvin-Beta.apk
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo

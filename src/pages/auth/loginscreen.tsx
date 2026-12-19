@@ -18,11 +18,14 @@ import { Capacitor } from "@capacitor/core";
 import { useNavigate } from "react-router-dom";
 
 const resetConfirmation = "If an account exists for that email, a reset link has been sent.";
+// Studio is limited to existing accounts. Provider-side signup policy is separate.
+const publicRegistration = false;
 
 export default function Login() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isSignUp, setIsSignUp] = useState(false);
+  const [registrationRequested, setIsSignUp] = useState(false);
+  const isSignUp = publicRegistration && registrationRequested;
   const [agreed, setAgreed] = useState(false);
   const [rememberMe, setRememberMe] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -1527,7 +1530,7 @@ export default function Login() {
             <p className="logo-subtitle">
               {isSignUp
                 ? "Create your Malvin account and enter your world."
-                : "Your business. Your world. Connected."}
+                : "Sign in with your existing Malvin account to open Ale-X Studio."}
             </p>
           </div>
 
@@ -1753,7 +1756,7 @@ export default function Login() {
 
           {/* SWITCH */}
 
-          <p className="switch-auth">
+          {publicRegistration && <p className="switch-auth">
             {isSignUp
               ? "Already have an account?"
               : "New to Malvin?"}
@@ -1766,7 +1769,7 @@ export default function Login() {
                 ? "Sign in"
                 : "Create an account"}
             </button>
-          </p>
+          </p>}
 
           {/* IMPRESSUM */}
 

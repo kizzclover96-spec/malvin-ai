@@ -38,12 +38,19 @@ assert.doesNotMatch(browser, /SUPABASE_SERVICE_ROLE_KEY|SUPABASE_SECRET_KEY/);
 
 const config = await read('supabase/config.toml');
 const functions = [...config.matchAll(/\[functions\.([^\]]+)\][\s\S]*?verify_jwt\s*=\s*(true|false)/g)];
-assert.equal(functions.length, 10, 'expected all ten protected functions in gateway config');
+assert.equal(functions.length, 12, 'expected all protected functions in gateway config');
 assert.ok(functions.every(([, , enabled]) => enabled === 'false'), 'Firebase is verified by the shared Edge middleware');
-const endpoints = globSync('supabase/functions/*/index.ts').filter((file) => !file.includes('_shared'));
-assert.equal(endpoints.length, 10);
-for (const file of endpoints) {
-  const source = await read(file.replaceAll('\\', '/'));
+const endpoints = globSync('supabase/functions/*/index.ts')
+  .filter((file) => !file.includes('_shared'))
+  .map((file) => file.replaceAll('\\', '/'));
+assert.equal(endpoints.length, 12);
+const reasoningEndpoint = 'supabase/functions/alex-malvin-reasoning/index.ts';
+assert.ok(endpoints.includes(reasoningEndpoint));
+const reasoning = await read(reasoningEndpoint);
+assert.match(reasoning, /function bearerToken/);
+assert.match(reasoning, /malvin_begin_reasoning_request/);
+for (const file of endpoints.filter((item) => item !== reasoningEndpoint)) {
+  const source = await read(file);
   assert.match(source, /authenticatedUser\(|clientsForRequest\(|callRpc\(/, `${file} must authenticate before protected work`);
 }
 

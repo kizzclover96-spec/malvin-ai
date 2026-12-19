@@ -9,7 +9,6 @@ interface PremiumMemberPanelProps {
 }
 
 /** Where LemonSqueezy customers manage or cancel their subscription. */
-const BILLING_PORTAL_URL = 'https://malvin.lemonsqueezy.com/billing';
 const SUPPORT_EMAIL = 'malvinsupportteam@gmail.com';
 
 /**
@@ -39,7 +38,7 @@ export const PremiumMemberPanel: React.FC<PremiumMemberPanelProps> = ({
   ];
 
   const goToBilling = () => {
-    window.open(BILLING_PORTAL_URL, '_blank', 'noopener,noreferrer');
+    window.alert('Purchases are temporarily unavailable during beta.');
     setCancelStep(0);
     onClose();
   };

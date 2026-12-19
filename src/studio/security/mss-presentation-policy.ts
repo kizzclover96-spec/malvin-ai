@@ -45,6 +45,6 @@ export const MSS_PRESENTATION_POLICIES = {
 
 export type MssPresentationModeId = keyof typeof MSS_PRESENTATION_POLICIES;
 
-export function getMssPresentationPolicy(modeId: string) {
+export function getMssPresentationPolicy(modeId: string): { modeId: MssPresentationModeId; requirements: readonly MssPresentationRequirement[] } {
   return MSS_PRESENTATION_POLICIES[modeId as MssPresentationModeId] ?? MSS_PRESENTATION_POLICIES.basic;
 }

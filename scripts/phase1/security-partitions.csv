@@ -1,0 +1,10 @@
+# Isolated candidate only. Existing SPIFFS requires backup/migration approval before physical use.
+# Name, Type, SubType, Offset, Size, Flags
+nvs,data,nvs,0x9000,0x5000,
+otadata,data,ota,0xE000,0x2000,
+factory,app,factory,0x10000,0x600000,
+spiffs,data,spiffs,0x610000,0x5F0000,
+alx_keys,data,nvs_keys,0xC00000,0x1000,encrypted
+alx_secure,data,nvs,0xC01000,0xF000,
+model,data,spiffs,0xC10000,0x3E0000,
+coredump,data,coredump,0xFF0000,0x10000,

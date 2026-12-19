@@ -1,6 +1,8 @@
 import { VARIABLES } from './defaults';
 import { voiceClipKey } from '../voice-scripts/clipKey';
 import responseManifest from '../voices/response-manifest.json';
+import {validNeuralFrame} from '../../supabase/functions/_shared/neuralframe';
+import {buildVoiceLibrary,validVoiceReference,type VoiceLibrary} from '../voice-scripts/sharedVoice';
 import { rolePack } from '../roles/registry';
 import { modeDefinition, VIN_POLICY_VERSION } from './intelligence';
 import { DEFAULT_LOCAL_VIN_POLICY } from './usage';
@@ -303,6 +305,7 @@ export interface BuiltPackage {
   sha256: string;
   missing: PhraseSpec[];
   included: number;
+  sharedVoice?:VoiceLibrary;
 }
 
 export async function buildPackage(
@@ -311,6 +314,7 @@ export async function buildPackage(
   now: Date = new Date(),
 ): Promise<BuiltPackage> {
   const unsafe = credentialIssues(config);
+  if(config.neuralFrame!==undefined&&!validNeuralFrame(config.neuralFrame))throw Error('Invalid NeuralFrame preferences.');
   if (unsafe.length) throw new Error(unsafe.join(' '));
   const voicePrefix = `${config.identity.voicePackId}::`;
   const coreMissing = responseManifest.responses.filter((response) => response.required !== false && !clips.has(`${voicePrefix}${response.id}`));
@@ -326,14 +330,15 @@ export async function buildPackage(
   const missing: PhraseSpec[] = [];
   let offset = 0;
 
-  for (const phrase of need.slice().sort((a, b) => a.id.localeCompare(b.id))) {
+  const sharedVoice = config.identity.voicePackId==='sophie' ? await buildVoiceLibrary(config.identity.voicePackId,config.identity.voicePackVersion,clips) : undefined;
+  for (const phrase of (sharedVoice ? [] : need).slice().sort((a, b) => a.id.localeCompare(b.id))) {
     const clip = clips.get(voiceClipKey(config.identity.voicePackId, phrase.id));
     if (!clip) {
       missing.push(phrase);
       continue;
     }
-    const format = clip.mp3 ? 'mp3' as const : 'pcm_s16le' as const;
-    const audio = new Uint8Array(clip.mp3 ?? clip.pcm);
+    const format = clip.adpcm ? 'adpcm_ima_wav' as const : clip.mp3 ? 'mp3' as const : 'pcm_s16le' as const;
+    const audio = new Uint8Array(clip.adpcm ?? clip.mp3 ?? clip.pcm);
     resources.push({
       id: phrase.id, kind: 'voice', voicePackId: config.identity.voicePackId, offset, size: audio.length,
       sha256: await sha256Hex(audio), rate: clip.mp3 ? responseManifest.sampleRate : clip.rate, channels: 1, bits: 16, format,
@@ -346,11 +351,12 @@ export async function buildPackage(
   const packPrefix = `${config.identity.voicePackId}::`;
   const includedIds = new Set(resources.map((resource) => resource.id));
   for (const [clipKey, clip] of clips) {
+    if(sharedVoice)break;
     if (!clipKey.startsWith(packPrefix)) continue;
     const id = clipKey.slice(packPrefix.length);
     if (includedIds.has(id)) continue;
-    const format = clip.mp3 ? 'mp3' as const : 'pcm_s16le' as const;
-    const audio = new Uint8Array(clip.mp3 ?? clip.pcm);
+    const format = clip.adpcm ? 'adpcm_ima_wav' as const : clip.mp3 ? 'mp3' as const : 'pcm_s16le' as const;
+    const audio = new Uint8Array(clip.adpcm ?? clip.mp3 ?? clip.pcm);
     resources.push({ id, kind: 'voice', voicePackId: config.identity.voicePackId, offset, size: audio.length, sha256: await sha256Hex(audio), rate: clip.mp3 ? responseManifest.sampleRate : clip.rate, channels: 1, bits: 16, format });
     blobs.push(audio);
     includedIds.add(id);
@@ -367,7 +373,7 @@ export async function buildPackage(
   const audit: PackageResourceAudit[] = [
     { id: 'assistant-configuration', destination: 'NeuralSpine', status: 'included', container: 'ANTP manifest', sizeBytes: assistantJsonBytes.byteLength, detail: 'Identity, wake phrase string, communication preferences, personality, owner profile, enabled offline commands, mode, role selection/settings, behavioural rules, proactivity and capability selections.' },
     { id: 'selected-role-offline-guidance', destination: 'NeuralSpine', status: selectedRole ? 'included' : 'missing', container: selectedRole ? 'ANTP manifest' : 'none', sizeBytes: selectedRole ? new TextEncoder().encode(JSON.stringify(assistant.role.offlineInstructions)).byteLength : 0, detail: selectedRole ? 'Compact focus, principles, boundaries and offline knowledge summary. Firmware must consume this field for it to affect replies.' : 'No role selected.' },
-    { id: 'selected-voice-pack', destination: 'NeuralSpine', status: resources.length ? (missing.length ? 'partial' : 'included') : 'missing', container: 'ANTP audio data', sizeBytes: voiceBytes, detail: `Selected pack ${config.identity.voicePackId || '(none)'} v${config.identity.voicePackVersion || '(none)'}; ${resources.length} response resources; ${missing.length} configured spoken phrases do not have a recording.` },
+    { id: 'selected-voice-pack', destination: 'NeuralSpine', status: sharedVoice ? 'gated' : resources.length ? (missing.length ? 'partial' : 'included') : 'missing', container: sharedVoice ? 'ANTP manifest' : 'ANTP audio data', sizeBytes: sharedVoice ? sharedVoice.bytes.length : voiceBytes, detail: sharedVoice ? `Independent voice library ${sharedVoice.reference.id} v${sharedVoice.reference.version}, SHA-256 ${sharedVoice.sha256}. Install and verify once before activation. Personalized ANTP contains only its reference.` : `Selected pack ${config.identity.voicePackId || '(none)'} v${config.identity.voicePackVersion || '(none)'}; ${resources.length} response resources; ${missing.length} configured spoken phrases do not have a recording.` },
     { id: 'local-vin-policy', destination: 'NeuralSpine', status: 'included', container: 'ANTP manifest', sizeBytes: new TextEncoder().encode(JSON.stringify(DEFAULT_LOCAL_VIN_POLICY)).byteLength, detail: 'Versioned local operation weights and selected mode benchmark; reporting only, never an offline feature lock.' },
     { id: 'operational-policy', destination: 'NeuralSpine', status: 'included', container: 'ANTP manifest', sizeBytes: operationalPolicyBytes, detail: 'Versioned machine-readable storage, retrieval, processing, privacy, fallback, memory gates and acknowledged operation contracts; enforcement requires compatible future firmware and phone app.' },
     { id: 'configuration-sync-contract', destination: 'NeuralSpine', status: 'included', container: 'ANTP manifest', sizeBytes: syncContractBytes, detail: 'Versioned BLE retrieval schema, ownership proof, integrity/compatibility, resumable transfer and atomic apply requirements; current website install remains USB.' },
@@ -422,13 +428,15 @@ export async function buildPackage(
       hardware: [HARDWARE_ID],
       capabilities: assistant.capabilities,
     },
-    optional: { audioOut: resources.length > 0 },
+    optional: { audioOut: resources.length > 0 || !!sharedVoice },
     voiceManifest: {
       version: responseManifest.version,
-      responses: resources.map(({ id, format }) => ({ id, file: `${id}.${format === 'mp3' ? 'mp3' : 'pcm'}`, format })),
+      ...(sharedVoice?{external:sharedVoice.reference}:{}),
+      responses: resources.map(({ id, format }) => ({ id, file: `${id}.${format === 'mp3' ? 'mp3' : format === 'adpcm_ima_wav' ? 'wav' : 'pcm'}`, format })),
     },
     assistant,
     extensions: {
+      ...(config.neuralFrame?{neuralFrame:config.neuralFrame}:{}),
       configurationVersion: 2,
       intelligenceManifest,
       vinPolicyVersion: config.vinPolicyVersion || VIN_POLICY_VERSION,
@@ -468,7 +476,7 @@ export async function buildPackage(
 
   const validated = await validatePackageBytes(out);
   if (!validated.ok) throw new Error(`Generated Ale-X package failed self-verification: ${validated.errors.join(' ')}`);
-  return { bytes: out, manifest, sha256: toHex(digest), missing, included: resources.length };
+  return { bytes: out, manifest, sha256: toHex(digest), missing, included: resources.length, sharedVoice };
 }
 
 export interface PackageCheck {
@@ -547,6 +555,7 @@ export async function validatePackageBytes(bytes: Uint8Array): Promise<PackageCh
   if (manifest.assistant.connected !== null) return fail('Device packages cannot contain cloud endpoints, tokens, or provider credentials.');
   if (CREDENTIAL_VALUE.test(JSON.stringify(manifest))) return fail('Package contains credential-shaped material.');
   const extensions = manifest.extensions;
+  if(extensions?.neuralFrame!==undefined&&!validNeuralFrame(extensions.neuralFrame))return fail('Invalid NeuralFrame preferences.');
   if (extensions?.intelligenceManifest !== undefined
     && !validIntelligenceManifest(extensions.intelligenceManifest, manifest.assistant?.intelligenceModeId)) {
     return fail('Package AIM is invalid, unsupported or inconsistent with the selected mode.');
@@ -568,11 +577,14 @@ export async function validatePackageBytes(bytes: Uint8Array): Promise<PackageCh
   for (const r of manifest.resources) {
     if (resourceIds.has(r.id)) return fail(`Duplicate voice response id ${r.id}.`);
     resourceIds.add(r.id);
-    if (r.format !== 'mp3' && r.format !== 'pcm_s16le') return fail(`Unsupported voice format for ${r.id}.`);
+    if (r.format !== 'mp3' && r.format !== 'pcm_s16le' && r.format !== 'adpcm_ima_wav') return fail(`Unsupported voice format for ${r.id}.`);
     if (!r.size || r.channels !== 1 || r.bits !== 16 || (r.format === 'mp3' ? r.rate !== responseManifest.sampleRate : r.rate !== VOICE_RATE)) return fail(`Incompatible sample format for ${r.id}.`);
     if (r.voicePackId !== manifest.assistant.voice.packId || responseEntries.get(r.id)?.format !== r.format) return fail(`Voice resource ${r.id} does not match the selected pack manifest.`);
   }
-  if (responseManifest.responses.some((response) => response.required !== false && !resourceIds.has(response.id))) return fail('Package omits responses required by the shared voice manifest.');
+  if(manifest.voiceManifest.external){
+    const v=manifest.voiceManifest.external;
+    if(!validVoiceReference(v)||v.id!==manifest.assistant.voice.packId||v.version!==manifest.assistant.voice.packVersion||manifest.resources.length) return fail('Invalid external voice reference.');
+  }else if (responseManifest.responses.some((response) => response.required !== false && !resourceIds.has(response.id))) return fail('Package omits responses required by the shared voice manifest.');
 
   const dataStart = HEADER + pad4(manifestLen);
   for (const r of manifest.resources) {
@@ -612,6 +624,8 @@ export function checkCompatibility(
 ): Compatibility {
   const blockers: string[] = [];
   const warnings: string[] = [];
+  if(manifest.voiceManifest.external&&!info.audio.codecs?.includes('shared_voice_v1'))
+    blockers.push('Firmware support for independent voice storage is required.');
 
   if (info.proto !== manifest.requires.protocol) {
     blockers.push(`The device speaks protocol ${info.proto}, but this package needs ${manifest.requires.protocol}.`);
@@ -637,6 +651,9 @@ export function checkCompatibility(
   }
   if (manifest.resources.some((r) => r.format === 'mp3') && !info.audio.codecs?.includes('mp3')) {
     blockers.push('This firmware does not report software MP3 playback support, so the selected voice pack cannot be installed.');
+  }
+  if (manifest.resources.some((r) => r.format === 'adpcm_ima_wav') && !info.audio.codecs?.includes('adpcm_ima_wav')) {
+    blockers.push('This firmware does not report IMA ADPCM WAV playback support.');
   }
   if (info.installed) {
     if (packageSha && info.installed.sha256 === packageSha) warnings.push('This exact package is already installed.');

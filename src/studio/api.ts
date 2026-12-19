@@ -2,10 +2,6 @@ import type { AssistantConfig, SensorState } from './types';
 import { rolePack } from '../roles/registry';
 import { chatWithCloud } from './supabase';
 
-/** Same-origin by default (Vite proxies /api/assistant in dev). Override with VITE_ASSISTANT_API_URL. */
-export const ASSISTANT_API: string =
-  (import.meta.env?.VITE_ASSISTANT_API_URL as string | undefined)?.replace(/\/+$/, '') || '/api/assistant';
-
 export interface ChatTurn {
   role: 'user' | 'assistant';
   text: string;
@@ -68,16 +64,4 @@ export async function chatConnected(
   const timer = setTimeout(() => controller.abort(), config.connected.timeoutMs || 8000);
   try { return await chatWithCloud(config, messages, sensors, controller.signal); }
   finally { clearTimeout(timer); }
-}
-
-export interface Health {
-  ok: boolean;
-  configured: boolean;
-  model?: string;
-}
-
-export async function backendHealth(baseUrl: string = ASSISTANT_API): Promise<Health> {
-  const res = await fetch(`${baseUrl}/health`);
-  if (!res.ok) throw new BackendError(res.status, `Health check failed (${res.status})`);
-  return (await res.json()) as Health;
 }

@@ -2,7 +2,7 @@ import type {EnginePort} from '../aic/types.ts';
 import type {KnowledgeAuthority,KnowledgeSession,KnowledgeResult,KnowledgeHit,KnowledgeDomain} from './types.ts';
 import {AKE_ROLES,AKE_DOMAINS} from './types.ts';
 import {KnowledgeResources} from './store.ts';
-import {fail,KnowledgeError,object,exact,validRecord,safeText,safeUrl,instructionLike} from './validation.ts';
+import {fail,KnowledgeError,exact,validRecord,safeText,safeUrl,instructionLike} from './validation.ts';
 export const normalizeKnowledge=(s:string)=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}\s-]/gu,' ').replace(/\s+/g,' ').trim();
 const terms=(s:string)=>normalizeKnowledge(s).split(' ').filter(x=>x.length>1).slice(0,32);
 export const currentKnowledgeQuery=(s:string)=>/\b(current|latest|today|now|weather|news|this year|this month)\b/i.test(s);

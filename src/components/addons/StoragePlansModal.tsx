@@ -46,14 +46,7 @@ interface StoragePlansModalProps {
 const StoragePlansModal: React.FC<StoragePlansModalProps> = ({ open, onClose, accent = "#0066FF" }) => {
   const userId = auth.currentUser?.uid;
 
-  const checkoutUrlFor = (plan: typeof PLANS[number]) => {
-    const variantId = (import.meta as any).env?.[plan.variantEnv];
-    if (!variantId) {
-      console.error(`CRITICAL: ${plan.variantEnv} is missing from environment variables!`);
-      return null;
-    }
-    return `https://malvin.lemonsqueezy.com/checkout/buy/${variantId}?embed=1&checkout[custom][user_id]=${userId}&checkout[custom][plan]=${plan.id}`;
-  };
+  
 
   return (
     <AnimatePresence>
@@ -81,12 +74,12 @@ const StoragePlansModal: React.FC<StoragePlansModalProps> = ({ open, onClose, ac
               </button>
             </div>
             <p style={{ fontSize: 12.5, color: "rgba(29,29,31,0.55)", margin: "6px 0 18px", lineHeight: 1.5 }}>
-              Every Malvin account includes 10 MB free. Pick more room whenever you need it.
+              Purchases are temporarily unavailable during beta.
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
               {PLANS.map((plan) => {
-                const url = checkoutUrlFor(plan);
+                
                 return (
                   <div
                     key={plan.id}
@@ -113,11 +106,11 @@ const StoragePlansModal: React.FC<StoragePlansModalProps> = ({ open, onClose, ac
                         {plan.price} <span style={{ fontSize: 10.5, fontWeight: 600, color: "rgba(29,29,31,0.5)" }}>{plan.cadence}</span>
                       </div>
                       <button
-                        onClick={() => url && window.open(url, "_blank")}
-                        disabled={!url}
+                        onClick={() => window.alert('Purchases are temporarily unavailable during beta.')}
+                        disabled={true}
                         style={{
                           marginTop: 6, border: "none", borderRadius: 10, padding: "7px 14px", fontSize: 11.5, fontWeight: 800,
-                          color: "#fff", background: accent, cursor: url ? "pointer" : "default", opacity: url ? 1 : 0.4,
+                          color: "#fff", background: accent, cursor: "not-allowed", opacity: 0.4,
                         }}
                       >
                         Choose
@@ -129,7 +122,7 @@ const StoragePlansModal: React.FC<StoragePlansModalProps> = ({ open, onClose, ac
             </div>
 
             <p style={{ fontSize: 10, color: "rgba(29,29,31,0.4)", margin: "16px 0 0", textAlign: "center" }}>
-              Cancel anytime from your billing portal. Charges appear as "Malvin".
+              Paid storage plans are unavailable during beta.
             </p>
           </motion.div>
         </motion.div>

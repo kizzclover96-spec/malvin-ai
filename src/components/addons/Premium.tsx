@@ -6,21 +6,14 @@ interface PremiumProps {
   onBack: () => void;
 }
 
-const variantId = import.meta.env.VITE_LEMONSQUEEZY_VARIANT_ID;
 
-if (!variantId) {
-  console.error("CRITICAL: VITE_LEMONSQUEEZY_VARIANT_ID is missing from environment variables!");
-}
 
 const Premium: React.FC<PremiumProps> = ({ onBack }) => {
   const [isPremium, setIsPremium] = useState<boolean>(false);
 
   const handleBack = () => {
     // 1. If an explicit callback prop was passed, run it
-    if (typeof onClose === "function") {
-      onClose();
-      return;
-    }
+    
     if (typeof onBack === "function") {
       onBack();
       return;
@@ -73,8 +66,6 @@ const Premium: React.FC<PremiumProps> = ({ onBack }) => {
   const userId = auth.currentUser?.uid;
   const planName = "premium";
   
-  const checkoutUrl = `https://malvin.lemonsqueezy.com/checkout/buy/${variantId}?embed=1&checkout[custom][user_id]=${userId}&checkout[custom][plan]=${planName}`;
-  const hubUrl = "https://malvin.lemonsqueezy.com/billing"; // Redirect users here to manage/cancel subscriptions
 
   // Helper to create 20 random falling stars
   const stars = Array.from({ length: 20 }).map((_, i) => ({
@@ -175,13 +166,7 @@ const Premium: React.FC<PremiumProps> = ({ onBack }) => {
               background: activeGradient,
               boxShadow: `0 10px 20px ${isPremium ? 'rgba(0, 242, 255, 0.2)' : 'rgba(255, 215, 0, 0.2)'}`
             }} 
-            onClick={() => {
-              if (isPremium) {
-                window.open(hubUrl, "_blank");
-              } else {
-                window.open(checkoutUrl, "_blank");
-              }
-            }}
+            onClick={() => window.alert('Purchases are temporarily unavailable during beta.')}
             onMouseEnter={(e) => {
               e.currentTarget.style.transform = 'scale(1.02)';
               e.currentTarget.style.boxShadow = `0 15px 30px ${activeShadow}`;

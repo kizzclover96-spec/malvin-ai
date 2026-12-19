@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://malvinai.com/schemas/alex-abp-v1.schema.json",
+  "title": "Ale-X Bot Package v1",
+  "type": "object",
+  "required": ["format", "version", "extension", "packageVersion", "identity", "personalisation", "speech", "application", "connection", "runtime", "integrity", "signature"],
+  "properties": {
+    "format": { "const": "Malvin.AleX.BotPackage" },
+    "version": { "const": "1.0.0" },
+    "extension": { "const": "abp" },
+    "packageVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+    "identity": {
+      "type": "object",
+      "required": ["alexId", "ownerBindingId"],
+      "properties": {
+        "alexId": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}$" },
+        "ownerBindingId": { "type": "string", "minLength": 8, "maxLength": 128 }
+      },
+      "additionalProperties": false
+    },
+    "personalisation": {
+      "type": "object",
+      "required": ["configurationVersion", "name", "personality", "communicationStyle", "language", "role"],
+      "properties": {
+        "configurationVersion": { "type": "integer", "minimum": 1 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 24 },
+        "personality": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "communicationStyle": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "language": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "role": {
+          "type": "object",
+          "required": ["id", "version", "focus", "principles", "boundaries"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+            "focus": { "type": "string", "minLength": 1, "maxLength": 500 },
+            "principles": { "type": "array", "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 300 } },
+            "boundaries": { "type": "array", "maxItems": 16, "items": { "type": "string", "minLength": 1, "maxLength": 300 } }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "speech": {
+      "type": "object",
+      "required": ["recognition", "synthesis", "runtimeReference", "voiceReference", "voice", "offlineDictionary", "supportedResponses"],
+      "properties": {
+        "recognition": { "const": "not_included" },
+        "synthesis": { "const": "not_included" },
+        "runtimeReference": {
+          "type": "object",
+          "required": ["id", "version", "assetManifestVersion"],
+          "properties": {
+            "id": { "type": "string", "minLength": 1, "maxLength": 64 },
+            "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+            "assetManifestVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" }
+          },
+          "additionalProperties": false
+        },
+        "voiceReference": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "voice": {
+          "type": "object",
+          "required": ["id", "version", "gender", "type", "speed"],
+          "properties": {
+            "id": { "type": "string", "pattern": "^[a-z0-9-]{1,48}$" },
+            "version": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+            "gender": { "type": "string", "minLength": 1, "maxLength": 16 },
+            "type": { "type": "string", "minLength": 1, "maxLength": 16 },
+            "speed": { "type": "number", "minimum": 0.75, "maximum": 1.5 }
+          },
+          "additionalProperties": false
+        },
+        "offlineDictionary": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "type": "object",
+            "required": ["id", "term", "text"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9-]{1,64}$" },
+              "term": { "type": "string", "minLength": 1, "maxLength": 120 },
+              "text": { "type": "string", "minLength": 1, "maxLength": 500 }
+            },
+            "additionalProperties": false
+          }
+        },
+        "supportedResponses": {
+          "type": "array",
+          "maxItems": 64,
+          "items": {
+            "type": "object",
+            "required": ["id", "phrases", "responses"],
+            "properties": {
+              "id": { "type": "string", "pattern": "^[a-z0-9._-]{1,80}$" },
+              "phrases": { "type": "array", "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 160 } },
+              "responses": { "type": "array", "maxItems": 12, "items": { "type": "string", "minLength": 1, "maxLength": 500 } }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "application": {
+      "type": "object",
+      "required": ["applicationId", "policyVersion", "publicCapabilities"],
+      "properties": {
+        "applicationId": { "type": "string", "pattern": "^[a-z][a-z0-9]*(\\.[a-z0-9][a-z0-9_-]*)+$" },
+        "policyVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+        "publicCapabilities": { "type": "array", "maxItems": 64, "items": { "type": "string", "minLength": 1, "maxLength": 96 } }
+      },
+      "additionalProperties": false
+    },
+    "connection": {
+      "type": "object",
+      "required": ["connectionId", "referenceId", "installationStatus", "credentialContract"],
+      "properties": {
+        "connectionId": { "type": "string", "pattern": "^[0-9a-fA-F-]{36}$" },
+        "referenceId": { "type": "string", "pattern": "^[a-f0-9]{32}$" },
+        "installationStatus": { "enum": ["not_installed", "pending", "installed", "revoked"] },
+        "credentialContract": { "const": "delivery_authorization_v1" }
+      },
+      "additionalProperties": false
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["minimumVersion", "maximumVersion", "text", "speech"],
+      "properties": {
+        "minimumVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+        "maximumVersion": { "type": "string", "pattern": "^(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)\\.(0|[1-9][0-9]*)$" },
+        "text": { "type": "boolean", "const": true },
+        "speech": { "type": "boolean", "const": false }
+      },
+      "additionalProperties": false
+    },
+    "integrity": {
+      "type": "object",
+      "required": ["algorithm", "sha256"],
+      "properties": {
+        "algorithm": { "const": "SHA-256" },
+        "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+      },
+      "additionalProperties": false
+    },
+    "signature": {
+      "type": "object",
+      "required": ["algorithm", "keyId", "value"],
+      "properties": {
+        "algorithm": { "const": "Ed25519" },
+        "keyId": { "type": "string", "pattern": "^[A-Za-z0-9._-]{8,128}$" },
+        "value": { "type": "string", "pattern": "^[A-Za-z0-9_-]{86}$" }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false,
+  "not": {
+    "anyOf": [
+      { "required": ["apiKey"] },
+      { "required": ["geminiApiKey"] },
+      { "required": ["privateSystemInstructions"] },
+      { "required": ["executable"] },
+      { "required": ["script"] }
+    ]
+  }
+}

@@ -1,4 +1,4 @@
-import { DEFAULT_MEMORY_POLICY, type AmiAuthority, type AmiCommand, type AmiSession, type AmiStore, type AmiTransaction,
+import { type AmiAuthority, type AmiSession, type AmiStore, type AmiTransaction,
   type LocalMemoryContext, type MemoryHit, type MemoryItem, type MutationResult, type WritePayload } from './types.ts';
 import { assertStored, fail, id, instructionLike, normalize, parseCommand, parsePolicy } from './validation.ts';
 const DAY = 86_400_000;

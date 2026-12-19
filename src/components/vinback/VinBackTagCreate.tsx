@@ -19,7 +19,6 @@ const inputClass =
 
 const labelClass = "block text-[10px] font-black uppercase text-neutral-400 dark:text-neutral-500 mb-1.5 ml-1 tracking-wider";
 
-const vinbackVariantId = import.meta.env.VITE_LEMONSQUEEZY_VINBACK_VARIANT_ID;
 
 export default function VinBackTagCreate({ onClose, onCreated }: Props) {
   const [ownerName, setOwnerName] = useState('');
@@ -37,9 +36,7 @@ export default function VinBackTagCreate({ onClose, onCreated }: Props) {
   const credits = useVinBackCredits();
 
   const userId = auth.currentUser?.uid;
-  const checkoutUrl = vinbackVariantId
-    ? `https://malvin.lemonsqueezy.com/checkout/buy/${vinbackVariantId}?embed=1&checkout[custom][user_id]=${userId}&checkout[custom][product]=vinback_tag_credit`
-    : null;
+  const checkoutUrl = null;
 
   const handleGenerate = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -181,7 +178,7 @@ export default function VinBackTagCreate({ onClose, onCreated }: Props) {
                 {checkoutUrl ? (
                   <motion.button
                     whileTap={{ scale: 0.98 }}
-                    onClick={() => window.open(checkoutUrl, '_blank')}
+                    onClick={() => window.alert('Purchases are temporarily unavailable during beta.')}
                     className="w-full flex items-center justify-center gap-2 mt-2 py-3.5 rounded-xl border-none font-bold text-xs text-white transition-opacity"
                     style={{ background: '#E53935', boxShadow: '0 10px 25px rgba(229,57,53,0.25)' }}
                   >

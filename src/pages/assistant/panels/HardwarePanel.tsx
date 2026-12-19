@@ -1,6 +1,8 @@
+import { studioEvidence } from '../../../studio/capabilities';
 import { Cpu, Keyboard, ShieldCheck } from 'lucide-react';
 import { CAPABILITY_INFO } from '../../../studio/defaults';
 import type { CapabilityId, DeviceControlConfig, KeyboardLayoutId, OperatingSystemProfile } from '../../../studio/types';
+import NeuralFrameSettings from '../../../studio/NeuralFrameSettings';
 import { Badge, Button, Card, Field, Select, TextInput, Toggle } from '../ui';
 import type { PanelProps } from './types';
 
@@ -19,16 +21,18 @@ export default function HardwarePanel({ config, update, device, go }: PanelProps
 
   return (
     <>
+      <NeuralFrameSettings value={config.neuralFrame} onChange={neuralFrame=>update(c=>({...c,neuralFrame}))}/>
       <Card
         title="Hardware capabilities"
         icon={<Cpu size={18} />}
         subtitle={
           device
             ? `Checked against your connected device (${device.hw}, firmware ${device.fw}).`
-            : 'Connect your device in Deploy to see which of these it supports.'
+            : 'Preferences request hardware support. Physical testing is paused.'
         }
         action={!device ? <Button small onClick={() => go('deploy')}>Connect device</Button> : undefined}
       >
+        <p className="mb-3 text-sm text-slate-600">{studioEvidence.hardware}</p>
         <div className="divide-y divide-[rgba(11,18,32,0.07)]">
           {ids.map((id) => {
             const info = CAPABILITY_INFO[id];
@@ -45,7 +49,7 @@ export default function HardwarePanel({ config, update, device, go }: PanelProps
                       {info.help}
                       {unsupported && <Badge tone="bad">Not supported by this device</Badge>}
                       {!device && <Badge>Unverified</Badge>}
-                      {device && !unsupported && <Badge tone="ok">Supported</Badge>}
+                      {device && !unsupported && <Badge tone="ok">Reported by target</Badge>}
                       {!info.builtIn && <Badge tone="info">No built-in commands</Badge>}
                     </span>
                   }
@@ -58,16 +62,16 @@ export default function HardwarePanel({ config, update, device, go }: PanelProps
       <Card title="Emergency assistance" icon={<ShieldCheck size={18} />} subtitle="Universal SOS policy is included in every Ale-X package and remains available across Basic and both Spindle modes.">
         <p className="text-[0.84rem] leading-relaxed text-[rgba(11,18,32,0.65)]">Emergency calls, supported SMS and authorized location sharing are smartphone system services. They do not require extended intelligence, an active subscription or Vins. Contact assignments belong in the future Ale-X smartphone app.</p>
       </Card>
-      <Card title="Ale-X Device Control (ADC)" icon={<Keyboard size={18} />} subtitle="Configure future USB control permissions. This website stage saves preferences only; it does not send HID actions or authorise a live control session.">
+      <Card title="Ale-X Device Control (ADC)" icon={<Keyboard size={18} />} subtitle="Choose requested permissions. Each session still requires authorization.">
         <div className="space-y-5">
           <div className="rounded-xl border border-[rgba(183,121,31,0.2)] bg-[rgba(183,121,31,0.07)] p-4 text-[0.82rem] leading-relaxed text-[#7A500F]">
-            USB HID execution, verbal permission capture, physical confirmation, session revocation and stop handling belong to the future NeuralSpine firmware. A saved preference is not an active authorisation.
+            {studioEvidence.control}
           </div>
           <Toggle
             checked={control.enabled}
             onChange={(enabled) => update((c) => ({ ...c, deviceControl: { ...c.deviceControl, enabled } }))}
             label="Enable Device Control preferences"
-            description="This enables the requested capability set in Ale-X configuration only. The firmware does not execute it yet."
+            description="Stores preferences only. No desktop or USB session starts here."
           />
           <div className="grid gap-4 sm:grid-cols-2">
             <Field label="Connected device profile" hint="USB HID does not reliably identify the operating system. Confirm this setting for each device.">
@@ -94,7 +98,7 @@ export default function HardwarePanel({ config, update, device, go }: PanelProps
               </div>
             ))}
           </div>
-          <Field label="Control session inactivity timeout" hint="Future firmware must revoke an idle session automatically. Allowed configuration: 1 to 60 minutes.">
+          <Field label="Control session inactivity timeout" hint="Requested idle timeout. Allowed configuration: 1 to 60 minutes.">
             <TextInput type="number" min={1} max={60} value={control.sessionTimeoutMinutes} onChange={(e) => update((c) => ({ ...c, deviceControl: { ...c.deviceControl, sessionTimeoutMinutes: Number(e.target.value) } }))} className="max-w-[180px]" />
           </Field>
           <div className="flex items-start gap-3 rounded-xl bg-[#F5F8FC] p-4 text-[0.83rem] leading-relaxed text-[rgba(11,18,32,0.68)]">

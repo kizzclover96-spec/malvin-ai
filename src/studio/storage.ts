@@ -3,6 +3,7 @@
 import { defaultConfig, defaultIntents, defaultProfile } from './defaults';
 import type { AssistantConfig, VoiceClip } from './types';
 import { INTELLIGENCE_MODE_VERSION, legacyModeFor, modeIdForLegacy } from './intelligence';
+import {validNeuralFrame} from '../../supabase/functions/_shared/neuralframe';
 
 const CONFIG_KEY = 'malvin.studio.config.v1';
 const LAST_DEPLOY_KEY = 'malvin.studio.lastDeploy';
@@ -19,7 +20,7 @@ export function loadConfig(ownerId = 'local-demo'): AssistantConfig {
   try {
     const raw = localStorage.getItem(scopedKey(CONFIG_KEY, ownerId));
     if (!raw) return base;
-    const p = JSON.parse(raw) as Partial<AssistantConfig> & { emergencyContacts?: unknown };
+    const p = JSON.parse(raw) as Partial<Omit<AssistantConfig, 'schema'>> & { schema?: 1 | 2; emergencyContacts?: unknown };
     if (p.schema !== 1 && p.schema !== 2) return base;
     const needsMigration = p.schema === 1 || Object.prototype.hasOwnProperty.call(p, 'emergencyContacts');
     // Drop legacy Studio-managed personal contacts before returning or saving
@@ -85,6 +86,7 @@ export function loadConfig(ownerId = 'local-demo'): AssistantConfig {
       ...base,
       ...p,
       schema: 2,
+      neuralFrame:validNeuralFrame(p.neuralFrame)?p.neuralFrame:undefined,
       id: typeof p.id === 'string' && /^[0-9a-f-]{36}$/i.test(p.id) ? p.id : base.id,
       ownership,
       intelligence: legacyModeFor(modeId),
@@ -134,7 +136,7 @@ export function loadConfig(ownerId = 'local-demo'): AssistantConfig {
       connected: { ...base.connected, ...p.connected },
     };
     if (needsMigration) {
-      try { localStorage.setItem(CONFIG_KEY, JSON.stringify(migrated)); } catch { /* Continue with sanitized in-memory settings if storage is read-only. */ }
+      try { localStorage.setItem(scopedKey(CONFIG_KEY, ownerId), JSON.stringify(migrated)); } catch { /* Continue with sanitized in-memory settings if storage is read-only. */ }
     }
     return migrated;
   } catch {

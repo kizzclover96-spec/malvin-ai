@@ -85,6 +85,10 @@ const ScrollReveal: React.FC<{
 const LandingPage: React.FC<LandingPageProps> = () => {
   const [activeTab, setActiveTab] = useState('home');
 
+  React.useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [activeTab]);
+
   return (
     <div
       style={{
@@ -120,6 +124,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
         }
 
         .malvin-nav-link {
+          background: none; border: 0; padding: 0; font-family: inherit;
           color: ${T.inkSoft};
           text-decoration: none;
           font-size: 0.9rem;
@@ -304,9 +309,16 @@ const LandingPage: React.FC<LandingPageProps> = () => {
         }
 
         @media (max-width: 650px) {
+          .malvin-nav { flex-wrap: wrap; row-gap: 12px; }
+          .malvin-actions { display: contents !important; }
           .malvin-nav-links {
-            display: none !important;
+            order: 3; width: 100%; gap: 6px !important; justify-content: space-between;
           }
+          .malvin-nav-link { font-size: clamp(11px,3.3vw,14px); padding: 9px 0; }
+          .malvin-nav-link.active { box-shadow: inset 0 -2px ${T.blue}; }
+          .malvin-product-inner > div:not(.malvin-product-visual) { padding: 32px 22px !important; }
+          .malvin-product-inner > div { min-width: 0; }
+          .malvin-product-list { padding: 40px 18px !important; }
 
           .malvin-nav {
             padding:
@@ -443,7 +455,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
 
         {/* Links + Login */}
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
+        <div className="malvin-actions" style={{ display: 'flex', alignItems: 'center', gap: 30 }}>
 
         <div
           className="malvin-nav-links"
@@ -453,44 +465,44 @@ const LandingPage: React.FC<LandingPageProps> = () => {
             gap: 30,
           }}
         >
-          <span
+          <button type="button"
             onClick={() => setActiveTab('home')}
             className={`malvin-nav-link ${
               activeTab === 'home' ? 'active' : ''
             }`}
           >
             Home
-          </span>
+          </button>
 
-          <span
+          <button type="button"
             onClick={() => setActiveTab('products')}
             className={`malvin-nav-link ${
               activeTab === 'products' ? 'active' : ''
             }`}
           >
             Products
-          </span>
+          </button>
 
-          <span
+          <button type="button"
             onClick={() => setActiveTab('company')}
             className={`malvin-nav-link ${
               activeTab === 'company' ? 'active' : ''
             }`}
           >
             Company
-          </span>
+          </button>
 
-          <span
+          <button type="button"
             onClick={() => setActiveTab('news')}
             className={`malvin-nav-link ${
               activeTab === 'news' ? 'active' : ''
             }`}
           >
             News
-          </span>
+          </button>
 
           <Link
-            to="/contact"
+            to="/impressum"
             className="malvin-nav-link"
           >
             Contact
@@ -636,7 +648,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                     maxWidth: 1000,
                   }}
                 >
-                  We build
+                  Personal AI
                   <br />
 
                   <span
@@ -644,7 +656,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                       color: T.blue,
                     }}
                   >
-                    what comes next.
+                    that travels.
                   </span>
                 </h1>
 
@@ -658,10 +670,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                     color: T.inkSoft,
                   }}
                 >
-                  Malvin is a technology enterprise
-                  building intelligent products,
-                  infrastructure and digital experiences
-                  for the next generation.
+                  Malvin is the technology company behind Ale-X and NeuralSpine. We’re building a connected system that can move with you, from your phone to a wearable.
                 </p>
 
                 <div
@@ -743,7 +752,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                         margin: 0,
                       }}
                     >
-                      We don't build
+                      One identity.
                       <br />
 
                       <span
@@ -751,7 +760,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                           color: T.blue,
                         }}
                       >
-                        just one app.
+                        Several devices.
                       </span>
                     </h2>
 
@@ -764,12 +773,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                         maxWidth: 600,
                       }}
                     >
-                      Malvin is built as an enterprise
-                      that creates and operates products.
-                      Each product has its own purpose,
-                      identity and users — while benefiting
-                      from the technology and systems we
-                      build underneath.
+                      Ale-X brings personal reasoning, memory and adaptation. NeuralSpine brings sensing, feedback and physical interaction. Together they’re designed to help you act on information without always looking at a screen.
                     </p>
                   </div>
                 </div>
@@ -828,7 +832,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                   </div>
                 </ScrollReveal>
 
-                {/* Reloop */}
+                {/* Ale-X */}
 
                 <ScrollReveal delay={0.08}>
                   <div
@@ -888,7 +892,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                             margin: 0,
                           }}
                         >
-                          RELOOP
+                          ALE-X
                         </h3>
 
                         <p
@@ -903,8 +907,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                               '24px 0 12px',
                           }}
                         >
-                          Give things another
-                          life.
+                          Personalized, distributed AI.
                         </p>
 
                         <p
@@ -920,22 +923,18 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                               '0 0 28px',
                           }}
                         >
-                          Reloop is a recommerce
-                          platform designed to make
-                          second-hand buying and
-                          selling simple, accessible
-                          and human.
+                          Create an Ale-X identity in Studio. Choose a role, set preferences and review permissions. Basic setup is available to existing accounts. Device installation and advanced modes remain restricted.
                         </p>
 
                         <Link
-                          to="/reloop"
+                          to="/assistant/login"
                           className="malvin-primary"
                           style={{
                             width:
                               'fit-content',
                           }}
                         >
-                          Discover Reloop
+                          Open Ale-X Studio
                           <ArrowRight
                             size={16}
                           />
@@ -1066,7 +1065,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                                 '-4px',
                             }}
                           >
-                            RELOOP
+                            ALE-X
                           </div>
 
                           <div
@@ -1082,7 +1081,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                                 13,
                             }}
                           >
-                            SECOND LIFE
+                            DISTRIBUTED INTELLIGENCE
                           </div>
                         </motion.div>
                       </div>
@@ -1103,18 +1102,18 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                   }}
                 >
                   <ScrollReveal delay={0.12}>
-                    <ProductComingSoon
+                    <ProductSummary
                       number="02"
-                      title="Coming soon."
-                      description="Another Malvin product is already being built."
+                      title="NeuralSpine"
+                      description="An external spine-mounted wearable in development. Its sensors, lights and haptics are designed to connect Ale-X to your surroundings."
                     />
                   </ScrollReveal>
 
                   <ScrollReveal delay={0.18}>
-                    <ProductComingSoon
+                    <ProductSummary
                       number="03"
-                      title="More to come."
-                      description="Malvin is building a portfolio of products across different experiences."
+                      title="Ale-X Live"
+                      description="An upcoming experiment in visual interaction. The local camera preview is in development. Live calls are unavailable."
                     />
                   </ScrollReveal>
                 </div>
@@ -1392,9 +1391,9 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                       '18px auto 25px',
                   }}
                 >
-                  Reloop is just
+                  From sound
                   <br />
-                  the beginning.
+                  to expression.
                 </h2>
 
                 <p
@@ -1408,10 +1407,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                       1.75,
                   }}
                 >
-                  Malvin is building a portfolio
-                  of products designed to solve
-                  different problems across everyday
-                  life and business.
+                  Malvin Visual Embodiment (MVE) will translate personality, speech and behavior into human or digital expressions for Ale-X Live. Both appearances will be artificial.
                 </p>
               </ScrollReveal>
             </section>
@@ -1537,8 +1533,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                       '0 auto',
                   }}
                 >
-                  Explore what Malvin is building
-                  today — and follow what comes next.
+                  See what works today and what we’re still testing.
                 </p>
 
                 <div
@@ -1589,7 +1584,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
                   </button>
 
                   <Link
-                    to="/contact"
+                    to="/impressum"
                     style={{
                       color:
                         '#fff',
@@ -1688,7 +1683,7 @@ const LandingPage: React.FC<LandingPageProps> = () => {
               opacity: 0,
             }}
           >
-            <About />
+            <About onExploreProduct={() => setActiveTab('products')} />
 
             <MalvinFooter
               onHome={() =>
@@ -1761,10 +1756,10 @@ const LandingPage: React.FC<LandingPageProps> = () => {
 };
 
 /* ============================================================================
-   PRODUCT COMING SOON
+   PRODUCT SUMMARY
 ============================================================================ */
 
-const ProductComingSoon: React.FC<{
+const ProductSummary: React.FC<{
   number: string;
   title: string;
   description: string;
@@ -1886,6 +1881,23 @@ const TechnologyCard: React.FC<{
    PRODUCTS PAGE
 ============================================================================ */
 
+const productDetails = [
+  ['Roles and intelligence modes', 'Basic setup available · Spindles restricted',
+    'Personal Companion focuses on conversation, Daily Life Assistant on routines, Academic Assistant on study, Business Assistant on planning and Body Coach on general fitness. Basic supports core offline functions. Spindle 0.02 adds local reasoning and authorized web retrieval. Spindle 0.3 is designed to add optional cloud reasoning. Access depends on security checks, permissions and installed resources.'],
+  ['The Ale-X app', 'Local processing tested in controlled environments',
+    'The phone extends Ale-X’s computing power and coordinates device connections and hardware management. It can run speech, reasoning and searchable knowledge locally. After secure installation, pairing and memory setup, personal memory can help Ale-X adapt to routines and adjust how it responds. Cloud operations require separate authorization.'],
+  ['NeuralSpine', 'Wearable prototype · Physical validation pending',
+    'NeuralSpine is an external, spine-mounted wearable designed to work independently with local voice commands and built-in diagnostics. Planned uses include biometric sensing, movement and posture feedback, awareness of activity behind you, vibration cues, expressive lights, infrared control of compatible electronics and phone-assisted emergency requests. It is worn outside the body. It is neither an implant nor a clinically validated medical device.'],
+  ['How the devices work together', 'Controlled tests · Live control locked',
+    'For example, NeuralSpine could sense a change in posture. Ale-X could use your preferences to suggest a break, then request a haptic cue. Hardware awareness and task execution have been tested with controlled inputs. Connecting a device alone grants no control. Each sensitive action needs authorization.'],
+  ['Ale-X Live', 'Experimental preview in development · Calls unavailable',
+    'Malvin Visual Embodiment is designed to turn Ale-X’s personality, speech and behavior into interactive human or digital expressions. These will be simulated appearances. Today’s development preview shows only your local camera.'],
+  ['What comes next', 'Planned',
+    'We plan to expand Ale-X with additional knowledge packs, supervision of longer tasks, coding support and connections to other applications.'],
+  ['Reloop', 'Separate Malvin product',
+    'Reloop explores second-hand buying and selling. It has a separate account deletion page and is independent of Ale-X Studio.'],
+];
+
 const ProductsPage: React.FC<{
   onHome: () => void;
 }> = ({ onHome }) => {
@@ -1943,14 +1955,11 @@ const ProductsPage: React.FC<{
             lineHeight: 1.7,
           }}
         >
-          Malvin creates products with
-          independent identities and purposes,
-          all backed by the technology we build
-          underneath.
+          Explore what you can configure today, what we’ve tested and what still needs real-world validation.
         </p>
       </section>
 
-      <section
+      <section className="malvin-product-list"
         style={{
           maxWidth: 1100,
           margin: '0 auto',
@@ -2027,7 +2036,7 @@ const ProductsPage: React.FC<{
                     '-4px',
                 }}
               >
-                RELOOP
+                ALE-X
               </div>
             </div>
 
@@ -2068,7 +2077,7 @@ const ProductsPage: React.FC<{
                   margin: 0,
                 }}
               >
-                Reloop
+                Ale-X
               </h2>
 
               <p
@@ -2079,11 +2088,11 @@ const ProductsPage: React.FC<{
                   lineHeight: 1.5,
                 }}
               >
-                Buy better.
+                One identity.
                 <br />
-                Sell smarter.
+                Five roles.
                 <br />
-                Give things another life.
+                Personalized, distributed AI.
               </p>
 
               <p
@@ -2096,15 +2105,11 @@ const ProductsPage: React.FC<{
                     '0.9rem',
                 }}
               >
-                Reloop is Malvin's first
-                consumer product, focused
-                on recommerce and making
-                second-hand commerce feel
-                simple and modern.
+                Specialized engines handle calculations, knowledge, memory and speech. The system can work offline and distribute tasks across a compatible phone, wearable and computer. Cloud reasoning requires separate authorization and is currently off.
               </p>
 
               <Link
-                to="/reloop"
+                to="/assistant/login"
                 className="malvin-primary"
                 style={{
                   width:
@@ -2112,7 +2117,7 @@ const ProductsPage: React.FC<{
                   marginTop: 15,
                 }}
               >
-                Open Reloop
+                Open Ale-X Studio
                 <ExternalLink
                   size={15}
                 />
@@ -2121,56 +2126,16 @@ const ProductsPage: React.FC<{
           </div>
         </div>
 
-        <div
-          style={{
-            marginTop: 18,
-            padding: 35,
-            border:
-              `1px solid ${T.line}`,
-            borderRadius: 22,
-            background:
-              T.surface,
-            textAlign: 'center',
-          }}
-        >
-          <span
-            className="malvin-mono"
-            style={{
-              fontSize:
-                '0.65rem',
-              color:
-                T.inkFaint,
-              letterSpacing:
-                '2px',
-            }}
-          >
-            MORE PRODUCTS
-          </span>
-
-          <h3
-            className="malvin-display"
-            style={{
-              fontSize:
-                '1.8rem',
-              margin:
-                '12px 0 8px',
-            }}
-          >
-            Coming soon.
-          </h3>
-
-          <p
-            style={{
-              color:
-                T.inkSoft,
-              margin: 0,
-              fontSize:
-                '0.9rem',
-            }}
-          >
-            Reloop is only the beginning
-            of what Malvin is building.
-          </p>
+        <div style={{ marginTop: 24 }}>
+          {productDetails.map(([title, status, description]) => (
+            <details key={title} style={{ borderBottom: `1px solid ${T.line}`, padding: '20px 4px' }}>
+              <summary style={{ cursor: 'pointer', fontWeight: 600, fontSize: '1.06rem' }}>
+                {title}
+                <span style={{ display: 'block', fontWeight: 500, fontSize: 13, margin: '6px 0 0 18px', color: T.blueDeep }}>{status}</span>
+              </summary>
+              <p style={{ maxWidth: 740, lineHeight: 1.75, margin: '14px 0 0 18px', color: T.inkSoft }}>{description}</p>
+            </details>
+          ))}
         </div>
 
         <div
@@ -2207,7 +2172,7 @@ const ProductsPage: React.FC<{
 const NewsPage: React.FC = () => {
   const updates = [
     {
-      date: 'AUGUST 2026',
+      date: 'STUDIO UPDATE',
       title:
         'Malvin enters a new chapter',
       description:
@@ -2216,16 +2181,16 @@ const NewsPage: React.FC = () => {
     {
       date: 'AUGUST 2026',
       title:
-        'Reloop joins the Malvin ecosystem',
+        'Basic setup in Ale-X Studio',
       description:
-        'Reloop becomes the first consumer product being developed under the Malvin technology ecosystem.',
+        'Existing users can configure Basic in Studio. Advanced modes and physical installation remain restricted.',
     },
     {
       date: 'COMING SOON',
       title:
-        'More products are being built',
+        'Ale-X Live is in development',
       description:
-        'The next products are already in development. More details will be announced as they become ready.',
+        'Ale-X Live will bring visual expression to the phone app. The experimental visual service is still being developed.',
     },
   ];
 
@@ -2473,9 +2438,7 @@ const MalvinFooter: React.FC<{
                 17,
             }}
           >
-            A technology enterprise
-            building products for
-            what comes next.
+            The parent company behind Ale-X and NeuralSpine.
           </p>
         </div>
 
@@ -2503,23 +2466,13 @@ const MalvinFooter: React.FC<{
             }}
           >
             <Link
-              to="/reloop"
+              to="/assistant/login"
               className="malvin-footer-link"
             >
-              Reloop
+              Ale-X
             </Link>
 
-            <span
-              className="malvin-footer-link"
-              style={{
-                cursor:
-                  'default',
-                opacity:
-                  0.6,
-              }}
-            >
-              Coming soon
-            </span>
+            <button type="button" className="malvin-footer-link" style={{ background: 'none', border: 0, padding: 0, textAlign: 'left', cursor: 'pointer' }} onClick={onProducts}>NeuralSpine &amp; Live</button>
           </div>
         </div>
 
@@ -2652,7 +2605,7 @@ const MalvinFooter: React.FC<{
             }}
           >
             <Link
-              to="/contact"
+              to="/impressum"
               className="malvin-footer-link"
             >
               Contact
