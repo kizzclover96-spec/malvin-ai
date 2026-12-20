@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Copy, Download, KeyRound, Link2, RefreshCw, ShieldCheck } from 'lucide-react';
 import { Badge, Button, Card, Field, TextInput, Select } from '../ui';
 import type { PanelProps } from './types';
@@ -15,9 +15,53 @@ import {
 } from '../../../studio/supabase';
 import { createAbpDraft } from '../../../studio/abp';
 import { canonicalJson } from '../../../studio/abp-contract';
+import './ConnectPanel.css';
+import { digitalActivationMessage } from '../../../studio/digitalActivation';
+import { activateAleXDigital, getDigitalActivationStatus, type DigitalActivationStatus } from '../../../studio/supabase';
 import { rolePack } from '../../../roles/registry';
 
 export default function ConnectPanel({ accountId, backendReady, config }: PanelProps) {
+  const [activation, setActivation] = useState<DigitalActivationStatus | null>(null);
+  const [activating, setActivating] = useState(false);
+  const activationRequest = useRef<{ key: string; id: string } | null>(null);
+  const contextKey = `${accountId}:${config.id}:${config.intelligenceModeId}`;
+  const currentContext = useRef(contextKey);
+  currentContext.current = contextKey;
+  useEffect(() => {
+    setActivation(null);
+    setCreatedSecret(null);
+    const controller = new AbortController();
+    if (backendReady) void getDigitalActivationStatus(accountId, config.id, controller.signal)
+      .then(result => { if (!controller.signal.aborted) setActivation(result); })
+      .catch(error => { if (!controller.signal.aborted) setMessage(digitalActivationMessage(error)); });
+    return () => controller.abort();
+  }, [accountId, config.id, config.intelligenceModeId, backendReady]);
+
+  const activate = async () => {
+    if (activating) return;
+    if (activationRequest.current?.key !== contextKey) activationRequest.current = { key: contextKey, id: crypto.randomUUID() };
+    setActivating(true);
+    setMessage('');
+    try {
+      const result = await activateAleXDigital(accountId, config.id, config.intelligenceModeId, activationRequest.current.id);
+      if (currentContext.current !== contextKey) return;
+      setActivation(result);
+      activationRequest.current = null;
+      setMessage('Ale-X is active for digital use. You can now create a Malvin Connect API key. Speech is not included.');
+    } catch (error) {
+      if (currentContext.current === contextKey) setMessage(digitalActivationMessage(error));
+    } finally { setActivating(false); }
+  };
+
+  const refreshActivation = async () => {
+    try {
+      const result = await getDigitalActivationStatus(accountId, config.id);
+      if (currentContext.current === contextKey) setActivation(result);
+    } catch (error) {
+      if (currentContext.current === contextKey) setMessage(digitalActivationMessage(error));
+    }
+  };
+
   const [applications, setApplications] = useState<MalvinApplication[]>([]);
   const [connections, setConnections] = useState<MalvinConnection[]>([]);
   const [selectedApp, setSelectedApp] = useState('');
@@ -77,7 +121,7 @@ export default function ConnectPanel({ accountId, backendReady, config }: PanelP
       setMessage('API key created. Copy it now; it cannot be shown again.');
       await refresh();
     } catch (error) {
-      setMessage(error instanceof Error ? error.message : 'Connection could not be created.');
+      setMessage(digitalActivationMessage(error));
     } finally {
       setCreating(false);
     }
@@ -182,13 +226,24 @@ export default function ConnectPanel({ accountId, backendReady, config }: PanelP
 
   const app = applications.find((item) => item.applicationId === selectedApp);
   const policy = app?.policies[0];
+  const accessRestricted = activation?.digitalAccessStatus === 'suspended' || activation?.digitalAccessStatus === 'revoked';
 
   if (!backendReady) {
     return <Card title="Connect Ale-X to my stuff"><p className="text-sm text-[rgba(11,18,32,0.62)]">Malvin Connect requires account-connected Studio services.</p></Card>;
   }
 
   return (
-    <>
+    <div className="malvin-connect space-y-4">
+      <Card title="Digital activation" subtitle="Activate Ale-X for text-based digital use without a voice pack or NeuralSpine hardware.">
+        <p role="status" className="mb-3 text-sm text-[#45566E]">Server activation status: {activation?.status ?? 'Checking…'}</p>
+        <p className="mb-3 text-sm text-[#45566E]">Complete security clearance in AI mode and wait for account sync before activating. Speech recognition and synthesis are not included.</p>
+        {activation?.status === 'archived' && <p className="mb-3 text-sm text-[#45566E]">This identity is archived. Select an eligible assistant in Studio before activating.</p>}
+        {accessRestricted && <p className="mb-3 text-sm text-[#45566E]">Digital access is {activation.digitalAccessStatus}. Contact Malvin support to resolve this restriction.</p>}
+        <Button className="connect-primary" variant="primary" onClick={() => void activate()} disabled={activating || accessRestricted || !activation || activation.status === 'active' || activation.status === 'archived'}>
+          {activating ? 'Activating…' : 'Activate Ale-X for digital use'}
+        </Button>
+        <Button className="ml-2" onClick={() => void refreshActivation()} disabled={activating}>Refresh activation status</Button>
+      </Card>
       {message && <div role="status" className="rounded-xl border border-[#D5E2F3] bg-white px-4 py-3 text-sm text-[#45566E]">{message}</div>}
 
       {connections.length === 0 || showCreate ? (
@@ -219,7 +274,7 @@ export default function ConnectPanel({ accountId, backendReady, config }: PanelP
             </div>
           )}
           <div className="mt-4 flex justify-end">
-            <Button variant="primary" onClick={() => void create()} disabled={creating || !connectionName.trim() || !app || !policy}>
+            <Button className="connect-primary" variant="primary" onClick={() => void create()} disabled={activating || accessRestricted || activation?.status !== 'active' || creating || !connectionName.trim() || !app || !policy}>
               {creating ? 'Creating…' : 'Create API Key'}
             </Button>
           </div>
@@ -294,7 +349,7 @@ export default function ConnectPanel({ accountId, backendReady, config }: PanelP
             </div>}
             <div>
               <div className="mb-1 text-xs font-semibold uppercase tracking-wide text-[rgba(11,18,32,0.48)]">API key · display once</div>
-              <div className="flex gap-2"><TextInput readOnly value={createdSecret.apiKey} /><Button variant="primary" onClick={() => void copy(createdSecret.apiKey)}><Copy size={14} /> Copy</Button></div>
+              <div className="flex gap-2"><TextInput readOnly value={createdSecret.apiKey} /><Button className="connect-primary" variant="primary" onClick={() => void copy(createdSecret.apiKey)}><Copy size={14} /> Copy</Button></div>
             </div>
             <Button variant="ghost" onClick={() => setCreatedSecret(null)}>I have copied these credentials</Button>
           </div>
@@ -304,10 +359,10 @@ export default function ConnectPanel({ accountId, backendReady, config }: PanelP
         <Card title="Signed Ale-X Bot Package" subtitle={`${generatedFile.fileName} · JSON data only · speech models and executable code are not included.`} icon={<ShieldCheck size={18} />}>
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-[rgba(11,18,32,0.62)]">The application installer must verify the Ed25519 signature, package digest, app binding and runtime compatibility before staging.</p>
-            <Button variant="primary" onClick={downloadPackage}><Download size={15} /> Download .abp</Button>
+            <Button className="connect-primary" variant="primary" onClick={downloadPackage}><Download size={15} /> Download .abp</Button>
           </div>
         </Card>
       )}
-    </>
+    </div>
   );
 }
