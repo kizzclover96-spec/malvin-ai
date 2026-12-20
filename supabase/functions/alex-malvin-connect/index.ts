@@ -1,4 +1,5 @@
 import { authenticatedUser, clientsForRequest } from '../_shared/rpc.ts';
+import { digitalActivationAction } from '../_shared/digital-activation.ts';
 import { fail, json, readJson, requirePost } from '../_shared/http.ts';
 import { createClient } from 'npm:@supabase/supabase-js@2';
 import {
@@ -406,6 +407,8 @@ Deno.serve(async (request) => {
     }
 
     await authenticatedUser(request, { markSignIn: true });
+    if (action === 'activate_digital' || action === 'activation_status') return await digitalActivationAction(request, action, body);
+
     const { identity, admin, user: userClient } = await clientsForRequest(request);
 
     if (action === 'permission') {

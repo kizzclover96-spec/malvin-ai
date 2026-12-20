@@ -18,6 +18,25 @@ export class SupabaseStudioError extends Error {
   }
 }
 
+export type DigitalActivationStatus = {
+  status: 'not_registered' | 'draft' | 'active' | 'archived';
+  firstDigitalActivatedAt: string | null;
+  firstActivationKind: 'digital' | 'physical_export' | null;
+  digitalAccessStatus?: 'inactive' | 'pending' | 'active' | 'suspended' | 'revoked' | null;
+};
+
+export async function getDigitalActivationStatus(accountId: string, alexId: string, signal?: AbortSignal) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST', body: JSON.stringify({ action: 'activation_status', alexId }), signal,
+  }, true, accountId) as DigitalActivationStatus;
+}
+
+export async function activateAleXDigital(accountId: string, alexId: string, modeId: string, requestId: string) {
+  return await request('functions/v1/alex-malvin-connect', {
+    method: 'POST', body: JSON.stringify({ action: 'activate_digital', alexId, modeId, requestId }),
+  }, true, accountId) as DigitalActivationStatus;
+}
+
 async function firebaseToken(required: boolean, owner?: string): Promise<string | null> {
   const { auth } = await import('./firebase-auth');
   await auth.authStateReady();

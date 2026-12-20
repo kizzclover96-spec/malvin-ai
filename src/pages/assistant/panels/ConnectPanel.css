@@ -1,0 +1,15 @@
+/* Scoped specificity overrides the unlayered global button background reset. */
+.malvin-connect button.connect-primary {
+  background-color: #2459b8;
+  color: #fff;
+  border: 1px solid #2459b8;
+  padding: 10px 16px;
+  min-height: 44px;
+  border-radius: 12px;
+}
+.malvin-connect button.connect-primary:hover:enabled { background-color: #1e4895; }
+.malvin-connect button.connect-primary:disabled { background-color: #dce5f3; color: #45566e; border-color: #aab9cc; }
+.malvin-connect button.connect-primary:focus-visible { outline: 3px solid #2f6fe0; outline-offset: 3px; }
+.dark .malvin-connect button.connect-primary { background-color: #2459b8; color: #fff; border-color: #8db4f5; }
+.dark .malvin-connect button.connect-primary:hover:enabled { background-color: #1e4895; }
+.dark .malvin-connect button.connect-primary:disabled { background-color: #334155; color: #e2e8f0; border-color: #64748b; }

@@ -21,6 +21,7 @@
     "preview": "vite preview",
     "test:behavior": "node --test scripts/adaptive-behavior.test.mjs",
     "test:malvin-connect": "node --experimental-strip-types --test scripts/malvin-connect.test.mjs",
+    "test:digital-activation": "node --test scripts/digital-activation.test.mjs",
     "test:connect-auth": "node scripts/check-connect-authorization-backend.mjs",
     "test:system": "node --test scripts/system-integration.test.mjs",
     "validate:voices:production": "node scripts/validate-voices-production.mjs"
