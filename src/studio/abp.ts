@@ -58,6 +58,17 @@ export function createAbpDraft(
     }))
     .filter((item) => item.phrases.length > 0 && item.responses.length > 0);
 
+  const hasVoicePack = Boolean(
+    config.identity.voicePackId.trim() &&
+    config.identity.voicePackVersion.trim()
+  );
+  const voicePackId = hasVoicePack
+    ? config.identity.voicePackId
+    : "not-included";
+  const voicePackVersion = hasVoicePack
+    ? config.identity.voicePackVersion
+    : "0.0.0";
+
   return {
     format: ABP_FORMAT,
     version: ABP_VERSION,
@@ -82,10 +93,10 @@ export function createAbpDraft(
       recognition: 'not_included',
       synthesis: 'not_included',
       runtimeReference: { id: 'malvin.speech', version: '1.0.0', assetManifestVersion: '1.0.0' },
-      voiceReference: `${config.identity.voicePackId}@${config.identity.voicePackVersion}`,
+      voiceReference: `${voicePackId}@${voicePackVersion}`,
       voice: {
-        id: config.identity.voicePackId,
-        version: config.identity.voicePackVersion,
+        id: voicePackId,
+        version: voicePackVersion,
         gender: config.identity.voiceGender,
         type: config.identity.voiceType,
         speed: config.identity.speakingSpeed,
