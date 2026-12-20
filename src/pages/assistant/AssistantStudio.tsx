@@ -58,6 +58,7 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
   const [conflict, setConflict] = useState<SavedPreferences | null>(null);
   const [loaded, setLoaded] = useState(false);
   const [persisted, setPersisted] = useState('');
+  const [registeredIdentity, setRegisteredIdentity] = useState('');
   const [reload, setReload] = useState(0);
   const [clearedMode, setClearedMode] = useState<string | null>(null);
   const draftKey = preferenceKey(preferencesFor(config));
@@ -69,6 +70,7 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
   // Read before writing. A different browser may have a newer account preference.
   useEffect(() => {
     setLoaded(false);
+    setRegisteredIdentity('');
     setConfirmedConsent(null);
     setConflict(null);
     if (!backendReady) {
@@ -113,7 +115,7 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
 
   useEffect(() => {
     if (!loaded || !backendReady || hasConflict || clearedMode !== config.intelligenceModeId) return;
-    if (draftKey === persisted) {
+    if (draftKey === persisted && registeredIdentity === accountId + ':' + config.id) {
       setSyncStatus('Account preferences match. Personal details remain in this browser.');
       return;
     }
@@ -121,7 +123,10 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
     setSyncStatus('Local draft. Backend save pending.');
     const timer = setTimeout(() => {
       void saveAccountConfiguration(config, accountId, controller.signal).then(() => {
-        if (!controller.signal.aborted) setPersisted(draftKey);
+        if (!controller.signal.aborted) {
+          setPersisted(draftKey);
+          setRegisteredIdentity(accountId + ':' + config.id);
+        }
       }).catch(error => {
         if (controller.signal.aborted) return;
         setClearedMode(null);
@@ -129,7 +134,7 @@ export default function AssistantStudio({ accountId = 'local-demo', developmentP
       });
     }, 900);
     return () => { controller.abort(); clearTimeout(timer); };
-  }, [config, accountId, clearedMode, draftKey, persisted, loaded, backendReady, hasConflict]);
+  }, [config, accountId, clearedMode, draftKey, persisted, registeredIdentity, loaded, backendReady, hasConflict]);
 
   const restoreAccount = async () => {
     if (!conflict) return;
